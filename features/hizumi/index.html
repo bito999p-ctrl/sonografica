@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>歪み歪み「曲がったまま、行けるとこまで」｜残響</title>
+<meta name="claude:search" content="架空の音楽雑誌「残響」の巻頭特集ページ。3ピースバンド歪み歪みのヒストリー、メンバー紹介、インタビュー、ライブルポ、写真と、歌詞世界を論考、欠陥感情四象限の図解、キーワード辞典、音の解剖、数字、ディスクガイド、年表、編集後記で読み解く。黒地に油彩のジャケット画像と明朝体の大見出しを使った、日本のロック雑誌の巻頭記事風デザイン。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0b0a;--ink:#efebe3;--mute:#a59f95;--line:#2c2926;--red:#e0261b;--yel:#e8c21a;--grn:#45b13c;--blu:#3a6cc9;--min:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;--got:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--got);overflow-x:clip;font-feature-settings:"palt"}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3,blockquote,.mast{font-family:var(--min);font-weight:800;line-height:1.15}
+
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:14px}
+.mast{font-size:34px;letter-spacing:.04em}
+.mast small{font:700 13px var(--got);color:var(--red);margin-inline-start:10px;letter-spacing:0}
+.top p{margin:0;font-size:13px;color:var(--mute)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.hero figure{margin:0;position:relative;overflow:hidden;background:#000}
+.hero figure img{width:100%;height:100%;aspect-ratio:832/998;object-fit:cover;object-position:50% 0}
+.hero figcaption{position:absolute;left:16px;bottom:12px;font-size:13px;color:#d8d2c8;text-shadow:0 1px 6px #000}
+.hero .t{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,56px)}
+.kick{font:700 15px var(--got);color:var(--red);margin:0 0 18px}
+.hero h1{font-size:clamp(34px,4.4vw,78px);margin:0;line-height:1.04}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--red)}
+.sub{font-family:var(--min);font-weight:500;font-size:clamp(19px,2vw,26px);line-height:1.55;margin:28px 0 0}
+.by{font-size:13px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.hero figure{height:auto}}
+@media(prefers-reduced-motion:no-preference){.hero h1 span{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}@keyframes rise{from{opacity:0;transform:translateY(.35em);filter:blur(6px)}}}
+
+.toc{border-bottom:1px solid var(--line);background:#12100e}
+.toc .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;padding-block:22px;align-items:start}
+.toc h2{font-size:22px;margin:4px 0 0}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 24px}
+.toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line);min-height:44px}
+.toc a b{font-family:var(--min);font-size:17px}
+.toc a span{font-size:13px;color:var(--mute)}
+.toc a:hover b{color:var(--red)}
+@media(max-width:600px){.toc .w{grid-template-columns:1fr}}
+
+.lead{font-family:var(--min);font-weight:500;font-size:clamp(19px,2vw,23px);line-height:1.9;max-width:900px;margin:72px auto 56px}
+.lead p{margin:0 0 1em}
+.lead p:first-child::first-letter{font-size:3.2em;float:left;line-height:.95;margin:.06em .12em 0 0;color:var(--red);font-weight:800}
+section{padding-block:64px;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;align-items:end;margin-bottom:36px}
+.sh p{margin:0;font:700 14px var(--got);color:var(--red)}
+.sh h2{font-size:clamp(30px,4vw,50px);margin:0}
+.sh h2 small{display:block;font:500 clamp(16px,1.6vw,19px)/1.6 var(--min);color:var(--mute);margin-top:12px}
+@media(max-width:820px){.sh{grid-template-columns:1fr}}
+.cols{column-count:2;column-gap:48px;column-rule:1px solid var(--line)}
+.cols p{margin:0 0 1.2em}
+.cols h3{font-size:21px;margin:0 0 .5em;break-after:avoid}
+@media(max-width:820px){.cols{column-count:1}}
+.lyr{font-family:var(--min);font-weight:800;color:#fff;background:linear-gradient(transparent 62%,rgba(224,38,27,.32) 62%)}
+blockquote{margin:56px 0;font-size:clamp(30px,5.4vw,68px);line-height:1.25;max-width:1100px}
+blockquote cite{display:block;font:400 14px var(--got);color:var(--mute);margin-top:14px}
+blockquote.r{margin-inline-start:auto;text-align:end}
+
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;position:relative;max-width:980px;margin:0 auto}
+.ax{font:700 14px var(--got);color:var(--mute);display:flex;align-items:center;justify-content:center}
+.ax.y{writing-mode:vertical-rl;padding-inline:6px}
+.q{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.q img{width:100%;height:100%;object-fit:cover;opacity:.78;transition:opacity .3s,transform .6s}
+.q:hover img{opacity:1;transform:scale(1.03)}
+.q div{position:absolute;inset:auto 0 0 0;padding:16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88) 40%)}
+.q.t div{inset:0 0 auto 0;padding-bottom:40px;background:linear-gradient(rgba(0,0,0,.88) 55%,transparent)}
+.q.e div{text-align:end}
+.q h3{margin:0;font-size:clamp(22px,3vw,34px)}
+.q p{margin:4px 0 0;font-size:14px;line-height:1.6}
+.q b{display:block;font-size:13px;margin-bottom:2px}
+.core{position:absolute;left:calc(50% + 14px);top:calc(50% - 22px);transform:translate(-50%,-50%);width:clamp(120px,19vw,190px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--ink);box-shadow:0 0 0 8px var(--bg)}
+.core img{width:100%;height:100%;object-fit:cover}
+.core span{position:absolute;inset:auto 0 0;background:rgba(0,0,0,.75);text-align:center;font:700 13px/1.4 var(--got);padding:8px 6px 14px}
+.qtext{max-width:980px;margin:40px auto 0}
+.qnote{color:var(--mute);font-size:14px}
+
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 40px;margin:0}
+.gl div{border-top:1px solid var(--line);padding:20px 0 24px}
+.gl dt{font:800 clamp(30px,3.6vw,42px)/1.1 var(--min)}
+.gl dt small{font:400 13px var(--got);color:var(--mute);margin-inline-start:10px}
+.gl dd{margin:10px 0 0;font-size:15px;line-height:1.85}
+
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.rec pre{margin:0;background:#151311;border:1px solid var(--line);padding:22px;font:13px/1.75 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:#cfc8bc}
+.rec dl{margin:0}
+.rec dt{font-family:var(--min);font-weight:800;font-size:21px;margin-top:18px}
+.rec dt:first-child{margin-top:0}
+.rec dd{margin:4px 0 0;color:#d6d0c6}
+@media(max-width:820px){.rec{grid-template-columns:1fr}}
+
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:40px}
+.big div{border-top:3px solid var(--ink);padding-top:10px}
+.big strong{font:800 clamp(40px,6vw,72px)/1 var(--min);display:block}
+.big span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.big{grid-template-columns:1fr}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;align-items:center;font-size:14px}
+.bar .tr{position:relative;height:30px}
+.bar .p,.bar .l{position:absolute;left:0;top:0;height:100%}
+.bar .p{background:#3a3631}
+.bar .l{top:9px;height:12px;background:var(--red)}
+.bar em{position:absolute;top:4px;font-style:normal;font-size:13px;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin:0 4px 0 12px}
+@media(max-width:600px){.bar{grid-template-columns:1fr;gap:4px}}
+
+.disc{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:40px 28px}
+.d img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#000}
+.d h3{font-size:24px;margin:14px 0 2px;padding-left:10px}
+.d .m{font-size:13px;color:var(--mute);margin:0 0 8px}
+.d p{margin:0;font-size:15px;line-height:1.85}
+.d q{display:block;font-family:var(--min);font-weight:800;font-size:17px;margin-top:10px;color:#fff;quotes:"「" "」"}
+.d a{font-size:13px;color:var(--mute)}
+
+.chr{list-style:none;margin:0;padding:0;position:relative;max-width:900px}
+.chr::before{content:"";position:absolute;left:calc(6.4em + 1em - 1px);top:8px;bottom:8px;width:2px;background:var(--line)}
+.chr li{display:grid;grid-template-columns:6.4em 2em minmax(0,1fr);align-items:baseline;padding:10px 0}
+.chr time{font:800 18px var(--min)}
+.chr i{width:14px;height:14px;border-radius:50%;justify-self:center;align-self:center;position:relative}
+.chr b{font-family:var(--min);font-size:19px}
+.chr span{display:block;font-size:14px;color:var(--mute)}
+.chr .hl{background:linear-gradient(90deg,rgba(224,38,27,.14),transparent 70%)}
+.chr .bk{display:block;padding:4px 0 4px 8.4em;font-size:13px;color:var(--red)}
+
+.after{background:var(--red);color:#fff;border:0}
+.after .sh p{color:#fff;opacity:.85}
+.after .body{max-width:760px;font-family:var(--min);font-weight:500;font-size:18px;line-height:2}
+.after .body p{margin:0 0 1em}
+.after .sig{font:400 14px var(--got);text-align:end;margin-top:24px}
+
+.fig{margin:0}
+.fig img{width:100%;height:auto;background:#000}
+.fig figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.wide{margin:0 calc(-1*clamp(16px,4vw,40px))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.mem article{border-top:3px solid var(--ink)}
+.mem img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;background:#000}
+.mem h3{font-size:44px;margin:16px 0 0;line-height:1}
+.mem h3 small{font:700 14px var(--got);color:var(--red);margin-inline-start:10px}
+.mem .say{font-family:var(--min);font-weight:800;font-size:18px;line-height:1.6;margin:14px 0}
+.mem dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0;line-height:1.7}
+.mem dt{color:var(--mute)}
+.mem dd{margin:0}
+.iv{max-width:860px;margin:0 auto}
+.iv p{margin:0 0 1.3em}
+.iv .iq{font-weight:700;color:var(--red);margin-top:2em}
+.iv b{font-family:var(--min);font-size:17px;margin-inline-end:.8em}
+.iv .b1{color:#fff}.iv .c1{color:#9fc0ff}.iv .s1{color:#f0c674}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.gal img{width:100%;height:100%;object-fit:cover;background:#000}
+.gal .a{grid-column:span 4;grid-row:span 2}.gal .b{grid-column:span 2}.gal .c{grid-column:span 3}
+@media(max-width:600px){.gal{grid-template-columns:1fr 1fr}.gal .a{grid-column:span 2;grid-row:auto}.gal .b,.gal .c{grid-column:span 1}}
+.yomi{font:700 15px var(--got);color:var(--mute);margin:10px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-align:start;font-weight:700;color:var(--mute);font-size:13px;border-bottom:1px solid var(--ink);padding:8px 6px}.tbl td{border-bottom:1px solid var(--line);padding:10px 6px}.tbl td:first-child{font-family:var(--min);font-weight:800}.tbl td.n{font-variant-numeric:tabular-nums}
+.mc{max-width:760px;margin:48px auto 0;border-left:4px solid var(--red);padding:8px 0 8px 28px;font-family:var(--min);font-weight:500;font-size:19px;line-height:2}.mc p{margin:0 0 1em}.mc span{color:var(--mute);font:400 14px var(--got)}.mc .last{font-weight:800;font-size:24px;color:#fff}
+
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--red);z-index:50}
+.site{position:sticky;top:0;z-index:40;background:rgba(12,11,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site .w{display:flex;align-items:center;gap:24px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 28px/1 var(--min);text-decoration:none;display:flex;align-items:center;gap:12px}
+.logo small{font:400 12px var(--got);color:var(--mute)}
+.site nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px;flex:1}
+.site nav a,.crumb a,.share a,footer nav a{text-decoration:none}
+.site nav a:hover,footer nav a:hover,.crumb a:hover{color:var(--red)}
+.subs{font-size:13px;font-weight:700;border:1px solid var(--ink);padding:8px 14px;text-decoration:none;min-height:36px}
+.subs:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){.site nav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:10px}.site nav a{flex:none}.logo small{display:none}}
+.crumb{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.crumb .w{padding-block:10px}.crumb span{margin:0 8px}
+.share{border-bottom:1px solid var(--line)}
+.share .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:14px;font-size:13px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags a{color:var(--mute);border:1px solid var(--line);padding:4px 10px;border-radius:2px}
+.sns{display:flex;gap:8px;flex-wrap:wrap}.sns a,.sns button{font:700 13px var(--got);color:var(--ink);background:#1b1916;border:0;padding:6px 12px;cursor:pointer;min-height:32px}
+.sns a:hover,.sns button:hover{background:var(--red)}
+.rel{border-top:0;background:#12100e}
+.rel h2{font-size:24px;margin:0 0 24px}
+.relg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.relg a{text-decoration:none;display:block}
+.relg img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;margin-bottom:10px}
+.relg span{font-size:12px;color:var(--red);font-weight:700;display:block}
+.relg b{font-family:var(--min);font-size:18px;line-height:1.5;display:block;margin:4px 0}
+.relg time{font-size:12px;color:var(--mute)}
+.relg a:hover b{color:var(--red)}
+.fl{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px}
+footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
+
+.cols p{text-indent:1em}
+.cm{margin-top:10px!important;font-size:14px!important;background:#151311;padding:10px 12px;border-left:3px solid var(--red)}
+.cm b{font-family:var(--min);margin-inline-end:.7em}
+.endbox{border-top:1px solid var(--line)}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:40px}
+.pager a,.pager .cur{min-width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);text-decoration:none;font-weight:700}
+.pager .cur{background:var(--ink);color:var(--bg)}
+.pager .nx{padding:0 16px}
+.pager p{flex-basis:100%;margin:6px 0 0;font-size:14px;color:var(--mute)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.box{border:1px solid var(--line);padding:22px;font-size:15px;line-height:1.8;text-decoration:none;display:block}
+.box h3{font:700 13px var(--got);color:var(--red);margin:0 0 10px}
+.box .bn{font:800 20px var(--min);margin:0 0 8px}
+.box p{margin:0 0 10px}
+.lk{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.rel1{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
+.rel1 img{width:96px;aspect-ratio:4/5;object-fit:cover}
+.ad{background:#1b1916;position:relative}
+.ad span{position:absolute;top:8px;right:10px;font-size:11px;color:var(--mute)}
+.ad b{font:800 22px var(--min);display:block;margin:8px 0}
+.ad:hover b{color:var(--red)}
+.rank{margin-top:40px}
+.rank h2{font-size:20px;margin:0 0 12px}
+.rank ol{margin:0;padding-left:1.6em;display:grid;gap:8px;font-size:15px}
+.rank a{text-decoration:none}.rank a:hover{color:var(--red)}
+
+.site{background:rgba(12,11,10,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:0}
+.site .bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:64px;gap:12px;flex-wrap:nowrap}
+.site .logo img{height:34px;width:auto;display:block}
+.site .logo{justify-self:center}
+.rt{justify-self:end;display:flex;align-items:center;gap:6px}
+.ic{display:inline-flex;align-items:center;gap:10px;min-width:44px;min-height:44px;justify-content:center;background:none;border:0;color:var(--ink);cursor:pointer;font:500 13px var(--got);padding:0 6px;border-radius:999px}
+.ic:hover{background:#1f1c19}
+.menu{justify-self:start;flex-direction:row}
+.menu span{display:block;width:20px;height:1.5px;background:currentColor;position:relative}
+.menu span+span{position:absolute;margin-top:12px;opacity:0}
+.menu{position:relative}
+.menu::before,.menu::after{content:"";position:absolute;left:12px;width:20px;height:1.5px;background:currentColor;transition:transform .25s}
+.menu::before{top:16px}.menu::after{top:27px}
+.menu span{visibility:hidden}
+.menu em{font-style:normal;margin-left:30px}
+.menu[aria-expanded=true]::before{transform:translateY(5.5px) rotate(45deg)}
+.menu[aria-expanded=true]::after{transform:translateY(-5.5px) rotate(-45deg)}
+.subs{border:0;background:var(--red);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;min-height:auto}
+.subs:hover{background:#ff3b2f;color:#fff}
+.cats{border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid var(--line)}
+.cats .w{display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.cats a{flex:none;font-size:13px;color:var(--mute);text-decoration:none;padding:11px 12px;position:relative}
+.cats a:hover{color:var(--ink)}
+.cats a.on{color:var(--ink)}
+.cats a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--red)}
+.drawer{border-bottom:1px solid var(--line);background:#0c0b0a}
+.drawer .w{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding-block:28px 36px}
+.drawer nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 24px}
+.drawer nav a{font:800 26px/1.6 var(--min);text-decoration:none}
+.drawer nav a:hover{color:var(--red)}
+.drawer p{color:var(--mute);font-size:14px;align-self:end}
+@media(max-width:600px){.menu em,.subs{display:none}.cats .w{justify-content:flex-start}.drawer .w{grid-template-columns:1fr}}
+.menu::before,.menu::after{display:none}.menu em{margin-left:0}
+.hb{display:block;width:20px;height:12px;position:relative}
+.hb::before,.hb::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:currentColor;transition:transform .25s,top .25s}
+.hb::before{top:0}.hb::after{top:10.5px}
+.menu[aria-expanded=true] .hb::before{top:5.25px;transform:rotate(45deg)}
+.menu[aria-expanded=true] .hb::after{top:5.25px;transform:rotate(-45deg)}
+.menu{padding:0 12px}
+.cats .w{flex-wrap:nowrap;min-height:0;gap:0}.drawer .w{min-height:0}
+.hero{max-width:1240px;margin:40px auto 8px;padding:0 clamp(16px,4vw,40px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);border-bottom:0;align-items:center}
+.hero figure{max-height:76vh;aspect-ratio:832/998;border-radius:2px}
+.hero figure img{height:100%}
+.hero .t{padding:0}
+.hero h1{font-size:clamp(34px,4.6vw,64px)}
+.sub{font-size:clamp(17px,1.5vw,20px);line-height:1.8;margin-top:22px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;margin-top:20px}.hero figure{max-height:none}}
+.menu em{display:none}
+footer{padding:36px 0 56px;font-size:13px;color:var(--mute)}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<header class="site">
+  <div class="w bar">
+    <button type="button" class="ic menu" id="mb" aria-expanded="false" aria-controls="drawer"><i class="hb"></i><em>メニュー</em></button>
+    <a class="logo" href="#" title="残響 トップへ"><img src="img/logo_mark.png" alt="残響"></a>
+    <div class="rt">
+      <a class="ic" href="#" aria-label="検索"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <a class="subs" href="#">定期購読</a>
+    </div>
+  </div>
+  <nav class="cats" aria-label="カテゴリ"><div class="w"><a href="#" class="on">特集</a><a href="#">インタビュー</a><a href="#">ライブレポート</a><a href="#">レビュー</a><a href="#">連載</a><a href="#">ニュース</a><a href="#">最新号</a></div></nav>
+  <div class="drawer" id="drawer" hidden>
+    <div class="w"><nav aria-label="メニュー"><a href="#">特集</a><a href="#">インタビュー</a><a href="#">ライブレポート</a><a href="#">レビュー</a><a href="#">連載</a><a href="#">ニュース</a><a href="#">最新号</a><a href="#">バックナンバー</a></nav>
+    <p>今、鳴っている音楽を。<br>月刊「残響」毎月24日発売</p></div>
+  </div>
+</header>
+<div class="crumb"><div class="w"><a href="#">トップ</a><span>›</span><a href="#">特集</a><span>›</span>歪み歪み</div></div>
+
+<div class="hero">
+  <figure><img src="img/b_logovis.webp" alt="赤い筆文字の「歪み歪み」ロゴと、赤い絵の具で塗りつぶされた顔"><figcaption>歪み歪み ロゴビジュアル</figcaption></figure>
+  <div class="t">
+    <div>
+      <p class="kick">2026年12月号　初の巻頭特集　歪み歪み</p>
+      <h1><span><em>曲がった</em>まま、</span><span>行けるとこまで。</span></h1>
+      <p class="sub">傷口に名札をつけて差し出すような歌を、3人は昼の仕事の合間に鳴らしてきた。2023年結成の3ピース、歪み歪み（ひずみ ゆがみ）。その素顔と、連作『欠陥感情四象限』の歌詞世界に迫る、全14ページの巻頭特集。</p>
+    </div>
+    <p class="by"><time datetime="2026-12-12T12:00">2026.12.12 Sat 12:00</time><br>取材・文＝残響編集部　／　写真・ジャケット画像　Sonografica提供</p>
+  </div>
+</div>
+
+<div class="share"><div class="w">
+  <div class="tags"><a href="#">#歪み歪み</a><a href="#">#Sonografica</a><a href="#">#インタビュー</a><a href="#">#天ROCKFEST</a></div>
+  <div class="sns"><a href="#">X</a><a href="#">Facebook</a><a href="#">LINE</a><button type="button" id="cp">リンクをコピー</button></div>
+</div></div>
+<nav class="toc" aria-label="特集の目次"><div class="w">
+  <h2>この特集</h2>
+  <ol>
+    <li><a href="#history"><b>閉店後のホールで</b><span>ヒストリー</span></a></li>
+    <li><a href="#members"><b>3人の素顔</b><span>メンバー紹介</span></a></li>
+    <li><a href="#label"><b>Sonografica</b><span>所属レーベル</span></a></li>
+    <li><a href="#talk"><b>「まっすぐには歌えない」</b><span>3人インタビュー</span></a></li>
+    <li><a href="#night"><b>SKALL JAMMINの夜</b><span>ライブレポート</span></a></li>
+    <li><a href="#natsuten"><b>夏天、RED STAGE</b><span>出演記録</span></a></li>
+    <li><a href="#essay1"><b>宛先のない「君」</b><span>論考</span></a></li>
+    <li><a href="#quad"><b>欠陥感情四象限</b><span>図解</span></a></li>
+    <li><a href="#essay2"><b>刃を収めた歌</b><span>論考</span></a></li>
+    <li><a href="#words"><b>歪み歪みの言葉</b><span>キーワード辞典</span></a></li>
+    <li><a href="#sound"><b>音の解剖</b><span>サウンド</span></a></li>
+    <li><a href="#disc"><b>全曲ガイド</b><span>メンバー全員・全曲解説</span></a></li>
+    <li><a href="#chrono"><b>歪み歪みの一年</b><span>年表</span></a></li>
+    <li><a href="#after"><b>編集後記</b></a></li>
+  </ol>
+</div></nav>
+
+<main class="w">
+
+<div class="lead">
+  <p>歪み歪みと書いて、ひずみ ゆがみと読む。2023年、とあるライブハウスのドリンクカウンターから始まった3ピースだ。ギターとボーカル、作詞のBito。ベースのCony。ドラムのSoni。昼は古本屋と左官の現場とライブハウスで働き、夜に音を鳴らしてきた。</p>
+  <p>2025年12月22日、彼らはひとつの曲を出した。「僕は」。一行目は<span class="lyr">僕の肺はさ　僕の呼吸だけで一杯なんだよ</span>。そこから14日のうちに4曲が続き、連作『欠陥感情四象限』が揃った。フォークロックの骨格にサイケデリックなギターの毒を一滴垂らした音の上で、「僕」は欲しがり、拒み、騙されたがり、最後には自分の歪みそのものを「設定」だと暴いてみせる。</p>
+  <p>本特集では、3人の出会いと素顔を追い、これまでに出た7曲の歌詞が描く「欠陥」の地図を読み解く。</p>
+</div>
+
+
+<section id="history">
+  <div class="sh"><p>ヒストリー</p><h2>閉店後のホールで<small>ドリンカーと、古本屋と、左官職人</small></h2></div>
+  <div class="split">
+    <div class="cols" style="column-count:1">
+      <p>札幌出身のBitoは、上京してからずっと、SKALL JAMMINというライブハウスのカウンターに立っている。ドリンカーとして毎晩グラスを渡しながら、一番後ろから出演バンドを聴いてきた。「上手いバンドより、どっか壊れてるバンドの方が覚えてるんすよね」。</p>
+      <p>そのカウンターの常連に、古本屋で働くConyがいた。注文は毎回ジンジャーエール。立つのはいつも後ろの壁際で、話しかけても二言で会話が終わる。もう一人のSoniは左官職人だ。知り合いのバンドの搬入を手伝うと言って、現場帰りの作業着のまま、仕事用のワーゲンバスに機材を積んで現れた。搬入が終わっても、彼は帰らなかった。</p>
+      <p>2023年のある夜、閉店後のホールで3人は初めて音を合わせる。Conyが置き忘れのベースを鳴らし、Soniが出演バンドのドラムに座り、Bitoがギターを取った。何も決めないまま数分が過ぎて、Soniが笑った。「これ、バンドだろ」。</p>
+      <p>名前を付けたのはBitoだ。「人の心って、なんかがたがたで、曲がってるじゃないすか。まっすぐな人とか、たぶんいないし」。以来、3人は誰も仕事を辞めずに鳴らし続けてきた。平日の夜の枠に出て、休みを合わせてスタジオに入る。作詞はBito、作曲のクレジットは「歪み歪み」。曲は誰か一人のものにしない、と決めている。</p>
+    </div>
+    <figure class="fig"><img src="img/b_van.webp" alt="オレンジと白のワーゲンバスに乗った3人"><figcaption>Soniが左官の現場で使うワーゲンバス。いつの間にか機材車も兼ねるようになった</figcaption></figure>
+  </div>
+</section>
+
+<section id="members">
+  <div class="sh"><p>メンバー紹介</p><h2>3人の素顔</h2></div>
+  <div class="mem">
+    <article><img src="img/b_bito.webp" alt="丸メガネに黒いウェーブヘアの男性が、夜の路地でギターケースを背負っている">
+      <h3>Bito<small>Guitar, Vocal / 作詞</small></h3>
+      <p class="say">「Spotifyで知らない人の曲に当たるの、好きなんすよ。誰も知らない歌って、なんか本当っぽくないすか」</p>
+      <dl><dt>出身</dt><dd>北海道札幌市</dd><dt>生まれ</dt><dd>1995年</dd><dt>本業</dt><dd>ライブハウスSKALL JAMMINのドリンカー</dd><dt>機材</dt><dd>テレキャスター</dd><dt>得意料理</dt><dd>ナポリタン</dd><dt>家族</dt><dd>柴犬（散歩が日課）</dd><dt>愛車</dt><dd>Mini</dd></dl>
+    </article>
+    <article><img src="img/b_cony.webp" alt="白シャツの男性がジャズベースを弾いている">
+      <h3>Cony<small>Bass</small></h3>
+      <p class="say">「脇役って？笑わせるなよ。このバンド、地面に刺さってるのは俺の音だから」</p>
+      <dl><dt>出身</dt><dd>東京都</dd><dt>生まれ</dt><dd>1994年7月23日</dd><dt>本業</dt><dd>古本屋の店員</dd><dt>機材</dt><dd>Fender American Vintage '62 Jazz Bass／Ampeg SVT-CL</dd><dt>好きな音楽</dt><dd>The Smiths、椎名林檎、NUMBER GIRL</dd><dt>好物</dt><dd>夜中のインスタントラーメン</dd><dt>嫌いなもの</dt><dd>空気を読むこと</dd></dl>
+    </article>
+    <article><img src="img/b_soni.webp" alt="お団子ヘアの男性が赤い照明の中でドラムを叩いている">
+      <h3>Soni<small>Drums</small></h3>
+      <p class="say">「リズムでバンドを押し上げる。その瞬間が、何よりも気持ちいいんだ」</p>
+      <dl><dt>出身</dt><dd>神奈川県</dd><dt>生まれ</dt><dd>1993年1月23日</dd><dt>本業</dt><dd>左官職人</dd><dt>機材</dt><dd>CANOPUS The Bronze Snare</dd><dt>役回り</dt><dd>誰とでも打ち解けるムードメーカー</dd></dl>
+    </article>
+  </div>
+</section>
+
+<section id="label" style="background:#1a0605;border-top:0;margin:0 calc(-1*clamp(16px,4vw,40px));padding-inline:clamp(16px,4vw,40px)">
+  <div class="split" style="align-items:center">
+    <div>
+      <p class="kick">所属レーベル</p>
+      <h2 style="font-size:clamp(34px,4.6vw,58px);margin:0">Sonografica</h2>
+      <p class="yomi">ソノグラフィカ　／　Private Audio Label</p>
+      <p style="margin-top:20px">歪み歪みが所属するのは、プライベートレーベルのSonograficaだ。掲げる言葉は「Move to paint」。音を描き、配置し、試行錯誤する。その名のとおり、所属する11組のアーティストには、それぞれ絵の具の顔料の名前が与えられている。</p>
+      <p>歪み歪みは3組目。与えられた色は<b style="color:#ff3b2f">PR254　Pyrrole Red（ピロールレッド）</b>。赤い筆文字のロゴと、ジャケットに叩きつけられた赤。このバンドにこれ以上似合う色はない。</p>
+    </div>
+    <div style="text-align:center">
+      <div style="aspect-ratio:1;max-width:340px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5a3c,#d4140f 45%,#7a0806 100%);display:grid;place-items:center;color:#fff">
+        <div><div style="font:800 clamp(40px,6vw,64px)/1 var(--min)">PR254</div><div style="font-size:15px;margin-top:8px">Pyrrole Red</div><div style="font-size:13px;opacity:.8;margin-top:4px">03 / 11　歪み歪み</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="talk">
+  <div class="sh"><p>3人インタビュー</p><h2>「まっすぐには歌えない」<small>歪み歪みの3人に、連作と、これまでのことを聞いた</small></h2></div>
+  <figure class="fig wide" style="margin-bottom:40px"><img src="img/b_red.webp" alt="赤い照明のステージで、ギターを持つBitoとドラムのSoni"><figcaption>SKALL JAMMINのステージにて</figcaption></figure>
+  <div class="iv">
+    <p class="iq">――今日はよろしくお願いします。まず、3人はどんなバランスのバンドですか。</p>
+    <p><b class="b1">Bito（Gt/Vo）</b>バランス……どうなんすかね。あんまり考えたことないな。</p>
+    <p><b class="s1">Soni（Dr）</b>いや考えろよ（笑）。俺がアクセルで、Conyがブレーキで、Bitoがハンドル。でもハンドルが一番曲がってる。</p>
+    <p><b class="c1">Cony（Ba）</b>ブレーキじゃない。</p>
+    <p><b class="s1">Soni</b>じゃあ何。</p>
+    <p><b class="c1">Cony</b>……地面。</p>
+    <p><b class="b1">Bito</b>あー、それっぽい。それでいいんじゃないすか。</p>
+    <p class="iq">――作曲のクレジットは「歪み歪み」になっています。</p>
+    <p><b class="b1">Bito</b>あ、それは、なんか、誰が作ったかよくわかんなくなるんで。僕が歌詞持ってって、適当に弾いてたら二人がなんかやり始めて、気づいたら曲になってる、みたいな。だから全員でいいかって。</p>
+    <p><b class="s1">Soni</b>適当って言うなよ。こっちは真剣だから。</p>
+    <p><b class="b1">Bito</b>いや、僕が適当なだけで。</p>
+    <p class="iq">――『欠陥感情四象限』は、年末の2週間で5曲が揃いました。</p>
+    <p><b class="b1">Bito</b>そうなんすよね。最初に「僕は」ができて、なんかこれ一曲で終わんないなって。欲しいとか、いらないとか、嘘でいいとか、そういうのが四つくらいある気がして。四つって言ったら四象限じゃない？って、たしかSoniくんが。</p>
+    <p><b class="s1">Soni</b>言ってない。それConyでしょ。</p>
+    <p><b class="c1">Cony</b>言ってない。</p>
+    <p><b class="b1">Bito</b>……じゃあ僕か。覚えてないっす（笑）。</p>
+    <p><b class="s1">Soni</b>年末で現場も休みだったから、ほぼ毎日集まってたよな。大晦日も。</p>
+    <p><b class="c1">Cony</b>年越しそば、カップ麺だった。</p>
+    <p><b class="b1">Bito</b>あれ、僕がナポリタン作るって言ったのに、麺なくて。</p>
+    <p class="iq">――「ありがとうございました」では、自分の歪みを「設定」だと言い切っています。</p>
+    <p><b class="b1">Bito</b>あー……あれはなんだろうな。暗い歌とか書いてると、だんだん「わかってほしい感じの自分」になってくるんすよ。それがちょっと気持ち悪いなって思って、一回自分でつっこんどこうかなって。そんな深い意味はないです。たぶん。</p>
+    <p><b class="c1">Cony</b>あの曲、ライブでやると客が一番黙る。</p>
+    <p><b class="s1">Soni</b>で、最後の「ありがとう！」で全員叫ぶんだよ。あれ最高。</p>
+    <p class="iq">――歌詞の「僕」は、Bitoさん自身ですか。</p>
+    <p><b class="b1">Bito</b>半分くらい……いや、三割くらいかな。あとはカウンターから見てたお客さんとか、Spotifyで知らない人の曲聴いて、この人どんな人なんだろうって勝手に想像したりとか。だから、誰の話でもあるっていうか。まあ、曲がってない人とかいないんで。</p>
+    <p class="iq">――最後に、これからのことを。</p>
+    <p><b class="s1">Soni</b>もっとデカい音で、もっと遠くまで！</p>
+    <p><b class="c1">Cony</b>別に。鳴ってる一瞬があればいい。</p>
+    <p><b class="b1">Bito</b>えー、なんだろ。……とりあえず犬の散歩して、また書きます。まっすぐには歌えないんで、曲がったまま、行けるとこまで行けたらいいかなって感じです。</p>
+  </div>
+</div>
+</section>
+
+<section id="night">
+  <div class="sh"><p>ライブレポート</p><h2>SKALL JAMMINの夜<small>カウンターの内側から、ステージへ</small></h2></div>
+  <div class="split">
+    <div class="cols" style="column-count:1">
+      <p>平日の夜、開場の少し前。Bitoはカウンターの中で、製氷機から氷をすくっている。この日の歪み歪みは3バンド中の2番手。それまで彼は、いつもどおりドリンカーとしてグラスを渡し続ける。客の多くは、目の前でジンジャーエールを注いでいる男がこのあとステージに立つことを知らない。</p>
+      <p>1番手の終演と同時に、Bitoはエプロンを外してステージ袖に向かう。Soniは搬入口の前でスティックを回しながら、対バンのメンバーと笑っている。Conyは袖の暗がりで、壁にもたれたままチューニングをしている。三人ともほとんど喋らない。</p>
+      <p>暗転。Soniのカウントで始まったのは「おんなじ」だった。Bitoは最初の数行を、ほとんど語るように歌う。サビで照明が一気に赤くなり、Conyのベースが床を押し上げる。最後の「おめでとう」の一言のあと、フロアは一瞬だけ静まり返った。</p>
+      <p>ラストの曲で、Bitoはステージの床に倒れ込んだまま弾き続けた。演奏が終わると、何事もなかったように起き上がり、汗を拭いて、またカウンターに戻っていった。終演後、店の奥でSoniが「打ち上げ、Bitoのナポリタンな」と叫ぶ。それがこのバンドのいつもの夜だ。</p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <figure class="fig"><img src="img/b_mono.webp" alt="モノクロのステージで演奏するシルエット" loading="lazy"><figcaption>平日の夜、SKALL JAMMINのステージ</figcaption></figure>
+      <figure class="fig"><img src="img/b_floor.webp" alt="ステージの床に寝転んでギターを弾くBito" loading="lazy"><figcaption>ラストの曲。床に倒れたまま弾き続ける</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="natsuten">
+  <div class="sh"><p>出演記録</p><h2>夏天、RED STAGE<small>天 ROCKFEST 2026 THE SUMMER CAMP</small></h2></div>
+  <figure class="fig wide" style="margin:0 0 40px"><img src="img/b_fes.webp" alt="ドラムセット越しに見た野外ステージの観客" loading="lazy"><figcaption>ドラムセット越しに見たフロア</figcaption></figure>
+<div class="split">
+    <div class="cols" style="column-count:1">
+      <p>2026年7月24日から26日までの3日間、天 ROCKFEST 2026 THE SUMMER CAMPが開かれた。通称は「夏天」。前夜祭、Day1、Day2の3日間に全69組が出演し、その模様は天 ROCK FEST公式YouTubeチャンネルでプレミア公開された。</p>
+      <p>歪み歪みはこの夏天の最終日、7月26日のDay2に出演した。この夏、Soniのワーゲンバスは現場の道具を降ろしたまま、すっかり機材車になっていた。持ち時間で選んだのは、連作『欠陥感情四象限』の5曲すべてと「アンソロポス」。1曲目は「おんなじ」だった。</p>
+      <p>出番はフェスの最終日。連作の5曲を続けて演奏したあと、Bitoはギターを下ろさずにフロアへ話しかけた。歌詞ではあれほど歪んだ言葉を並べる男が、MCではぽつぽつと、ほとんど独り言のように喋る。</p>
+    </div>
+    <div>
+      <figure class="fig"><img src="img/b_wings.webp" alt="逆光のステージ袖からフロアを見るギタリスト" loading="lazy"><figcaption>夏天、開演直前のステージ袖（歪み歪みのライブ映像より）</figcaption></figure>
+      <ol class="chr" style="margin-top:24px">
+        <li><time>SE</time><i style="background:var(--mute)"></i><div><b>イントロ</b></div></li>
+        <li><time>1</time><i style="background:var(--yel)"></i><div><b>おんなじ</b></div></li>
+        <li><time>2</time><i style="background:var(--red)"></i><div><b>僕は</b></div></li>
+        <li><time>3</time><i style="background:var(--blu)"></i><div><b>嘘だよね</b></div></li>
+        <li><time>4</time><i style="background:var(--ink)"></i><div><b>ありがとうございました</b></div></li>
+        <li><time>5</time><i style="background:var(--grn)"></i><div><b>ちょうだい</b></div></li>
+        <li><time>MC</time><i style="background:var(--mute)"></i><div><b>MC</b></div></li>
+        <li><time>6</time><i style="background:var(--mute)"></i><div><b>アンソロポス</b></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="mc">
+    <p class="kick">MC（夏天・最終日）</p>
+    <p>みんな楽しんでる？<br><span>（うん、うん）</span><br>よかった。踊れた？<br><span>（うん、おー）</span><br>よかった。</p>
+    <p>次最後なんだけどさ。少しだけ話させて。<br>てんろっく、最終日。もう少しで終わっちゃうね。夢の時間。</p>
+    <p>いろいろあったけどさ、ぼくらは、音楽が好きなことはみんないっしょでさ。そういうことだけ考えて過ごしたいよね。</p>
+    <p>でさ、こういう企画してくれるのはさ、めっちゃすごいことだよ。ほんと。リスペクトしかない。ほんと。</p>
+    <p>だからさ、最後はありがとうで終われるように。みんなそれぞれにリスペクトできるようにしよう。<br>話し終わり。</p>
+    <p class="last">じゃあ最後やるよ。</p>
+  </div>
+  <div class="cols" style="margin-top:32px">
+    <p>「話し終わり」と自分で区切って、最後の「アンソロポス」へ。歌詞では「僕を特別にしてよ」と叫び、他人の幸せを「ちょうだい」とねだる男が、フェスの締めに口にしたのは、主催者と、同じ日に鳴らした全員への「リスペクト」だった。</p>
+    <p>歪んだ言葉を歌にするのは、言葉が歪んでいるからではないのかもしれない。まっすぐに言うと照れくさいことを、曲がった形でしか言えない人。MCのBitoは、そういう人に見えた。好きな歌への嫉妬を歌う「アンソロポス」で、歪み歪みの夏天は終わった。</p>
+  </div>
+</section>
+
+<section id="essay1">
+  <div class="sh"><p>論考</p><h2>宛先のない「君」<small>独り言を、相手の耳元でつぶやく歌</small></h2></div>
+  <div class="cols">
+    <h3>すがりつく文体</h3>
+    <p>歪み歪みの歌は、ほぼすべて「僕」が「君」に話しかける形で書かれている。語尾を並べるだけで、文体がわかる。「〜なんだよ」「ねぇ」「〜してよ」。説明する口調ではなく、すがりつく口調だ。主語の「僕」はどの曲でも少し幼い。けれど言っている中身は、幼さとは正反対の場所にある。</p>
+    <p>「僕は」では、他人を拒む理由を、心ではなく肺と脳の容量で語る。わがままを生理として差し出されると、聴き手はもう反論できない。</p>
+    <h3>答えない「君」</h3>
+    <p>「君」は語りかけられる相手でありながら、一度も答えない。歌詞の中に君の台詞は一行もない。だから曲はいつも、返事の来ない電話のように終わる。「お願いだから」「ねぇ　もっと」「おめでとう」。最後の一言が宙に残り、聴き手が代わりに受話器を持たされる。</p>
+    <p>君が応えないから、僕の欲望や拒絶は誰にも止められずに膨らんでいく。「おんなじ」では相手の本性が剥がれた瞬間を歓喜で迎え、<span class="lyr">ここから一緒に堕ちていこう</span>と誘う。ここで初めて「一緒に」と言うが、その誘いにも返事はない。</p>
+    <h3>自分を演じる自分</h3>
+    <p>そして連作の最後に置かれた「ありがとうございました」で、構図は裏返る。<span class="lyr">わざと汚した　あの曲だってさ／計算済みの　感情なんだよ</span>。歪んだ歌を作る自分を、作り手が自分で刺す。<span class="lyr">安全な鎖に　繋がれたまま</span>、翌日にはまた仕事に行く自分。病み系の表現に向けられる「どうせポーズだろ」という視線を、先回りして歌にしている。</p>
+    <p>この一曲があるせいで、ほかの曲の読み方も揺らぐ。「騙してて」は本心なのか。「優しい人間にしないでよ」は本気の拒絶なのか、拒絶を演じているだけなのか。聴き手には区別がつかない。その区別のつかなさまで含めて、歪み歪みという作品なのだと思う。</p>
+  </div>
+</section>
+
+<figure class="fig" style="max-width:560px;margin:48px auto 0"><img src="img/b_tongue.webp" alt="舌を出して叫ぶBitoの顔" loading="lazy"><figcaption>Bito</figcaption></figure>
+<blockquote>あぁ　本当に最低だよ<br>あぁ　本当に最高だよ<cite>──「おんなじ」</cite></blockquote>
+
+<section id="quad">
+  <div class="sh"><p>図解</p><h2>欠陥感情四象限<small>四つの欠陥と、一つの原点</small></h2></div>
+  <div class="quad" role="img" aria-label="欠陥感情四象限の図。横軸は欲しがる・拒む、縦軸は本物・偽物。左上におんなじ、右上に嘘だよね、左下にちょうだい、右下に僕は、中心にありがとうございました">
+    <div class="ax y">本物</div>
+    <div class="q t"><img src="img/onnaji.webp" alt=""><div><b style="color:var(--yel)">欲しがる × 本物</b><h3>おんなじ</h3><p>剥がれた正体に、ときめく。</p></div></div>
+    <div class="q t e"><img src="img/usodayone.webp" alt=""><div><b style="color:#7fa3ea">拒む × 本物</b><h3>嘘だよね</h3><p>本音はいらない。騙していて。</p></div></div>
+    <div class="ax y">偽物</div>
+    <div class="q"><img src="img/choudai.webp" alt=""><div><b style="color:var(--grn)">欲しがる × 偽物</b><h3>ちょうだい</h3><p>君の輝きなら、全部愛せる。</p></div></div>
+    <div class="q e"><img src="img/bokuha.webp" alt=""><div><b style="color:#ff5a4c">拒む × 偽物</b><h3>僕は</h3><p>優しい人間にしないでよ。</p></div></div>
+    <div></div><div class="ax">← 欲しがる</div><div class="ax">拒む →</div>
+    <div class="core"><img src="img/arigatou.webp" alt=""><span>原点<br>ありがとうございました</span></div>
+  </div>
+  <div class="qtext cols">
+    <p>『欠陥感情四象限』は5曲の連作だ。タイトルどおり四つの象限があるなら、軸は何か。本誌の読みでは、横軸は僕が「欲しがる」か「拒む」か、縦軸はその対象が「本物」か「偽物」かになる。</p>
+    <p>剥き出しの正体を愛する「おんなじ」は本物を欲しがり、眩しく見えるだけの他人の幸せを奪う「ちょうだい」は偽物を欲しがる。<span class="lyr">本当のことなんて　一つも聞きたくない</span>と言う「嘘だよね」は本物を拒み、「僕は」は押しつけられる「優しい人間」という偽物の役を拒む。</p>
+    <p>どの象限にも入らないのが「ありがとうございました」だ。四つの欠陥そのものを「設定」だと明かす、図の原点に立つ曲になる。4枚のジャケットは厚塗りの顔に黄・青・緑・赤を一色ずつ叩きつけ、原点の1枚だけが白と黒。配色まで四象限の形に収まっている。</p>
+    <p class="qnote">※ 軸の置き方は本誌の解釈で、作者の公式な設定ではない。</p>
+  </div>
+</section>
+
+<section id="essay2">
+  <div class="sh"><p>論考</p><h2>刃を収めた歌<small>四象限の外側にいる「僕」</small></h2></div>
+  <figure class="fig wide" style="margin:0 0 40px"><img src="img/b_sing.webp" alt="テレキャスターを弾きながら歌うBito" loading="lazy"><figcaption>テレキャスターを鳴らしながら歌うBito</figcaption></figure>
+<div class="cols">
+    <h3>語彙の貧しさという誠実</h3>
+    <p>連作のあと、同じ「僕」は刃をしまう。「ラブソングが歌えない」は、言葉の貧しさを隠さない。<span class="lyr">僕の語彙力じゃ　「好き」が限界で</span>。気の利いた比喩を捨て、語彙のなさを見せること自体が愛の証明になっている。最後に「愛してる」の代わりに手を<span class="lyr">強く握らせて</span>と頼むところで、この僕は初めて君の体に触れる。ジャケットも、この曲だけは厚塗りの顔ではなく、手描きの花束だ。</p>
+    <h3>好きな歌への嫉妬</h3>
+    <p>「アンソロポス」は、作り手としての僕の歌だ。歌詞のうまい歌、泣ける歌に振り回され、<span class="lyr">勝ち逃げのような結末</span>に一生挑み続ける。そして最後に<span class="lyr">同じ世界で逝きたいよ</span>。「生きたい」を「逝きたい」と書くその一文字に、歪み歪みの温度が凝縮されている。</p>
+
+  </div>
+</section>
+
+<blockquote class="r">同じ世界で逝きたいよ<cite>──「アンソロポス」</cite></blockquote>
+
+<section id="words">
+  <div class="sh"><p>キーワード辞典</p><h2>歪み歪みの言葉<small>歌詞の鍵になる六つの語</small></h2></div>
+  <dl class="gl" id="gl"></dl>
+</section>
+
+<section id="sound">
+  <div class="sh"><p>サウンド</p><h2>音の解剖<small>フォークの骨に、サイケの毒を一滴</small></h2></div>
+  <div class="big">
+    <div><strong style="font-size:clamp(34px,4vw,56px)">短調4・長調3</strong><span>四象限の4曲はすべて短調。種明かしの「ありがとうございました」と、四象限の外の2曲は長調</span></div>
+    <div><strong>78〜174</strong><span>BPMの幅。最も遅いのは「アンソロポス」、最も速いのは「ちょうだい」</span></div>
+    <div><strong>0:43</strong><span>サビに最も早く着く「ありがとうございました」。ほかの曲は1分前後まで溜める</span></div>
+  </div>
+  <div class="rec">
+    <dl>
+      <dt>ギター</dt><dd>多くの曲が、薄いクリーンや繊細なアルペジオで始まる。サビに入った瞬間に歪んだコードが厚く重なり、壁のように広がる。「ちょうだい」だけは最初から歪んだ刻みで前のめりに走り、「ラブソングが歌えない」では間奏にまっすぐなギターソロが入る。</dd>
+      <dt>ベース</dt><dd>低く、太く、うねる。前半はほとんど目立たずに底を支え、サビで推進力を足す。Conyの言う「地面」が、どの曲でもいちばん安定して鳴っている。</dd>
+      <dt>ドラム</dt><dd>タイトに刻み、フィルを合図にバンド全体を押し出す。「ちょうだい」ではサビでシンバルが一斉に開き、「アンソロポス」では控えめな導入から一気に立ち上がる。</dd>
+      <dt>声</dt><dd>Aメロは語りかけるように抑え、サビで叫びに近いところまで張る。この静と動の落差が、歪み歪みの曲の型になっている。「僕は」の後半で「かまわないでよ」を畳みかけるところや、「アンソロポス」の「なんで／どうして／どうやって」の畳みかけは、その落差がいちばん鋭く出る瞬間だ。</dd>
+    </dl>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>曲</th><th>BPM</th><th>キー</th><th>サビまで</th></tr></thead>
+      <tbody id="stbl"></tbody>
+    </table>
+    <p class="qnote" style="margin-top:12px">サビまで＝曲頭から最初のサビが始まるまでの時間。数値は音源の解析による。</p></div>
+  </div>
+<figure class="fig wide" style="margin:40px 0 0"><img src="img/b_cony_live.webp" alt="歪み歪みのロゴを背にベースを弾くCony" loading="lazy"><figcaption>「地面」を鳴らすCony</figcaption></figure>
+</section>
+
+
+
+
+
+
+<section id="disc">
+  <div class="sh"><p>メンバー全員・全曲解説</p><h2>全曲ガイド<small>7曲、メンバー全員のひとこと付き</small></h2></div>
+  <div class="disc" id="dg"></div>
+</section>
+
+<section id="chrono">
+  <div class="sh"><p>年表</p><h2>歪み歪みの一年<small>結成から夏天まで</small></h2></div>
+  <figure class="fig wide" style="margin:0 0 40px"><img src="img/b_sunset.webp" alt="夕焼けを背にドラムを叩くSoniのシルエット" loading="lazy"><figcaption>夕焼けの中で叩くSoni</figcaption></figure>
+<ol class="chr" id="chr"></ol>
+</section>
+
+</main>
+
+<section class="after" id="after">
+  <div class="w">
+    <div class="sh"><p>編集後記</p><h2>「おんなじだね」と言う声</h2></div>
+    <div class="body">
+      <p>この特集のために7曲の歌詞を何度も読み返した。読むたびに、こちらの見たくない部分を言い当てられる感覚があった。欲しがること、拒むこと、騙されたいこと、そして「特別だと言われたい」こと。どれも身に覚えがある。</p>
+      <p>歪み歪みの歌に救いはない。ただ、汚れを見つけて「おんなじだね」と笑う声がある。その声を聴いて少し楽になる夜があるなら、この音楽はもう誰かの役に立っている。</p>
+      <p>取材の帰り、SKALL JAMMINのカウンターでBitoがジンジャーエールを出してくれた。「曲がったまま、行けるとこまで」。その言葉がどこまで届くのか、次の曲を待ちたい。</p>
+      <p class="sig">残響編集部</p>
+    </div>
+  </div>
+</section>
+
+<section class="endbox"><div class="w">
+  <div class="pager" aria-label="ページ送り"><span class="cur">1</span><a href="#">2</a><a href="#">3</a><a href="#" class="nx">次ページ ›</a><p>次ページ：撮り下ろしアザーカットと、3人の機材紹介</p></div>
+  <div class="boxes">
+    <div class="box"><h3>プロフィール</h3><p class="bn">歪み歪み（ひずみ ゆがみ）</p>
+      <p>Bito（Gt/Vo）、Cony（Ba）、Soni（Dr）による3ピースバンド。2023年、ライブハウスSKALL JAMMINで結成。作詞はBito、作曲は歪み歪み名義。2025年12月から翌年1月にかけて連作『欠陥感情四象限』の5曲を発表。2026年7月、天 ROCKFEST 2026 THE SUMMER CAMPに出演。Sonografica所属。</p>
+      <p class="lk"><a href="https://open.spotify.com/intl-ja/artist/3tj9sPIAEwZbTk4SyAtT10">Spotify</a><a href="https://youtube.com/playlist?list=PLxpRgysXp3Gm6OgQmHL3bSaAfFxF-DK7d">YouTube</a><a href="https://bito999p-ctrl.github.io/sonografica/">Sonografica</a></p></div>
+    <div class="box"><h3>リリース情報</h3><div class="rel1"><img src="img/anthropos.webp" alt="「アンソロポス」ジャケット"><div><p class="bn">「アンソロポス」</p><p>2026年4月5日 配信<br>作詞：Bito　作曲：歪み歪み</p><p class="lk"><a href="https://open.spotify.com/intl-ja/artist/3tj9sPIAEwZbTk4SyAtT10">配信はこちら</a></p></div></div></div>
+    <a class="box ad" href="#"><span>広告</span><b>残響 2027年1月号</b><p>12月24日発売。特集「2026年、ライブハウスの片隅から」。定期購読なら送料無料。</p></a>
+  </div>
+</div></section>
+
+<section class="rel"><div class="w">
+  <h2>あわせて読みたい</h2>
+  <div class="relg">
+    <a href="#"><img src="img/b_mono.webp" alt="" loading="lazy"><span>特集</span><b>昼は働き、夜に鳴らす ── ライブハウスの片隅で続くバンドたち</b><time>2026.11.28</time></a>
+    <a href="#"><img src="img/b_cony_live.webp" alt="" loading="lazy"><span>連載　機材の話</span><b>第21回　古いジャズベースは、なぜ嘘をつかないのか</b><time>2026.12.05</time></a>
+    <a href="#"><img src="img/b_red.webp" alt="" loading="lazy"><span>レビュー</span><b>今月のインディー新譜　編集部が選んだ10枚</b><time>2026.12.10</time></a>
+  </div>
+  <div class="rank"><h2>アクセスランキング</h2><ol>
+    <li><a href="#">歪み歪み「曲がったまま、行けるとこまで」</a></li>
+    <li><a href="#">連載　機材の話　第21回　古いジャズベースは、なぜ嘘をつかないのか</a></li>
+    <li><a href="#">ライブハウスのドリンカーが選ぶ、終演後に聴きたい10曲</a></li>
+    <li><a href="#">今月のインディー新譜　編集部が選んだ10枚</a></li>
+    <li><a href="#">特集　昼は働き、夜に鳴らす</a></li>
+  </ol></div>
+</div></section>
+
+<footer><div class="w">
+  <div class="fl"><a class="logo" href="#" title="残響 トップへ"><img src="img/logo_full.png" alt="残響 ZANKYO　今、鳴っている音楽を。" style="height:72px;width:auto"></a>
+  <nav aria-label="フッター"><a href="#">最新号</a><a href="#">バックナンバー</a><a href="#">定期購読</a><a href="#">広告掲載</a><a href="#">お問い合わせ</a><a href="#">プライバシーポリシー</a></nav></div>
+  <p style="color:var(--ink);font-size:15px">歪み歪み　<a href="https://open.spotify.com/intl-ja/artist/3tj9sPIAEwZbTk4SyAtT10">Spotify</a>　／　<a href="https://youtube.com/playlist?list=PLxpRgysXp3Gm6OgQmHL3bSaAfFxF-DK7d">YouTube</a>　／　<a href="https://suno.com/playlist/20aa266e-cde7-4115-9795-30e75c164d01">Suno</a>　／　所属レーベル <a href="https://bito999p-ctrl.github.io/sonografica/">Sonografica</a></p>
+  <p>「残響」は、この特集のために作った架空の雑誌です。歌詞の引用はすべて歪み歪みの楽曲から。</p>
+  <p>四象限の軸とキーワードの読みは本誌の解釈です。発表日は Suno の表示による。</p>
+  <p>© 2026 残響編集部</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S=[
+ {t:"おんなじ",s:"欠陥感情四象限",img:"onnaji",d:"2025.12.31",m:"v5",len:"3:41",p:340,l:104,id:"119f610f-0910-4070-8b05-3f0ba18ce724",c:"var(--yel)",
+  r:"相手の化けの皮が剥がれた瞬間を、軽蔑ではなく歓喜で迎える。サビは最低と最高を同じ高さのメロディに並べ、最後に「おめでとう」と一言だけ置いて終わる。連作の中心にある曲。",q:"ここから一緒に堕ちていこう",w:"Bito",cm:"大晦日に作ったやつ。みんな同じだったらいいのにって思って書いたら、こうなりました"},
+ {t:"ちょうだい",s:"欠陥感情四象限",img:"choudai",d:"2025.12.27",m:"v5",len:"3:53",p:108,l:27,id:"76a84161-e866-47fb-a194-ccb797574984",c:"var(--grn)",
+  r:"他人の幸せを「臓物」と呼び、欲しがることをそのまま他人の解体として描く。奪っても味がしない虚しさまで書き切った、空っぽの形を確かめる歌。",q:"君のその　きらきらしてる臓物を",w:"Soni",cm:"BPM174。俺の腕が一番死ぬ曲（笑）。でも一番気持ちいい"},
+ {t:"嘘だよね",s:"欠陥感情四象限",img:"usodayone",d:"2025.12.23",m:"v5",len:"4:28",p:225,l:20,id:"96957030-34a3-4e81-9348-e6ef6d414613",c:"#7fa3ea",
+  r:"嘘だとわかったうえで、その温かさに甘える。この曲だけは音程の不安定さ、デチューン、テープの揺れまでスタイルで指定していて、嘘を信じたい心の揺れが音の揺れとして聴こえる。9音源でいちばん長い4分28秒。",q:"君の嘘だけが　今の僕の　たった一つの光なんだ",w:"Cony",cm:"わざと揺らしてる。気持ち悪いくらいが、この歌詞には合ってた"},
+ {t:"僕は",s:"欠陥感情四象限",img:"bokuha",d:"2025.12.22",m:"v5",len:"3:53",p:183,l:21,p2:119,l2:23,id:"badfaa75-f7a8-4b15-a7a2-52062bf20768",c:"#ff5a4c",
+  r:"すべての始まりの曲。他人を拒む理由を肺と脳の容量で語る。",q:"僕のことを　優しい人間にしないでよ",w:"Bito",cm:"最初の曲です。しんどかった時期の。……まあ、今もちょっとしんどいっす"},
+ {t:"ありがとうございました",s:"欠陥感情四象限",img:"arigatou",d:"2026.01.04",m:"v5",len:"3:14",p:133,l:54,id:"cfce49e8-ed87-4ffc-a797-ece8f7ca15d1",c:"var(--ink)",
+  r:"連作の原点にして種明かし。歪んだ歌を作る自分そのものを「設定」と呼んで暴き、それでも「特別だと言って」と叫ぶ。終盤は語尾が感嘆符に変わる。",q:"認めてよ　認めてよ",w:"Soni",cm:"最後の「ありがとう！」は毎回全員で叫ぶ。喉が終わる"},
+ {t:"ラブソングが歌えない",s:"",img:"lovesong",d:"2026.02.13",m:"v5",len:"3:59",p:150,l:39,id:"2a3256be-ace4-492a-a473-72744bdf7e46",c:"var(--ink)",
+  r:"刃を持たない、まっすぐなラブソング。語彙の貧しさを隠さないことで誠実さが際立つ。ジャケットは唯一の、手描きの花束。",q:"「愛してる」の代わりに　強く握らせて",w:"Bito",cm:"これだけは、ちゃんと好きな人に向けて書きました。誰かは言わないっす"},
+ {t:"アンソロポス",s:"",img:"anthropos",d:"2026.04.05",m:"",len:"3:42",p:281,l:48,id:"c02b278a-528a-4ee8-8986-973e70e47043",c:"var(--ink)",
+  r:"好きな歌への憧れと嫉妬を歌う、作り手の歌。目隠しをした男のジャケットどおり、見えない他人の世界を見たいと願う。",q:"同じ世界で逝きたいよ",w:"Cony",cm:"好きな歌に嫉妬する歌。わかる。古本屋で毎日嫉妬してるから"}
+];
+
+const G=[
+ ["嘘","うそ","「嘘だよね」で、僕は嘘に「ありがとう」と言う。真実より嘘のほうが温かい、という逆転が、この作品の基本の向きを決めている。"],
+ ["臓物","ぞうもつ","「ちょうだい」で、他人の幸せを指す語。内臓と言い換えたとたん、欲しがることが奪うことになり、奪うことが解体になる。"],
+ ["鎖","くさり","「ありがとうございました」の「安全な鎖」。狂ったフリをしても、日常に繋がれたまま。歪みが演技でありうることを、作り手が自ら認める語。"],
+ ["境界線","きょうかいせん","「アンソロポス」の「好きと嫌いの境界線」「今と夢の境界線」。歪み歪みの歌は、いつも二つのものの境目に立っている。"],
+ ["逝きたい","いきたい","「アンソロポス」の結び。「生きたい」と同じ音で、別の字。生と死、憧れと破滅が一文字の差で重なる。"],
+ ["ありがとう","ありがとう","「嘘だよね」では嘘への感謝、「ありがとうございました」では叫び。礼の言葉が、歪み歪みでは一番ねじれた感情の出口になる。"]
+];
+document.getElementById("gl").innerHTML=G.map(([w,r,t])=>`<div><dt>${esc(w)}<small>${esc(r)}</small></dt><dd>${esc(t)}</dd></div>`).join("");
+
+
+
+document.getElementById("dg").innerHTML=S.map(s=>`<article class="d"><img src="img/${s.img}.webp" alt="「${esc(s.t)}」のジャケット" loading="lazy"><h3 style="border-left:4px solid ${s.c}">${esc(s.t)}</h3><p class="m">${s.s?esc(s.s)+" ／ ":""}${s.d} ／ ${s.len}${s.m?" ／ Suno "+s.m:""}</p><p>${esc(s.r)}</p><q>${esc(s.q)}</q><p class="cm"><b>${esc(s.w)}</b>${esc(s.cm)}</p><a href="https://suno.com/song/${s.id}">Sunoで聴く →</a></article>`).join("");
+
+const C=[
+ ["2025.12.22","僕は","欠陥感情四象限の1曲目","var(--red)",1],
+ ["2025.12.23","嘘だよね","翌日。音程をわざと揺らした一曲","var(--blu)",1],
+ ["2025.12.27","ちょうだい","","var(--grn)",1],
+ ["2025.12.31","おんなじ","大晦日。連作の中心になる曲","var(--yel)",1],
+ ["2026.01.04","ありがとうございました","連作が揃う。原点にして種明かし","var(--ink)",1],
+ ["2026.02.13","ラブソングが歌えない","四象限の外へ。初めての花束のジャケット","var(--mute)",0],
+ ["2026.04.05","アンソロポス","作り手としての僕を歌う","var(--mute)",0],
+ ["2026.07.26","天 ROCKFEST 2026 THE SUMMER CAMP","夏天の最終日に出演。連作の5曲とアンソロポスを演奏","var(--red)",0]
+];
+document.getElementById("chr").innerHTML=C.map(([d,t,n,c,h],i)=>(i===0?`<li><time>23</time><i style="background:var(--mute)"></i><div><b>歪み歪み結成</b><span>SKALL JAMMINで、Bito・Cony・Soniが出会う</span></div></li>`:"")+(i===5?`<li class="bk">── ここまでの14日間で『欠陥感情四象限』</li>`:"")+`<li class="${h?"hl":""}"><time>${d.slice(2)}</time><i style="background:${c}"></i><div><b>${esc(t)}</b>${n?`<span>${esc(n)}</span>`:""}</div></li>`).join("");
+const ST=[["おんなじ",101,"G#m","1:00"],["ちょうだい",174,"F#m","1:18"],["嘘だよね",90,"Bm","1:20"],["僕は",90,"G#m","1:06"],["ありがとうございました",123,"E♭","0:43"],["ラブソングが歌えない",87,"C","1:08"],["アンソロポス",78,"B♭","1:13"]];
+document.getElementById("stbl").innerHTML=ST.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td>${esc(r[2])}</td><td class="n">${r[3]}</td></tr>`).join("");
+const pg=document.getElementById("prog");
+addEventListener("scroll",()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+document.getElementById("cp").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent="コピーしました"}catch(_){e.target.textContent="コピーできませんでした"}});
+for(const a of document.querySelectorAll('a[href="#"]'))a.addEventListener("click",ev=>{ev.preventDefault();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+const mb=document.getElementById("mb"),dr=document.getElementById("drawer");
+mb.addEventListener("click",()=>{const o=mb.getAttribute("aria-expanded")==="true";mb.setAttribute("aria-expanded",String(!o));dr.hidden=o});
+}
+</script>
+</body>
+</html>
