@@ -608,6 +608,19 @@ blockquote cite{text-align:left!important}
 .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(17,17,17,.72);border:1px solid rgba(255,255,255,.6)}
 .pl::after{content:"";position:absolute;left:34px;top:26px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #fff}
 .mvp:hover .pl{background:#a3141c;border-color:#a3141c}
+/* editor's note: PR254 band */
+.after{background:#c7262e!important;color:#fff!important;border-top:0!important;padding-block:clamp(72px,9vw,140px)!important;counter-increment:sec}
+.after .sh::before{color:#fff!important;opacity:.9}
+.after .sh p{color:rgba(255,255,255,.75)!important}
+.after .sh h2{color:#fff!important}
+.after .sh h2::after{content:"PR254　Pyrrole Red";display:block;font:600 11px var(--lat);letter-spacing:.3em;color:rgba(255,255,255,.7);margin-top:18px}
+.after .body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.after .body>*{grid-column:3/11}
+.after .body p{color:#fff!important;font-size:16.5px!important;line-height:2.1;margin:0 0 1.3em;text-indent:1em}
+.after .body .ed1{font:700 clamp(18px,1.6vw,21px)/2 var(--got)!important;text-indent:0}
+.after .sig{color:#fff!important;text-align:right;text-indent:0!important;font:600 12px var(--lat)!important;letter-spacing:.24em;border-top:1px solid rgba(255,255,255,.5);padding-top:16px;margin-top:2em!important}
+.after ::selection{background:#fff;color:#c7262e}
+@media(max-width:760px){.after .body>*{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -925,9 +938,12 @@ blockquote cite{text-align:left!important}
   <div class="w">
     <div class="sh"><p>編集後記</p><h2>「おんなじだね」と言う声</h2></div>
     <div class="body">
-      <p>この特集のために7曲の歌詞を何度も読み返した。読むたびに、こちらの見たくない部分を言い当てられる感覚があった。欲しがること、拒むこと、騙されたいこと、そして「特別だと言われたい」こと。どれも身に覚えがある。</p>
+      <p class="ed1">この特集のために7曲の歌詞を何度も読み返した。読むたびに、こちらの見たくない部分を言い当てられる感覚があった。欲しがること、拒むこと、騙されたいこと、そして「特別だと言われたい」こと。どれも身に覚えがある。</p>
       <p>歪み歪みの歌に救いはない。ただ、汚れを見つけて「おんなじだね」と笑う声がある。その声を聴いて少し楽になる夜があるなら、この音楽はもう誰かの役に立っている。</p>
-      <p>取材の帰り、SKALL JAMMINのカウンターでBitoがジンジャーエールを出してくれた。「曲がったまま、行けるとこまで」。その言葉がどこまで届くのか、次の曲を待ちたい。</p>
+      <p>取材は3回に分けて行った。1回目はBitoが30分遅れてきた。理由を聞くと「柴犬が帰りたがらなくて」と言う。2回目はSoniの現場が押して、ワーゲンバスの荷台に漆喰の袋を積んだまま3人がやってきた。3回目は、Conyが古本屋の閉店作業を終えるのを待って、深夜のファミレスで話を聞いた。そろってテーブルを囲んだのは結局その一度きりだったが、3人が同じ方向を向いて話すのを見たのも、その夜だけだった。</p>
+      <p>インタビューで、Conyは自分のベースを「地面」と言った。Soniは「アクセル」、Bitoは何も言わずに笑っていた。この3人は、互いをうまく説明しない。説明しないまま、同じ音の上に立っている。その立ち方は、歌詞の中の「僕」と「君」の距離によく似ている。近づきすぎず、離れきらない。曲がった者同士が曲がったまま並ぶと、案外まっすぐな列になる。</p>
+      <p>夏天のステージの最後、Bitoは「ありがとうで終われるように」と言ってギターを構え直した。あれは演出ではなかったと思う。誰かと同じ場所で音楽が好きだと言えることを、彼は本気で喜んでいた。皮肉と自嘲で組み上げた歌の、いちばん底にある素直さが、あの数分間だけ表に出ていた。</p>
+      <p>取材の帰り、SKALL JAMMINのカウンターでBitoがジンジャーエールを出してくれた。「曲がったまま、行けるとこまで」。その言葉がどこまで届くのか、次の曲を待ちたい。そのときは、Bitoが約束したきり作っていないナポリタンの話も、ついでに聞かせてもらうつもりだ。</p>
       <p class="sig">残響編集部</p>
     </div>
   </div>
