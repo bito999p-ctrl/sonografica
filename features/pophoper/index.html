@@ -20,7 +20,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c0b0a;--ink:#efebe3;--mute:#a59f95;--line:#2c2926;--red:#e0261b;--yel:#e8c21a;--grn:#45b13c;--blu:#3a6cc9;--min:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;--got:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -817,6 +817,75 @@ footer{background:#2b2550!important}
 #album .qtext{max-width:980px;margin:clamp(28px,4vw,48px) auto 0}
 @media(max-width:1100px){.trk{grid-template-columns:repeat(3,minmax(0,1fr))}.ecg{display:none}}
 @media(max-width:760px){.alb{grid-template-columns:1fr}.albj{position:static;max-width:240px;margin:0 auto!important}.trk{grid-template-columns:1fr 1fr;gap:10px}.trk li:nth-child(3){grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}.trk li:nth-child(3) img{width:42%;margin:0 8px 0 0}.trk li:nth-child(3)>:not(img){flex:1 1 50%}}
+/* 01 sound anatomy */
+.anat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.an{background:#fff;border-radius:24px;padding:18px 18px 20px;box-shadow:0 0 0 2px var(--line),0 6px 0 var(--c)}
+.an header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 10px;margin-bottom:12px}
+.an header b{grid-row:1/3;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 15px var(--lat)}
+.an h3{margin:0;font:700 20px/1.2 var(--maru)!important}
+.an header span{font:700 12px var(--maru);color:var(--c)}
+.mt{display:grid;gap:6px;margin:0 0 14px;padding:12px;background:var(--soft);border-radius:16px}
+.mt p{margin:0;display:grid;grid-template-columns:4.6em 1fr;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.mt i{font-style:normal}
+.mt span{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--c) calc(var(--v)*10%),rgba(0,0,0,.08) 0)}
+.an dl{margin:0;display:grid;gap:4px}
+.an dt{font:700 11.5px var(--maru);color:var(--c);margin-top:6px}
+.an dd{margin:0;font-size:13.5px;line-height:1.75;color:var(--char)}
+.an dt:last-of-type{margin-top:10px}
+.an dd:last-of-type{background:var(--soft);border-radius:12px;padding:8px 10px;font-weight:600}
+.amap{margin:clamp(30px,4vw,48px) 0 0!important;background:#fff;border-radius:26px;padding:clamp(16px,2.4vw,28px);box-shadow:0 0 0 2px var(--line)}
+.amap figcaption{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:14px}
+.amap figcaption b{font:700 17px var(--maru)}
+.amap figcaption span{font-size:12px;color:var(--mute)}
+.ah,.lt{position:relative;height:28px;margin-left:4.5em}
+.ah span{position:absolute;top:0;height:100%;display:grid;place-items:center;font-size:11px;color:var(--mute);border-left:1px dashed var(--line);white-space:nowrap;overflow:hidden}
+.ah span.hot{color:#fff;background:var(--or);border-radius:8px;font-weight:700;overflow:visible;z-index:1;min-width:4em;font-size:10.5px;transform:translateX(-30%)}
+.ln{display:grid;grid-template-columns:4.5em 1fr;align-items:center;margin-top:6px}
+.ln b{font:700 13px var(--maru)}
+.ln .lt{margin-left:0;background:var(--soft);border-radius:10px;overflow:hidden}
+.lt i{position:absolute;top:4px;bottom:4px;border-radius:6px}
+.lt i.l1{background:var(--c);opacity:.32}
+.lt i.l2{background:var(--c)}
+.ax2{position:relative;height:18px;margin:6px 0 0 4.5em;font:600 11px var(--lat);color:var(--mute)}
+.ax2 span{position:absolute;top:0}
+.ax2 span:nth-child(2),.ax2 span:nth-child(3){transform:translateX(-50%)}
+.amap .qnote{margin:10px 0 0}
+#sound .rec>.scroll{grid-column:1/-1!important;max-width:760px}
+/* 02 roots */
+.rlead{max-width:760px;margin:0 0 clamp(22px,3vw,34px);font-size:16px;line-height:1.95}
+.roots{display:grid;gap:16px}
+.roots article{display:grid;grid-template-columns:150px minmax(0,1.4fr) minmax(0,1fr);gap:8px 26px;align-items:center;background:#fff;border-radius:26px;padding:18px 22px;box-shadow:0 0 0 2px var(--line);border-left:8px solid var(--c)}
+.who{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.who img{width:88px;height:88px;border-radius:50%!important;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 4px var(--c)}
+.who b{font:700 18px var(--maru)}
+.who small{display:block;font:600 11px var(--lat);color:var(--c);letter-spacing:.12em}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.pair>i{font-style:normal;font-size:22px;color:var(--c);font-weight:700}
+.rec1{background:var(--soft);border-radius:16px;padding:12px 14px}
+.rec1.now{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.rec1 span{display:block;font:700 10.5px var(--maru);color:var(--mute);letter-spacing:.04em}
+.rec1 h3{margin:4px 0 2px;font:700 16px/1.3 var(--lat)!important;font-style:italic}
+.rec1 p{margin:0;font-size:12.5px;color:var(--char)}
+.roots .link{margin:0;font-size:14px;line-height:1.8;color:var(--char)}
+.roots q{grid-column:2/-1;font:700 15px var(--maru);color:var(--c);quotes:"「" "」"}
+/* 03 notebook */
+.nb{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 22px;padding:8px 4px}
+.pg{flex:0 1 360px}
+.pg{position:relative;background:#fffdf7;background-image:linear-gradient(transparent 31px,#dbe7f3 31px,#dbe7f3 32px,transparent 32px);background-size:100% 32px;background-position:0 56px;border-radius:6px 18px 18px 6px;padding:20px 20px 18px 40px;box-shadow:0 1px 0 #e9dccb,0 10px 22px -14px rgba(80,50,20,.45);transform:rotate(var(--r,0deg));font-family:"Klee One","Yomogi",var(--maru);color:#33302c}
+.pg::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:2px;background:#f1b8b8}
+.pg::after{content:"";position:absolute;top:-10px;right:22px;width:64px;height:22px;background:rgba(243,199,91,.75);transform:rotate(4deg);border-radius:2px}
+.pg:nth-child(3n+2)::after{background:rgba(140,196,234,.75);transform:rotate(-5deg)}
+.pg:nth-child(3n)::after{background:rgba(242,169,186,.8)}
+.pg h3{margin:0 0 6px;font:600 17px/1.5 "Klee One","Yomogi",var(--maru)!important;color:var(--red)}
+.pg h3 small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.pg ol{list-style:none;margin:0;padding:0}
+.pg li{font-size:17px;line-height:32px}
+.pg s{color:#9a948c;text-decoration-color:#c0392b;text-decoration-thickness:2px}
+.pg .mg{margin:10px 0 0;display:inline-block;font-size:14px;color:#c0392b;border:2px solid #c0392b;border-radius:999px;padding:1px 12px;transform:rotate(-2deg)}
+.pg .cap{margin:10px 0 0;font:500 12px/1.6 var(--maru);color:var(--mute)}
+.nbq{margin-left:8px;font-family:"Klee One",var(--maru);color:var(--ink)}
+@media(max-width:1100px){.anat{grid-template-columns:1fr 1fr}.roots article{grid-template-columns:120px 1fr}.roots .link,.roots q{grid-column:1/-1}}
+@media(max-width:760px){.anat{grid-template-columns:1fr}.roots article{grid-template-columns:1fr;padding:16px}.pair{grid-template-columns:1fr}.pair>i{transform:rotate(90deg);justify-self:center}.who{flex-direction:row;justify-content:flex-start}.who img{width:56px;height:56px}.ah span{font-size:0}.ah span.hot{font-size:10px}.ln,.ah,.ax2{font-size:12px}.pg{flex-basis:100%}}
 @media(max-width:760px){
  .hops{grid-template-columns:1fr!important;gap:10px!important}
  .hops li{border-radius:999px!important}
@@ -851,7 +920,7 @@ footer{background:#2b2550!important}
     <div>
       <p class="kick">2026年12月号　特集　pophoper🎈</p>
       <h1><span><em>ポップ</em>を跳ねて、</span><span>メロディで勝負する。</span></h1>
-      <p class="sub">大学ジャズ研の4人が、卒業から4年たって再び集まった。やりたいのはジャズではなく、ポップ。高校のブレザーを普段着にしている「表現の奴隷」と、腕を見せびらかさない3人。pophoper（ポップホッパー）の1年と、11曲の歌詞世界を追う全12ページの特集。</p>
+      <p class="sub">大学ジャズ研の4人が、卒業から4年たって再び集まった。やりたいのはジャズではなく、ポップ。高校のブレザーを普段着にしている「表現の奴隷」と、腕を見せびらかさない3人。pophoper（ポップホッパー）の1年と、11曲の歌詞世界を追う全14ページの特集。</p>
     </div>
     <p class="by"><time datetime="2026-12-12T18:00">2026.12.12 Sat 18:00</time><br>取材・文＝残響編集部　／　写真・ジャケット画像　Sonografica提供</p>
   </div>
@@ -866,8 +935,10 @@ footer{background:#2b2550!important}
   <ol>
     <li><a href="#history"><b>中古レコード屋で再会するまで</b></a></li>
     <li><a href="#members"><b>4人の素顔</b></a></li>
+    <li><a href="#roots"><b>4人の音楽的ルーツ</b></a></li>
     <li><a href="#label"><b>所属レーベル、Sonografica</b></a></li>
     <li><a href="#talk"><b>4人インタビュー「勝負はメロディで」</b></a></li>
+    <li><a href="#note"><b>紅の歌詞ノート</b></a></li>
     <li><a href="#hop"><b>11曲で跳んだポップの地図</b></a></li>
     <li><a href="#essay1"><b>「ひとり」の書き換え</b></a></li>
     <li><a href="#album"><b>心臓衝動デリバリー</b></a></li>
@@ -926,6 +997,54 @@ footer{background:#2b2550!important}
   </div>
 </section>
 
+<section id="roots">
+  <div class="sh"><p>ルーツ</p><h2>4人の音楽的ルーツ<small>ジャズ研で聴いた1枚と、いまにつながる1枚</small></h2></div>
+  <p class="rlead">4人はジャズ研究会で出会った。だが、いまやっているのはポップだ。その間をつなぐ2枚を、1人ずつ挙げてもらった。</p>
+  <div class="roots">
+    <article style="--c:#b8560c">
+      <div class="who"><img src="img/m_beni.webp" alt="" loading="lazy"><b>紅<small>Vo</small></b></div>
+      <div class="pair">
+        <div class="rec1"><span>ジャズ研時代の1枚</span><h3>Chet Baker Sings</h3><p>Chet Baker（1954）</p></div>
+        <i aria-hidden="true">→</i>
+        <div class="rec1 now"><span>いまにつながる1枚</span><h3>SUNSHOWER</h3><p>大貫妙子（1977）</p></div>
+      </div>
+      <p class="link">声を張らずに、言葉の温度だけで届かせる。ジャズ研で歌ったスタンダードの距離感が、いまの語るような歌い方に残っている。</p>
+      <q>張らなくても、ちゃんと届く。この2枚で知りました</q>
+    </article>
+    <article style="--c:#2f72a6">
+      <div class="who"><img src="img/m_igarashi.webp" alt="" loading="lazy"><b>五十嵐<small>Gt</small></b></div>
+      <div class="pair">
+        <div class="rec1"><span>ジャズ研時代の1枚</span><h3>Midnight Blue</h3><p>Kenny Burrell（1963）</p></div>
+        <i aria-hidden="true">→</i>
+        <div class="rec1 now"><span>いまにつながる1枚</span><h3>FOR YOU</h3><p>山下達郎（1982）</p></div>
+      </div>
+      <p class="link">少ない音で、曲を前に運ぶ。ブルージーな短いフレーズと、シティポップのカッティング。どちらも、弾きすぎないことで格好よくなる。</p>
+      <q>ソロより、カッティングで一曲もたせるほうが難しいし、かっこいい</q>
+    </article>
+    <article style="--c:#2b7a4f">
+      <div class="who"><img src="img/m_tsuda.webp" alt="" loading="lazy"><b>津田<small>Ba</small></b></div>
+      <div class="pair">
+        <div class="rec1"><span>ジャズ研時代の1枚</span><h3>Kind of Blue</h3><p>Miles Davis（1959）</p></div>
+        <i aria-hidden="true">→</i>
+        <div class="rec1 now"><span>いまにつながる1枚</span><h3>What's Going On</h3><p>Marvin Gaye（1971）</p></div>
+      </div>
+      <p class="link">歩くベースが、歌うベースになる。ポール・チェンバースの4ビートと、ジェームス・ジェマーソンの動き回るライン。その間に、いまの津田がいる。</p>
+      <q>ジャズで覚えた歩き方を、ポップの中でやってるだけです</q>
+    </article>
+    <article style="--c:#b83d63">
+      <div class="who"><img src="img/m_ogikubo.webp" alt="" loading="lazy"><b>荻窪<small>Dr</small></b></div>
+      <div class="pair">
+        <div class="rec1"><span>ジャズ研時代の1枚</span><h3>At the Pershing: But Not for Me</h3><p>Ahmad Jamal（1958）</p></div>
+        <i aria-hidden="true">→</i>
+        <div class="rec1 now"><span>いまにつながる1枚</span><h3>Aja</h3><p>Steely Dan（1977）</p></div>
+      </div>
+      <p class="link">動かないことで、揺らす。「Poinciana」で同じパターンを叩き続けるヴァーネル・フォーニア。録音のたびに精度を求められる『Aja』のドラム。荻窪の「床」は、この2枚でできている。</p>
+      <q>ずっと同じことをしてるのに、ずっと気持ちいい。それが目標</q>
+    </article>
+  </div>
+  <p class="qnote">※ 作品はメンバー本人の選。年は初出の発売年。</p>
+</section>
+
 <section id="label" style="background:#1a0605;border-top:0;margin:0 calc(-1*clamp(16px,4vw,40px));padding-inline:clamp(16px,4vw,40px)">
   <div class="split" style="align-items:center">
     <div>
@@ -972,6 +1091,44 @@ footer{background:#2b2550!important}
     <p><b class="s1">荻窪</b>俺はここにいます。</p>
     <p><b class="b1">紅</b>書きたいことがあるので、書きます。……あと、プリン買って帰ります。</p>
   </div>
+</section>
+
+<section id="note">
+  <div class="sh"><p>創作ノート</p><h2>紅の歌詞ノート<small>書いて、消して、また書く</small></h2></div>
+  <p class="rlead">紅は、どこへ行くにもノートを持ち歩く。本を読みながら、音楽を聴きながら、浮かんだ言葉をその場で書きつける。そのノートから5ページを、本人の許可を得て載せる。消した跡も、そのままにしてある。</p>
+  <div class="nb">
+    <article class="pg" style="--r:1deg">
+      <h3>白昼夢ミューート<small>ノートの1ページ目</small></h3>
+      <ol><li><s>聞こえないなら　それでいい</s></li><li>聞こえなくても　もういいよ</li><li>雪をぜんぶ　わたしの手で</li><li>切り裂いて　踊って</li></ol>
+      <p class="mg">救わない。踊らせる。</p>
+      <p class="cap">3人に差し出したノートの、最初のページ</p>
+    </article>
+    <article class="pg" style="--r:-1.2deg">
+      <h3>AM 2:00 サイダー🫧<small>午前2時</small></h3>
+      <ol><li><s>私、炭酸みたい</s></li><li>私、閉じたサイダーみたい</li><li>弾けたら消えそう、泡みたい</li></ol>
+      <p class="mg">、、、＝息つぎ</p>
+      <p class="cap">読点の数まで、書いては消してある</p>
+    </article>
+    <article class="pg" style="--r:1deg">
+      <h3>心音ダイバーサバイバー</h3>
+      <ol><li>きみはわたしの心臓で</li><li><s>きみはわたしの全部で</s></li><li>きみはわたしの傷跡</li></ol>
+      <p class="mg">鼓動と傷は、同じ「きみ」</p>
+      <p class="cap">いちばん消し跡が多いページ</p>
+    </article>
+    <article class="pg" style="--r:-1.2deg">
+      <h3>クリームソーダ<small>喫茶店で、3時間</small></h3>
+      <ol><li>誰かといても　ひとりはひとりでしょ</li><li><s>だから、わたしは　ひとりでいい</s></li><li>それなら、わたしは　わたしの隣にいる</li></ol>
+      <p class="mg">さみしい、で終わらせない</p>
+      <p class="cap">付箋には「奥から二番目の席」</p>
+    </article>
+    <article class="pg" style="--r:1deg">
+      <h3>プリン</h3>
+      <ol><li><s>ぜんぶ、わたしのせい</s></li><li>もうやだ　ばかね</li><li>コンビニプリンで</li><li>許してあげる</li></ol>
+      <p class="mg">あしたの分も買う</p>
+      <p class="cap">余白にプリンの絵</p>
+    </article>
+  </div>
+  <p class="qnote">※ 取り消し線は、ノートで消されていた言葉。<span class="nbq">「消した言葉も、捨ててはいないです」（紅）</span></p>
 </section>
 
 <section id="hop">
@@ -1036,13 +1193,37 @@ footer{background:#2b2550!important}
     <div><strong>F#m×3</strong><span>「夜いずびゅーてぃふる」「愚者愚者ハッピーエンド」「心音ダイバーサバイバー」が同じF#マイナー</span></div>
     <div><strong style="font-size:clamp(34px,4vw,56px)">長調6・短調5</strong><span>明るい曲と切ない曲が、ほぼ半分ずつ。切ない歌詞を長調で歌う曲が多い</span></div>
   </div>
+  <div class="anat">
+    <article class="an an-b" style="--c:#b8560c">
+      <header><b>Vo</b><h3>紅</h3><span>役割：語る</span></header>
+      <div class="mt"><p><i>前に出る</i><span style="--v:9"></span></p><p><i>音数</i><span style="--v:5"></span></p><p><i>揺れ</i><span style="--v:3"></span></p></div>
+      <dl><dt>音色</dt><dd>息まじりの中音域。マイクの近くで、冷たく澄んだ声</dd><dt>リズム</dt><dd>譜割りに正確。読点で言葉を短く切り、息つぎまでリズムにする</dd><dt>アレンジ</dt><dd>張り上げず、温度を上げすぎない。曲ごとに主人公の声色に入れ替わる</dd><dt>聴きどころ</dt><dd>「クリームソーダ」2:28。伴奏が引き、声だけが残る</dd></dl>
+    </article>
+    <article class="an an-c" style="--c:#2f72a6">
+      <header><b>Gt</b><h3>五十嵐</h3><span>役割：刻む</span></header>
+      <div class="mt"><p><i>前に出る</i><span style="--v:5"></span></p><p><i>音数</i><span style="--v:6"></span></p><p><i>揺れ</i><span style="--v:4"></span></p></div>
+      <dl><dt>音色</dt><dd>テレキャスター。クリーンからクランチ、薄いフェイザーとディレイ</dd><dt>リズム</dt><dd>短く切ったカッティングで、裏拍を刻んで曲を前へ運ぶ</dd><dt>アレンジ</dt><dd>ソロは弾かない。覚えやすいリフを一つ置き、必要なら他の楽器に場所を譲る</dd><dt>聴きどころ</dt><dd>「AM 2:00 サイダー」。泡がはぜるような短いアクセント</dd></dl>
+    </article>
+    <article class="an an-t" style="--c:#2b7a4f">
+      <header><b>Ba</b><h3>津田</h3><span>役割：跳ねる</span></header>
+      <div class="mt"><p><i>前に出る</i><span style="--v:6"></span></p><p><i>音数</i><span style="--v:8"></span></p><p><i>揺れ</i><span style="--v:9"></span></p></div>
+      <dl><dt>音色</dt><dd>太く丸い音。ジャズ研のウッドベースの感覚が残る</dd><dt>リズム</dt><dd>スウィングで跳ね、ポップの8ビートに揺れを足す</dd><dt>アレンジ</dt><dd>スケールを大きく使って歩き回る。それでもルートとフックは外さない</dd><dt>聴きどころ</dt><dd>「夜いずびゅーてぃふる」最後のサビ。いちばん大きく動く</dd></dl>
+    </article>
+    <article class="an an-s" style="--c:#b83d63">
+      <header><b>Dr</b><h3>荻窪</h3><span>役割：支える</span></header>
+      <div class="mt"><p><i>前に出る</i><span style="--v:3"></span></p><p><i>音数</i><span style="--v:4"></span></p><p><i>揺れ</i><span style="--v:1"></span></p></div>
+      <dl><dt>音色</dt><dd>乾いたスネアと、控えめなシンバル</dd><dt>リズム</dt><dd>ポケットの真ん中。走らず、もたれず、テンポを一定に保つ</dd><dt>アレンジ</dt><dd>強弱は小さく、フィルも最小限。ブリッジでは抜けて、声に場所を空ける</dd><dt>聴きどころ</dt><dd>「環状線トワイライト」。123BPMが、そのまま電車の走行音になる</dd></dl>
+    </article>
+  </div>
+  <p class="qnote" style="margin:10px 0 0">※ メーターは本誌の見立て（10段階）。</p>
+  <figure class="amap" aria-label="「クリームソーダ」の構成と、楽器ごとの出入りの図">
+    <figcaption><b>「クリームソーダ」4:42 の楽器の出入り</b><span>濃い＝前に出る／薄い＝控えめ／空白＝休み</span></figcaption>
+    <div class="ah"><span style="left:0.00%;width:4.63%">イントロ</span><span style="left:4.63%;width:14.95%">Aメロ</span><span style="left:19.57%;width:16.73%">サビ</span><span style="left:36.30%;width:1.78%">間奏</span><span style="left:38.08%;width:14.59%">Aメロ2</span><span style="left:52.67%;width:1.78%" class="hot">声だけ</span><span style="left:54.45%;width:14.59%">サビ2</span><span style="left:69.04%;width:12.81%">ブリッジ</span><span style="left:81.85%;width:9.61%">大サビ</span><span style="left:91.46%;width:8.54%">アウトロ</span></div>
+    <div class="ln"><b style="color:#b8560c">紅</b><div class="lt" style="--c:#b8560c"><i class="l0" style="left:0.00%;width:4.63%"></i><i class="l1" style="left:4.63%;width:14.95%"></i><i class="l2" style="left:19.57%;width:16.73%"></i><i class="l0" style="left:36.30%;width:1.78%"></i><i class="l1" style="left:38.08%;width:14.59%"></i><i class="l2" style="left:52.67%;width:1.78%"></i><i class="l2" style="left:54.45%;width:14.59%"></i><i class="l2" style="left:69.04%;width:12.81%"></i><i class="l2" style="left:81.85%;width:9.61%"></i><i class="l1" style="left:91.46%;width:8.54%"></i></div></div><div class="ln"><b style="color:#2f72a6">五十嵐</b><div class="lt" style="--c:#2f72a6"><i class="l1" style="left:0.00%;width:4.63%"></i><i class="l1" style="left:4.63%;width:14.95%"></i><i class="l2" style="left:19.57%;width:16.73%"></i><i class="l2" style="left:36.30%;width:1.78%"></i><i class="l1" style="left:38.08%;width:14.59%"></i><i class="l0" style="left:52.67%;width:1.78%"></i><i class="l2" style="left:54.45%;width:14.59%"></i><i class="l1" style="left:69.04%;width:12.81%"></i><i class="l2" style="left:81.85%;width:9.61%"></i><i class="l1" style="left:91.46%;width:8.54%"></i></div></div><div class="ln"><b style="color:#2b7a4f">津田</b><div class="lt" style="--c:#2b7a4f"><i class="l1" style="left:0.00%;width:4.63%"></i><i class="l1" style="left:4.63%;width:14.95%"></i><i class="l2" style="left:19.57%;width:16.73%"></i><i class="l1" style="left:36.30%;width:1.78%"></i><i class="l2" style="left:38.08%;width:14.59%"></i><i class="l0" style="left:52.67%;width:1.78%"></i><i class="l2" style="left:54.45%;width:14.59%"></i><i class="l1" style="left:69.04%;width:12.81%"></i><i class="l2" style="left:81.85%;width:9.61%"></i><i class="l0" style="left:91.46%;width:8.54%"></i></div></div><div class="ln"><b style="color:#b83d63">荻窪</b><div class="lt" style="--c:#b83d63"><i class="l1" style="left:0.00%;width:4.63%"></i><i class="l1" style="left:4.63%;width:14.95%"></i><i class="l2" style="left:19.57%;width:16.73%"></i><i class="l1" style="left:36.30%;width:1.78%"></i><i class="l1" style="left:38.08%;width:14.59%"></i><i class="l0" style="left:52.67%;width:1.78%"></i><i class="l2" style="left:54.45%;width:14.59%"></i><i class="l1" style="left:69.04%;width:12.81%"></i><i class="l2" style="left:81.85%;width:9.61%"></i><i class="l0" style="left:91.46%;width:8.54%"></i></div></div>
+    <div class="ax2"><span>0:00</span><span style="left:52.67%">2:28</span><span style="left:69.04%">3:14</span><span style="right:0">4:42</span></div>
+    <p class="qnote">※ 区間の位置は音源の解析による。楽器の濃淡は本誌の聴き取り。</p>
+  </figure>
   <div class="rec">
-    <dl>
-      <dt>ギター</dt><dd>五十嵐のテレキャスターは、クリーンからクランチまで。シンプルで覚えやすいリフと、短く切ったカッティングで曲を前へ運ぶ。フェイザーやディレイを薄くかけて、うっすらサイケな膜を張る。ソロは弾かない。「ふわり、くるり」ではピアノに場所を譲り、一歩下がる。</dd>
-      <dt>ベース</dt><dd>津田のベースは、ジャズ研で染みついたスウィングで跳ね、スケールを大きく使って動き回る。それでもルートとフックは外さない。「夜いずびゅーてぃふる」の最後のサビで、いちばん大きく動く。</dd>
-      <dt>ドラム</dt><dd>荻窪はポケットの真ん中から動かない。走らず、もたれず、強弱も控えめ。「環状線トワイライト」では、その一定の速さが走る電車そのものになる。</dd>
-      <dt>声</dt><dd>紅は張り上げない。マイクの近くで、息まじりに、物語を読むように歌う。冷静で、少し突き放したような声が、リズムには正確に乗る。サビでメロディが開いても、温度は上げすぎない。そのかわり、曲ごとに主人公が入れ替わったように声色が変わる。</dd>
-    </dl>
     <div class="scroll"><table class="tbl">
       <thead><tr><th>曲</th><th>BPM</th><th>キー</th><th>時期</th></tr></thead>
       <tbody id="stbl"></tbody>
