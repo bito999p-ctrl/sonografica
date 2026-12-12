@@ -592,6 +592,22 @@ blockquote cite{text-align:left!important}
 @media(max-width:760px){#history .split>.cols{position:relative!important;padding-top:96px}}
 .d .lis{display:flex;flex-wrap:wrap;gap:10px 24px;margin:14px 0 0}
 .d .lis a{margin:0}
+.mv{margin:0 calc(50% - 50vw) clamp(56px,7vw,110px);padding:clamp(40px,6vw,96px) max(clamp(18px,4.5vw,64px),calc(50vw - 616px));background:#111;color:#e9e7e1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--g,24px);align-items:end}
+.mvh{grid-column:1/4;align-self:start}
+.mvh p{font:800 11px var(--lat,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:#ff5a4c;margin:0 0 14px;border-top:2px solid #ff5a4c;padding-top:12px;width:max-content}
+.mvh h3{font:900 clamp(32px,3.6vw,56px)/1.1 var(--got);color:#fff;margin:0 0 12px;letter-spacing:-.03em}
+.mvh span{font:500 12px var(--lat,sans-serif);letter-spacing:.12em;color:#9a978f}
+.mvf{grid-column:4/13;aspect-ratio:16/9;background:#000}
+.mvf iframe{width:100%;height:100%;border:0;display:block}
+.mv figcaption{grid-column:4/13;font-size:12px;color:#9a978f;letter-spacing:.06em}
+.mv figcaption a{color:#fff;margin-left:12px;text-decoration:none;border-bottom:1px solid #ff5a4c}
+@media(max-width:760px){.mvh,.mvf,.mv figcaption{grid-column:1/-1}.mv{padding:40px 0}.mvh,.mv figcaption{padding:0 20px}}
+.mvp{position:relative;display:block;width:100%;height:100%}
+.mvp img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.mvp:hover img{opacity:.85}
+.pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(17,17,17,.72);border:1px solid rgba(255,255,255,.6)}
+.pl::after{content:"";position:absolute;left:34px;top:26px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #fff}
+.mvp:hover .pl{background:#a3141c;border-color:#a3141c}
 </style>
 </head>
 <body>
@@ -889,6 +905,11 @@ blockquote cite{text-align:left!important}
 
 <section id="disc">
   <div class="sh"><p>メンバー全員・全曲解説</p><h2>全曲ガイド<small>7曲、メンバー全員のひとこと付き</small></h2></div>
+  <figure class="mv">
+    <div class="mvh"><p>Music Video</p><h3>嘘だよね</h3><span>2026.11.03 公開／4:29</span></div>
+    <div class="mvf"><a class="mvp" href="https://www.youtube.com/watch?v=2FTI-3R67QQ" target="_blank" rel="noopener" data-yt="2FTI-3R67QQ" aria-label="「嘘だよね」Music Videoを再生"><img src="img/mv_usodayone.webp" alt="「嘘だよね」Music Videoのサムネイル" loading="lazy"><span class="pl" aria-hidden="true"></span></a></div>
+    <figcaption>歪み歪み「嘘だよね」Music Video。<a href="https://www.youtube.com/watch?v=2FTI-3R67QQ" target="_blank" rel="noopener">YouTubeで見る →</a></figcaption>
+  </figure>
   <div class="disc" id="dg"></div>
 </section>
 
@@ -956,7 +977,7 @@ const S=[
   r:"相手の化けの皮が剥がれた瞬間を、軽蔑ではなく歓喜で迎える。サビは最低と最高を同じ高さのメロディに並べ、最後に「おめでとう」と一言だけ置いて終わる。連作の中心にある曲。",q:"ここから一緒に堕ちていこう",w:"Bito",cm:"大晦日に作ったやつ。みんな同じだったらいいのにって思って書いたら、こうなりました"},
  {t:"ちょうだい",yt:"TZs1-Hn0lwk",sp:"7yGmWQEqxalHBnrYCmbBIB",s:"欠陥感情四象限",img:"choudai",d:"2025.12.27",m:"v5",len:"3:53",p:108,l:27,id:"76a84161-e866-47fb-a194-ccb797574984",c:"var(--grn)",
   r:"他人の幸せを「臓物」と呼び、欲しがることをそのまま他人の解体として描く。奪っても味がしない虚しさまで書き切った、空っぽの形を確かめる歌。",q:"君のその　きらきらしてる臓物を",w:"Soni",cm:"BPM174。俺の腕が一番死ぬ曲（笑）。でも一番気持ちいい"},
- {t:"嘘だよね",yt:"RZgPJ9VZfFQ",sp:"3N9guvIBNK0voqNKayV0Cj",s:"欠陥感情四象限",img:"usodayone",d:"2025.12.23",m:"v5",len:"4:28",p:225,l:20,id:"96957030-34a3-4e81-9348-e6ef6d414613",c:"#7fa3ea",
+ {t:"嘘だよね",yt:"2FTI-3R67QQ",sp:"3N9guvIBNK0voqNKayV0Cj",s:"欠陥感情四象限",img:"usodayone",d:"2025.12.23",m:"v5",len:"4:28",p:225,l:20,id:"96957030-34a3-4e81-9348-e6ef6d414613",c:"#7fa3ea",
   r:"嘘だとわかったうえで、その温かさに甘える。この曲だけは音程の不安定さ、デチューン、テープの揺れまでスタイルで指定していて、嘘を信じたい心の揺れが音の揺れとして聴こえる。9音源でいちばん長い4分28秒。",q:"君の嘘だけが　今の僕の　たった一つの光なんだ",w:"Cony",cm:"わざと揺らしてる。気持ち悪いくらいが、この歌詞には合ってた"},
  {t:"僕は",yt:"gxqqaHbd1pY",sp:"7iIcuNwRPUO3PxgfYfP5Pq",s:"欠陥感情四象限",img:"bokuha",d:"2025.12.22",m:"v5",len:"3:53",p:183,l:21,p2:119,l2:23,id:"badfaa75-f7a8-4b15-a7a2-52062bf20768",c:"#ff5a4c",
   r:"すべての始まりの曲。他人を拒む理由を肺と脳の容量で語る。",q:"僕のことを　優しい人間にしないでよ",w:"Bito",cm:"最初の曲です。しんどかった時期の。……まあ、今もちょっとしんどいっす"},
@@ -1002,6 +1023,8 @@ for(const a of document.querySelectorAll('a[href="#"]'))a.addEventListener("clic
 const mb=document.getElementById("mb"),dr=document.getElementById("drawer");
 mb.addEventListener("click",()=>{const o=mb.getAttribute("aria-expanded")==="true";mb.setAttribute("aria-expanded",String(!o));dr.hidden=o});
 }
+
+document.querySelectorAll(".mvp").forEach(a=>a.addEventListener("click",e=>{if(!/github\.io$/.test(location.hostname))return;e.preventDefault();const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.yt+"?autoplay=1&rel=0";f.title=a.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;a.replaceWith(f)}));
 </script>
 </body>
 </html>
