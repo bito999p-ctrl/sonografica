@@ -463,7 +463,7 @@ const LIVE = "https://bito999p-ctrl.github.io/sonografica/";
 const ARTISTS = [
   { id: "bito", name: "Bito", img: "bito_bg", pig: "#1f5fa8", code: "PB15:3", pname: "Phthalo Blue", track: "Desire Under Moonlight", yt: "https://youtube.com/playlist?list=PLxpRgysXp3GlUaHN7GwWZheqxz5XCbdzL&si=YVcTUFljO9vOOcwF", suno: "https://suno.com/playlist/fc5d3e91-f654-470b-9522-95743e595374", spotify: "https://open.spotify.com/intl-ja/artist/5PDksV2zctE689I1uOLO2o" },
   { id: "valotoa", name: "valotoa", img: "valotoa_bg", pig: "#c8457e", code: "PV19", pname: "Quinacridone Rose", track: "意思の過程に在る、瞬く回路の火花", yt: "https://youtube.com/playlist?list=PLOb7KvIzm6NE&si=2InPpcagbd-i9dKD", suno: "https://suno.com/playlist/33ac32e8-9114-4a06-9da9-d5ec5d6de21b" },
-  { id: "hizumi", name: "歪み歪み", jp: true, img: "hizumi_bg", pig: "#c7262e", code: "PR254", pname: "Pyrrole Red", yt: "https://youtube.com/playlist?list=PLxpRgysXp3Gm6OgQmHL3bSaAfFxF-DK7d&si=H9atE_w5lqlmEo6c", suno: "https://suno.com/playlist/20aa266e-cde7-4115-9795-30e75c164d01", spotify: "https://open.spotify.com/intl-ja/artist/3tj9sPIAEwZbTk4SyAtT10" },
+  { id: "hizumi", name: "歪み歪み", jp: true, img: "hizumi_bg", pig: "#c7262e", code: "PR254", pname: "Pyrrole Red", yt: "https://youtube.com/playlist?list=PLxpRgysXp3Gm6OgQmHL3bSaAfFxF-DK7d&si=H9atE_w5lqlmEo6c", suno: "https://suno.com/playlist/20aa266e-cde7-4115-9795-30e75c164d01", spotify: "https://open.spotify.com/intl-ja/artist/3tj9sPIAEwZbTk4SyAtT10", feature: "https://claude.ai/artifact/312PvDRtsQxxVaA5gddDpT" },
   { id: "pophoper", name: "pophoper", img: "pophoper_bg", pig: "#e27a22", code: "PO73", pname: "Pyrrole Orange", yt: "https://youtube.com/playlist?list=PLxpRgysXp3GnP710vJ5DwL8BC9KyG0AlN&si=B3S3Y9AdjN69LqUV", suno: "https://suno.com/playlist/0635e884-f792-47ac-91c4-c334b605ba0a", spotify: "https://open.spotify.com/intl-ja/artist/5fejGOb2AqHlneXYKJVwF7" },
   { id: "stray", name: "Stray Glitch Monkeys", img: "stray_bg", pig: "#127a64", code: "PG7", pname: "Phthalo Green", yt: "https://youtube.com/playlist?list=PLxpRgysXp3GlaHKI8Wz0WWATs5SZFC6o4&si=3ffy2M9F2ouSJg32", suno: "https://suno.com/playlist/99f6ddfd-d458-40cc-92e5-65141503e6df", spotify: "https://open.spotify.com/intl-ja/artist/280n7G2T6dmFkCRs8JFMeX" },
   { id: "dayendnight", name: "day end night", img: "dayendnight_bg", pig: "#2e356b", code: "PB60", pname: "Indanthrone Blue", yt: "https://youtube.com/playlist?list=PLxpRgysXp3GmFmY4eSMSeAcFM3qjNN4gE&si=3TtpYPlWD63gZ2B3i", suno: "https://suno.com/playlist/c685d560-7182-4a81-b430-b4bf33bcfd4f" },
@@ -513,7 +513,7 @@ track.innerHTML = ARTISTS.map((a, i) => `
       ${newest(a.id) ? `<p class="p-track"><span>Latest</span>${esc(newest(a.id).t)}</p>` : ""}
       <div class="p-actions">
         ${SUNO[a.id]?.length ? `<button class="play" type="button" data-id="${a.id}"><i></i>Listen</button>` : ""}
-        <div class="p-links">${a.spotify ? `<a class="sp" href="${a.spotify}" target="_blank" rel="noopener">Spotify</a>` : ""}<a href="${a.yt}" target="_blank" rel="noopener">YouTube</a><a href="${a.suno}" target="_blank" rel="noopener">Suno</a></div>
+        <div class="p-links">${a.spotify ? `<a class="sp" href="${a.spotify}" target="_blank" rel="noopener">Spotify</a>` : ""}<a href="${a.yt}" target="_blank" rel="noopener">YouTube</a><a href="${a.suno}" target="_blank" rel="noopener">Suno</a>${a.feature ? `<a href="${a.feature}" target="_blank" rel="noopener">Feature</a>` : ""}</div>
       </div>
       ${SUNO[a.id]?.length ? `<details class="tl">
         <summary>Tracks <b>${SUNO[a.id].length}</b></summary>
