@@ -68,7 +68,8 @@ a{color:var(--red)}
   <h2><span>1</span>原稿を貼る</h2>
   <p class="hint">チャットAIが出した原稿（<code>```json</code> と <code>```css</code> のかたまり）を、返事ごとそのまま貼ってください。パート1・2・3…と分かれていたら、全部続けて貼ってかまいません。前後の説明文が混ざっていても大丈夫です。コードの枠についている「コピー」ボタンで1つずつコピーして、続けて貼ってもかまいません。</p>
   <textarea id="src" placeholder="ここに原稿を貼る"></textarea>
-  <div class="row"><button id="load">読み込む</button><button class="sub" id="clear">消す</button></div>
+  <div class="row"><button id="load">読み込む</button><button class="sub" id="clear">消す</button><button class="sub" id="reopen">書き出したHTMLを開いて直す</button><input type="file" id="htmlf" accept=".html,.htm,text/html" hidden></div>
+  <p class="hint" style="margin-top:8px">前に書き出した index.html を開くと、原稿と画像が元どおりに入ります。原稿を直したり、画像を差し替えたりして、もう一度書き出せます。</p>
   <div id="m1" class="msg"></div>
   <div id="sum" class="sum"></div>
 </section>
@@ -137,6 +138,29 @@ $("load").onclick = () => {
   $("sum").innerHTML = d.artist ? `<span><b>${Zankyo.esc(d.artist.name)}</b></span><span>曲 ${(d.songs || []).length}</span><span>ヒストリー ${has("history")}</span><span>素顔 ${has("profile")}</span><span>ルーツ ${has("roots")}</span><span>インタビュー ${has("interview")}</span><span>歌詞ノート ${has("notebook")}</span><span>論考 ${has("essay")}</span><span>アルバム ${has("album")}</span><span>言葉 ${has("glossary")}</span><span>音 ${has("sound")}</span><span>年表 ${has("chrono")}</span><span>編集後記 ${has("afterword")}</span><span>テーマCSS ${parsed.css ? "✓" : "―"}</span>` : "";
   drawSlots();
 };
+$("reopen").onclick = () => $("htmlf").click();
+$("htmlf").onchange = e => { if (e.target.files[0]) reopen(e.target.files[0]); e.target.value = ""; };
+async function reopen(file) {
+  const m = $("m1");
+  const doc = new DOMParser().parseFromString(await file.text(), "text/html");
+  const el = doc.getElementById("zankyo-source");
+  if (!el) { m.className = "msg err"; m.textContent = "このHTMLには原稿が入っていません。残響メーカーの古い版で書き出したか、別のページです。原稿はチャットAIの返事からもう一度コピーしてください。"; return; }
+  let src; try { src = JSON.parse(el.textContent); } catch (e) { m.className = "msg err"; m.textContent = "このHTMLの原稿が読めませんでした。"; return; }
+  $("src").value = src.src || ""; localStorage.setItem("zankyo-src", $("src").value);
+  for (const k in urls) delete urls[k]; Object.assign(urls, src.urls || {}); localStorage.setItem("zankyo-urls", JSON.stringify(urls));
+  files.length = 0; for (const k in pick) delete pick[k]; cache.clear();
+  const seen = new Set();
+  for (const im of doc.querySelectorAll("img[data-zk]")) {
+    const k = im.dataset.zk, u = im.getAttribute("src") || "";
+    if (seen.has(k) || urls[k] || !u.startsWith("data:image/")) continue; seen.add(k);
+    const blob = await (await fetch(u)).blob();
+    const f = new File([blob], `${k}.${(blob.type.split("/")[1] || "img").replace("jpeg", "jpg")}`, { type: blob.type });
+    files.push({ f, url: URL.createObjectURL(blob), stem: k.toLowerCase(), data: u }); pick[k] = files.length - 1;
+  }
+  $("load").click();
+  if (!parsed.errors.length && parsed.data.artist) m.textContent = `「${file.name}」を開きました。原稿と画像${seen.size}枚を元に戻しました。直したら、3でもう一度書き出してください。`;
+  $("m2").className = "msg"; $("m2").textContent = "";
+}
 $("clear").onclick = () => { $("src").value = ""; localStorage.removeItem("zankyo-src"); };
 
 const drop = $("drop");
@@ -145,7 +169,7 @@ drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefau
 $("files").onchange = e => addFiles(e.target.files);
 drop.ondragover = e => { e.preventDefault(); drop.classList.add("on"); };
 drop.ondragleave = () => drop.classList.remove("on");
-drop.ondrop = e => { e.preventDefault(); drop.classList.remove("on"); addFiles(e.dataTransfer.files); };
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("on"); const l = [...e.dataTransfer.files]; const h = l.find(f => /\.html?$/i.test(f.name)); if (h) reopen(h); else addFiles(l); };
 function addFiles(list) {
   const ok = [], ng = [], heic = [];
   for (const f of list) {
@@ -180,6 +204,7 @@ function drawSlots() {
   $("prev").disabled = $("dl").disabled = false;
 }
 async function shrink(i, size) {
+  if (files[i].data) return files[i].data; // 開き直したHTMLの画像は、もう縮小済みなのでそのまま使う
   const key = i + ":" + size; if (cache.has(key)) return cache.get(key);
   let bmp;
   try { bmp = await createImageBitmap(files[i].f); }
@@ -193,7 +218,7 @@ async function shrink(i, size) {
 async function build(preview) {
   const imgs = {};
   for (const s of Zankyo.slots(parsed.data)) { if (urls[s.key]) { imgs[s.key] = imgUrl(urls[s.key], s.size); continue; } const i = pick[s.key]; if (i == null || !files[i]) continue; imgs[s.key] = preview ? files[i].url : await shrink(i, s.size); }
-  return Zankyo.render(parsed.data, parsed.css, imgs, { baseCss: A.baseCss, logoMark: A.logoMark, logoFull: A.logoFull });
+  return Zankyo.render(parsed.data, parsed.css, imgs, { baseCss: A.baseCss, logoMark: A.logoMark, logoFull: A.logoFull }, preview ? null : { v: 1, src: $("src").value, urls: { ...urls } });
 }
 $("prev").onclick = async () => { $("m3").textContent = "組み立て中…"; const h = await build(true); const fr = $("fr"); fr.hidden = false; fr.srcdoc = h; $("m3").className = "msg ok"; $("m3").textContent = "プレビューです。直したいところは、チャットAIに頼んで原稿を出し直し、1から読み込み直してください。"; };
 $("dl").onclick = async () => {
@@ -204,6 +229,7 @@ $("dl").onclick = async () => {
   $("m3").className = "msg ok";
   $("m3").textContent = `書き出しました（${(h.length / 1024 / 1024).toFixed(1)}MB）。ダウンロードフォルダの index.html を開いて確かめてください。\n`
     + "写真とジャケットは、このファイルの中に入っています。画像のフォルダを作ったり、画像を一緒に置いたりする必要はありません。この index.html 1つだけで完成です（URLで入れた画像だけは、ページを開いたときにそのURLから読み込みます）。\n"
+    + "あとで直したくなったら、1の「書き出したHTMLを開いて直す」でこのファイルを開いてください。原稿と画像が元どおりに入ります。\n"
     + "人に見せるときは、このファイルをそのまま渡すか、公開できる場所（GitHub Pages など）に置いてください。ファイル名は変えてもかまいません。";
 };
 if ($("src").value.trim()) $("load").click();
