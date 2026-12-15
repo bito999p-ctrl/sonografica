@@ -35,6 +35,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .sum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:10px}
 .sum b{font-weight:700}
 .drop{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--mute);cursor:pointer}
+.msg{white-space:pre-line}
 .drop.on{border-color:var(--red);background:#fff6f4}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
 .slot{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px}
@@ -65,7 +66,7 @@ a{color:var(--red)}
 
 <section class="step">
   <h2><span>1</span>原稿を貼る</h2>
-  <p class="hint">チャットAIが出した原稿（<code>```json</code> と <code>```css</code> のかたまり）を、返事ごとそのまま貼ってください。パート1・2・3…と分かれていたら、全部続けて貼ってかまいません。前後の説明文が混ざっていても大丈夫です。</p>
+  <p class="hint">チャットAIが出した原稿（<code>```json</code> と <code>```css</code> のかたまり）を、返事ごとそのまま貼ってください。パート1・2・3…と分かれていたら、全部続けて貼ってかまいません。前後の説明文が混ざっていても大丈夫です。コードの枠についている「コピー」ボタンで1つずつコピーして、続けて貼ってもかまいません。</p>
   <textarea id="src" placeholder="ここに原稿を貼る"></textarea>
   <div class="row"><button id="load">読み込む</button><button class="sub" id="clear">消す</button></div>
   <div id="m1" class="msg"></div>
@@ -78,6 +79,7 @@ a{color:var(--red)}
   <p class="hint">ファイルの代わりに、画像のURLを入れることもできます。Googleドライブの画像なら、共有設定を「リンクを知っている全員」にして、共有リンクをそのまま貼ってください。URLの画像は埋め込まず、ページから読み込むので、HTMLが軽くなります。</p>
   <p class="msg err" style="margin:0 0 6px;font-size:13px">⚠ ドライブの画像は、Googleの仕様で表示されなくなることがあります（公式に保証された使い方ではないため）。共有設定を変えたり消したりしたときも表示されません。大事なページは、ファイルで入れて埋め込むほうが確実です。</p>
   <div class="drop" id="drop" tabindex="0" role="button">ここに画像をドロップ、またはクリックして選ぶ<input type="file" id="files" accept="image/*" multiple hidden></div>
+  <div id="m2" class="msg" role="status"></div>
   <div id="slots" class="slots"></div>
 </section>
 
@@ -145,7 +147,19 @@ drop.ondragover = e => { e.preventDefault(); drop.classList.add("on"); };
 drop.ondragleave = () => drop.classList.remove("on");
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove("on"); addFiles(e.dataTransfer.files); };
 function addFiles(list) {
-  for (const f of list) if (f.type.startsWith("image/")) { files.push({ f, url: URL.createObjectURL(f), stem: stem(f.name) }); }
+  const ok = [], ng = [], heic = [];
+  for (const f of list) {
+    const ext = (f.name.split(".").pop() || "").toLowerCase();
+    if (/^(heic|heif)$/.test(ext) || /hei[cf]/.test(f.type)) { heic.push(f.name); continue; }
+    if (f.type.startsWith("image/") || /^(jpe?g|png|webp|gif|avif)$/.test(ext)) { files.push({ f, url: URL.createObjectURL(f), stem: stem(f.name) }); ok.push(f.name); }
+    else ng.push(f.name);
+  }
+  const m = $("m2"); const lines = [];
+  if (ok.length) lines.push(`画像を${ok.length}枚受け取りました（合計${files.length}枚）。` + (parsed && parsed.data.artist ? "下の一覧で、どの枠に入ったか確かめてください。" : "先に1で原稿を読み込むと、ここにどの枠に入れるかの一覧が出ます。"));
+  if (heic.length) lines.push(`iPhoneのHEIC形式は使えません：${heic.join("、")}。写真アプリで「JPEGで書き出す」か、スクリーンショットにしてから入れてください。`);
+  if (ng.length) lines.push(`画像ではないので外しました：${ng.join("、")}`);
+  if (!lines.length) lines.push("画像が見つかりませんでした。JPEG・PNG・WebPのファイルを入れてください。");
+  m.className = heic.length || ng.length || !ok.length ? "msg err" : "msg ok"; m.textContent = lines.join("\n");
   drawSlots();
 }
 const urls = JSON.parse(localStorage.getItem("zankyo-urls") || "{}");
@@ -167,7 +181,9 @@ function drawSlots() {
 }
 async function shrink(i, size) {
   const key = i + ":" + size; if (cache.has(key)) return cache.get(key);
-  const bmp = await createImageBitmap(files[i].f);
+  let bmp;
+  try { bmp = await createImageBitmap(files[i].f); }
+  catch (e) { throw new Error(`「${files[i].f.name}」を開けませんでした。JPEGかPNGに変えてから入れ直してください。`); }
   const r = Math.min(1, size / Math.max(bmp.width, bmp.height));
   const c = document.createElement("canvas"); c.width = Math.round(bmp.width * r); c.height = Math.round(bmp.height * r);
   c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
@@ -182,9 +198,13 @@ async function build(preview) {
 $("prev").onclick = async () => { $("m3").textContent = "組み立て中…"; const h = await build(true); const fr = $("fr"); fr.hidden = false; fr.srcdoc = h; $("m3").className = "msg ok"; $("m3").textContent = "プレビューです。直したいところは、チャットAIに頼んで原稿を出し直し、1から読み込み直してください。"; };
 $("dl").onclick = async () => {
   $("m3").className = "msg"; $("m3").textContent = "画像を縮小して埋め込んでいます…";
-  const h = await build(false);
+  let h;
+  try { h = await build(false); } catch (e) { $("m3").className = "msg err"; $("m3").textContent = e.message; return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([h], { type: "text/html" })); a.download = "index.html"; a.click();
-  $("m3").className = "msg ok"; $("m3").textContent = `書き出しました（${(h.length / 1024 / 1024).toFixed(1)}MB）。ダウンロードフォルダの index.html を開いて確かめてください。`;
+  $("m3").className = "msg ok";
+  $("m3").textContent = `書き出しました（${(h.length / 1024 / 1024).toFixed(1)}MB）。ダウンロードフォルダの index.html を開いて確かめてください。\n`
+    + "写真とジャケットは、このファイルの中に入っています。画像のフォルダを作ったり、画像を一緒に置いたりする必要はありません。この index.html 1つだけで完成です（URLで入れた画像だけは、ページを開いたときにそのURLから読み込みます）。\n"
+    + "人に見せるときは、このファイルをそのまま渡すか、公開できる場所（GitHub Pages など）に置いてください。ファイル名は変えてもかまいません。";
 };
 if ($("src").value.trim()) $("load").click();
 })();

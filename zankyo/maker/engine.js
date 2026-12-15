@@ -12,19 +12,78 @@ const mmss = s => Math.floor(s / 60) + ":" + pad(Math.round(s % 60));
 const PALETTE = ["#c0392b", "#2e6da4", "#2b8a57", "#d08a1d", "#8e44ad", "#c2577a", "#3d7f86", "#7a6a3c"];
 
 /* ---------- 原稿を読む ---------- */
+// チャットAIのコピーボタンは ```json の印を落とすことが多いので、印がなくても { … } のかたまりを探して読む。
+// 文字列の中の改行、// や /* */ のコメント、末尾のカンマ、全角の引用符も許す。
+function scanObject(t, i) {
+  let depth = 0, inStr = false;
+  for (let j = i; j < t.length; j++) {
+    const c = t[j];
+    if (inStr) { if (c === "\\") j++; else if (c === inStr || (inStr === "“" && c === "”")) inStr = false; continue; }
+    if (c === '"' || c === "“" || c === "”") inStr = c === "”" ? "“" : c;
+    else if (c === "/" && t[j + 1] === "/") { const e = t.indexOf("\n", j); j = e < 0 ? t.length : e; }
+    else if (c === "/" && t[j + 1] === "*") { const e = t.indexOf("*/", j + 2); j = e < 0 ? t.length : e + 1; }
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) return j + 1;
+  }
+  return -1;
+}
+function looksJsonStart(t, i) { const m = /^\{\s*(["“”}]|\/\/|\/\*)/.exec(t.slice(i, i + 40)); return !!m; }
+function cleanJson(t) {
+  let o = "", inStr = false, smart = false;
+  for (let j = 0; j < t.length; j++) {
+    let c = t[j];
+    if (inStr) {
+      if (c === "\\") { o += c + (t[j + 1] || ""); j++; continue; }
+      if (smart && (c === "”" || c === "“")) c = '"';
+      else if (smart && c === '"') c = '\\"';
+      if (c === '"') inStr = false;
+      if (c === "\n") c = "\\n"; else if (c === "\r") c = ""; else if (c === "\t") c = "\\t";
+      o += c; continue;
+    }
+    smart = c === "“" || c === "”"; if (smart) c = '"';
+    if (c === '"') inStr = true;
+    else if (c === "/" && t[j + 1] === "/") { const e = t.indexOf("\n", j); j = (e < 0 ? t.length : e) - 1; continue; }
+    else if (c === "/" && t[j + 1] === "*") { const e = t.indexOf("*/", j + 2); j = e < 0 ? t.length : e + 1; continue; }
+    o += c;
+  }
+  return o.replace(/,(\s*[}\]])/g, "$1");
+}
+function looseCss(t) {
+  // 説明文や「CSS」「JSON」の見出しを除いて、CSSらしい所から後ろだけを使う
+  const lines = t.split("\n"); const k = lines.findIndex(l => /^\s*(:root|@import|@font-face|@media|html|body|\*|[.#\[a-z][^{}]*\{|\/\*)/i.test(l) && !/^\s*(json|css)\s*$/i.test(l));
+  return k < 0 ? "" : lines.slice(k).join("\n").trim();
+}
 function parse(text) {
   const out = { data: {}, css: "", errors: [] };
-  const blocks = [];
-  const re = /```(\w*)\s*\n([\s\S]*?)```/g; let m, found = false;
-  while ((m = re.exec(text))) { found = true; blocks.push({ lang: m[1].toLowerCase(), body: m[2] }); }
-  if (!found) blocks.push({ lang: text.trim().startsWith("{") ? "json" : "", body: text });
-  const cssParts = [];
-  blocks.forEach((b, i) => {
-    const body = b.body.trim();
-    if (b.lang === "css" || (!b.lang && !body.startsWith("{"))) { cssParts.push(body); return; }
-    if (!body.startsWith("{")) return;
+  text = String(text || "").replace(/\r\n?/g, "\n");
+  const objs = [], cssParts = [];
+  const take = (t, label) => {
+    let rest = "", i = 0, n = 0;
+    while (i < t.length) {
+      const k = t.indexOf("{", i);
+      if (k < 0) { rest += t.slice(i); break; }
+      if (!looksJsonStart(t, k)) { const e = t.indexOf("}", k); rest += t.slice(i, e < 0 ? t.length : e + 1); i = e < 0 ? t.length : e + 1; continue; }
+      const e = scanObject(t, k);
+      if (e < 0) { objs.push({ body: t.slice(k), label: label + (n + 1), cut: true }); rest += t.slice(i, k); i = t.length; break; }
+      rest += t.slice(i, k); objs.push({ body: t.slice(k, e), label: label + (++n) }); i = e;
+    }
+    return rest;
+  };
+  const re = /```\s*(\w*)[^\n]*\n([\s\S]*?)(```|$)/g; let m, found = false, rest = "", last = 0, bi = 0;
+  while ((m = re.exec(text))) {
+    found = true; bi++; rest += text.slice(last, m.index); last = re.lastIndex;
+    const lang = m[1].toLowerCase(), body = m[2];
+    if (lang === "css") cssParts.push(body.trim());
+    else { const r = take(body, `${bi}つ目のかたまりの`); if (lang !== "json" && looseCss(r)) cssParts.push(looseCss(r)); }
+    if (!m[3]) break;
+  }
+  rest += text.slice(last);
+  const r = take(rest, found ? "かたまりの外の" : "");
+  const c = looseCss(r); if (c && (!found || /\{[^}]*:[^}]*\}/.test(c))) cssParts.push(c);
+  objs.forEach((b, i) => {
     try {
-      const o = JSON.parse(body.replace(/,\s*([}\]])/g, "$1"));
+      if (b.cut) throw new Error("最後まで出ていません（途中で切れています）");
+      const o = JSON.parse(cleanJson(b.body));
       for (const k in o) {
         if (Array.isArray(o[k]) && Array.isArray(out.data[k])) {
           // 同じ曲を出し直したときは、あとから貼ったほうで置き換える
@@ -35,9 +94,13 @@ function parse(text) {
         else if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k]) && out.data[k] && typeof out.data[k] === "object") Object.assign(out.data[k], o[k]);
         else out.data[k] = o[k];
       }
-    } catch (e) { out.errors.push(`${i + 1}つ目のブロックが読めません（${e.message}）`); }
+    } catch (e) {
+      const head = b.body.slice(0, 40).replace(/\s+/g, " ");
+      const pos = /position (\d+)/.exec(e.message); const near = pos ? `（「${cleanJson(b.body).slice(Math.max(0, +pos[1] - 15), +pos[1] + 15).replace(/\s+/g, " ")}」のあたり）` : "";
+      out.errors.push(`${i + 1}つ目の原稿が読めません：${e.message.includes("途中") ? e.message : "書き方がJSONになっていません" + near}。始まり「${head}…」`);
+    }
   });
-  out.css = cssParts.join("\n");
+  out.css = cssParts.filter(Boolean).join("\n");
   if (out.data.css) out.css = out.data.css + "\n" + out.css;
   return out;
 }
