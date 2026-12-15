@@ -133,7 +133,14 @@ $("load").onclick = () => {
   const d = parsed.data, m = $("m1");
   if (parsed.errors.length) { m.className = "msg err"; m.textContent = parsed.errors.join("\n") + "\nチャットAIに「さっきの原稿のJSONが壊れているので、出し直して」と頼んでください。"; }
   else if (!d.artist) { m.className = "msg err"; m.textContent = "原稿が見つかりません。```json で始まるかたまりを貼ってください。"; }
-  else { m.className = "msg ok"; m.textContent = "読み込みました。"; }
+  else {
+    const miss = [["interview", "インタビュー"], ["essay", "論考"], ["songs", "全曲"]].filter(([k]) => !d[k]).map(x => x[1]);
+    const warn = [];
+    if (parsed.unknown && parsed.unknown.length) warn.push(`残響メーカーが知らない項目があり、ページには出ません：${parsed.unknown.join("、")}`);
+    if (miss.length) warn.push(`次のパートが原稿にありません：${miss.join("、")}`);
+    if (warn.length) { m.className = "msg err"; m.textContent = "読み込みました。ただし：\n" + warn.join("\n") + "\nチャットAIに「プロンプトの【原稿の出し方】の見本と同じキー名で、パート1から出し直して」と頼むと直ります。"; }
+    else { m.className = "msg ok"; m.textContent = "読み込みました。"; }
+  }
   const has = k => d[k] ? "✓" : "―";
   $("sum").innerHTML = d.artist ? `<span><b>${Zankyo.esc(d.artist.name)}</b></span><span>曲 ${(d.songs || []).length}</span><span>ヒストリー ${has("history")}</span><span>素顔 ${has("profile")}</span><span>ルーツ ${has("roots")}</span><span>インタビュー ${has("interview")}</span><span>歌詞ノート ${has("notebook")}</span><span>論考 ${has("essay")}</span><span>アルバム ${has("album")}</span><span>言葉 ${has("glossary")}</span><span>音 ${has("sound")}</span><span>年表 ${has("chrono")}</span><span>編集後記 ${has("afterword")}</span><span>テーマCSS ${parsed.css ? "✓" : "―"}</span>` : "";
   drawSlots();

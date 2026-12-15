@@ -53,6 +53,29 @@ function looseCss(t) {
   const lines = t.split("\n"); const k = lines.findIndex(l => /^\s*(:root|@import|@font-face|@media|html|body|\*|[.#\[a-z][^{}]*\{|\/\*)/i.test(l) && !/^\s*(json|css)\s*$/i.test(l));
   return k < 0 ? "" : lines.slice(k).join("\n").trim();
 }
+// チャットAIがキー名を言い換えたときに、見本の名前へ寄せる
+const KNOWN = "artist issue date title sub description heroCaption heroAlt hashtags links theme lead pullquotes history profile roots interview notebook essay styles album glossary sound songs disc chrono afterword profileText release footerNote publishUrl css songsLead".split(" ");
+function pickKey(o, want, alts) { if (!o || o[want] != null) return; for (const a of alts) if (o[a] != null) { o[want] = o[a]; delete o[a]; return; } }
+const toList = v => v == null ? [] : Array.isArray(v) ? v : [v];
+function normalize(out) {
+  const d = out.data;
+  const E = d.essay;
+  if (E && typeof E === "object") {
+    pickKey(E, "blocks", ["body", "paragraphs", "text", "content", "sections"]);
+    if (E.blocks != null) E.blocks = toList(E.blocks).flatMap(b => typeof b === "string" ? [{ p: b }] : b && (b.h || b.p) ? [b] : b && (b.heading || b.title || b.paragraphs || b.text || b.body) ? [...(b.heading || b.title ? [{ h: b.heading || b.title }] : []), ...toList(b.paragraphs || b.text || b.body).map(x => ({ p: x }))] : []);
+    if (E.lead && E.blocks) { E.blocks.unshift({ p: E.lead }); delete E.lead; }
+  }
+  const H = d.history; if (H && typeof H === "object") { pickKey(H, "paragraphs", ["body", "text", "blocks", "content"]); if (H.paragraphs != null) H.paragraphs = toList(H.paragraphs); }
+  const AF = d.afterword; if (AF && typeof AF === "object") { pickKey(AF, "paragraphs", ["body", "text", "content"]); if (AF.paragraphs != null) AF.paragraphs = toList(AF.paragraphs); }
+  if (typeof d.afterword === "string") d.afterword = { paragraphs: [d.afterword] };
+  toList(d.songs).forEach(x => { if (!x || typeof x !== "object") return;
+    pickKey(x, "image", ["jacket", "cover", "img", "artwork"]); pickKey(x, "length", ["dur", "duration", "time"]);
+    pickKey(x, "genre", ["meta", "style", "tag"]); pickKey(x, "review", ["text", "description", "body", "comment"]);
+    if (typeof x.comments === "string") x.comments = [{ who: "本人", text: x.comments }];
+  });
+  const I = d.interview; if (I && typeof I === "object") pickKey(I, "lines", ["qa", "dialogue", "body", "items"]);
+  out.unknown = Object.keys(d).filter(k => !KNOWN.includes(k));
+}
 function parse(text) {
   const out = { data: {}, css: "", errors: [] };
   text = String(text || "").replace(/\r\n?/g, "\n");
@@ -100,6 +123,7 @@ function parse(text) {
       out.errors.push(`${i + 1}つ目の原稿が読めません：${e.message.includes("途中") ? e.message : "書き方がJSONになっていません" + near}。始まり「${head}…」`);
     }
   });
+  normalize(out);
   out.css = cssParts.filter(Boolean).join("\n");
   if (out.data.css) out.css = out.data.css + "\n" + out.css;
   return out;
