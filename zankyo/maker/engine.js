@@ -163,7 +163,7 @@ function render(d, themeCss, imgs, assets) {
   const I = d.interview;
   if (I) {
     const sp = I.speakers || {};
-    const body = `<div class="iv">${arr(I.lines).map(l => l.q ? `<p class="iq">――${fmt(l.q)}</p>` : `<p><b style="background:${esc(sp[l.who] || "var(--red)")};color:#fff;padding:2px 10px;border-radius:3px;margin-right:10px">${esc(l.who || name)}</b>${fmt(l.a)}</p>`).join("")}</div>` + note(I.note || "※ インタビューは本誌による構成。");
+    const body = `<div class="iv">${arr(I.lines).map(l => l.q ? `<p class="iq">――${fmt(String(l.q).replace(/^[\s―ー—–-]+/, ""))}</p>` : `<p><b class="who" style="--who:${esc(sp[l.who] || "var(--red)")}">${esc(l.who || name)}</b>${fmt(l.a)}</p>`).join("")}</div>` + note(I.note || "※ インタビューは本誌による構成。");
     sec("talk", I, "インタビュー", "インタビュー", body);
   }
   // notebook
