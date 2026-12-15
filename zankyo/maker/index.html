@@ -41,6 +41,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .slot .th{width:64px;height:64px;border-radius:6px;background:#eee center/cover no-repeat;display:grid;place-items:center;font-size:11px;color:var(--mute)}
 .slot b{display:block;font-size:13px;line-height:1.4}
 .slot code{font-size:11.5px;color:var(--mute)}
+.slot input[type=url]{width:100%;margin-top:4px;font:inherit;font-size:12px;padding:4px 6px;border-radius:6px;border:1px solid var(--line)}
 .slot select{width:100%;margin-top:4px;font:inherit;font-size:12.5px;padding:4px;border-radius:6px;border:1px solid var(--line)}
 iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:8px;background:#fff}
 .note{font-size:12.5px;color:var(--mute)}
@@ -74,6 +75,8 @@ a{color:var(--red)}
 <section class="step">
   <h2><span>2</span>写真とジャケットを選ぶ</h2>
   <p class="hint">写真とSunoのジャケット画像を、まとめてここに入れてください。ファイル名が原稿の名前（hero、member1、j01…）と同じなら、自動で割り当てます。違うときは、下の一覧で選び直せます。画像は書き出すときに縮小して、ページの中に埋め込みます。</p>
+  <p class="hint">ファイルの代わりに、画像のURLを入れることもできます。Googleドライブの画像なら、共有設定を「リンクを知っている全員」にして、共有リンクをそのまま貼ってください。URLの画像は埋め込まず、ページから読み込むので、HTMLが軽くなります。</p>
+  <p class="msg err" style="margin:0 0 6px;font-size:13px">⚠ ドライブの画像は、Googleの仕様で表示されなくなることがあります（公式に保証された使い方ではないため）。共有設定を変えたり消したりしたときも表示されません。大事なページは、ファイルで入れて埋め込むほうが確実です。</p>
   <div class="drop" id="drop" tabindex="0" role="button">ここに画像をドロップ、またはクリックして選ぶ<input type="file" id="files" accept="image/*" multiple hidden></div>
   <div id="slots" class="slots"></div>
 </section>
@@ -145,13 +148,21 @@ function addFiles(list) {
   for (const f of list) if (f.type.startsWith("image/")) { files.push({ f, url: URL.createObjectURL(f), stem: stem(f.name) }); }
   drawSlots();
 }
+const urls = JSON.parse(localStorage.getItem("zankyo-urls") || "{}");
+// Googleドライブの共有リンクを、画像として表示できる形に変える（非公式。Googleの仕様変更で表示されなくなることがある）
+function imgUrl(u, size) {
+  u = String(u || "").trim(); if (!u) return "";
+  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=|thumbnail\?(?:.*&)?id=)([\w-]{10,})/) || u.match(/docs\.google\.com\/uc\?(?:.*&)?id=([\w-]{10,})/);
+  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w${size || 1200}` : u;
+}
 function drawSlots() {
   const box = $("slots");
   if (!parsed || !parsed.data.artist) { box.innerHTML = ""; return; }
   const ss = Zankyo.slots(parsed.data);
   ss.forEach(s => { if (pick[s.key] == null) { const i = files.findIndex(x => x.stem === s.key.toLowerCase()); if (i >= 0) pick[s.key] = i; } });
-  box.innerHTML = ss.map(s => { const i = pick[s.key]; const u = i != null && files[i] ? files[i].url : ""; return `<div class="slot"><div class="th" style="${u ? `background-image:url('${u}')` : ""}">${u ? "" : "なし"}</div><div><b>${Zankyo.esc(s.label)}</b><code>${Zankyo.esc(s.key)}</code><select data-k="${Zankyo.esc(s.key)}"><option value="">（使わない）</option>${files.map((x, j) => `<option value="${j}"${j === i ? " selected" : ""}>${Zankyo.esc(x.f.name)}</option>`).join("")}</select></div></div>`; }).join("");
+  box.innerHTML = ss.map(s => { const i = pick[s.key]; const ur = urls[s.key] ? imgUrl(urls[s.key], 300) : ""; const u = ur || (i != null && files[i] ? files[i].url : ""); return `<div class="slot"><div class="th" style="${u ? `background-image:url('${Zankyo.esc(u)}')` : ""}">${u ? "" : "なし"}</div><div><b>${Zankyo.esc(s.label)}</b><code>${Zankyo.esc(s.key)}</code><select data-k="${Zankyo.esc(s.key)}"${ur ? " disabled" : ""}><option value="">（使わない）</option>${files.map((x, j) => `<option value="${j}"${j === i ? " selected" : ""}>${Zankyo.esc(x.f.name)}</option>`).join("")}</select><input type="url" data-u="${Zankyo.esc(s.key)}" value="${Zankyo.esc(urls[s.key] || "")}" placeholder="またはURL（ドライブの共有リンクも可）" aria-label="${Zankyo.esc(s.label)}の画像URL"></div></div>`; }).join("");
   box.querySelectorAll("select").forEach(el => el.onchange = () => { pick[el.dataset.k] = el.value === "" ? null : +el.value; drawSlots(); });
+  box.querySelectorAll("input[data-u]").forEach(el => el.onchange = () => { const v = el.value.trim(); if (v) urls[el.dataset.u] = v; else delete urls[el.dataset.u]; localStorage.setItem("zankyo-urls", JSON.stringify(urls)); drawSlots(); });
   $("prev").disabled = $("dl").disabled = false;
 }
 async function shrink(i, size) {
@@ -165,7 +176,7 @@ async function shrink(i, size) {
 }
 async function build(preview) {
   const imgs = {};
-  for (const s of Zankyo.slots(parsed.data)) { const i = pick[s.key]; if (i == null || !files[i]) continue; imgs[s.key] = preview ? files[i].url : await shrink(i, s.size); }
+  for (const s of Zankyo.slots(parsed.data)) { if (urls[s.key]) { imgs[s.key] = imgUrl(urls[s.key], s.size); continue; } const i = pick[s.key]; if (i == null || !files[i]) continue; imgs[s.key] = preview ? files[i].url : await shrink(i, s.size); }
   return Zankyo.render(parsed.data, parsed.css, imgs, { baseCss: A.baseCss, logoMark: A.logoMark, logoFull: A.logoFull });
 }
 $("prev").onclick = async () => { $("m3").textContent = "組み立て中…"; const h = await build(true); const fr = $("fr"); fr.hidden = false; fr.srcdoc = h; $("m3").className = "msg ok"; $("m3").textContent = "プレビューです。直したいところは、チャットAIに頼んで原稿を出し直し、1から読み込み直してください。"; };
