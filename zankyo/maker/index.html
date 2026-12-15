@@ -55,6 +55,14 @@ a{color:var(--red)}
 <main class="w">
 
 <section class="step">
+  <h2><span>0</span>チャットAIに原稿を書いてもらう</h2>
+  <p class="hint">下のボタンでプロンプトをコピーして、ChatGPT・Claude・Gemini などのチャットに貼って送ってください。AIが名前から順番に質問してくるので、答えていくと原稿ができます。先に書ける所があれば、プロンプトの最後の【アーティスト情報】に書き足してから送ってもかまいません。</p>
+  <div class="row"><button id="cpp">プロンプトをコピー</button><button class="sub" id="shp" aria-expanded="false" aria-controls="ptx">中身を見る</button></div>
+  <div id="m0" class="msg" role="status"></div>
+  <textarea id="ptx" readonly hidden aria-label="プロンプトの中身"></textarea>
+</section>
+
+<section class="step">
   <h2><span>1</span>原稿を貼る</h2>
   <p class="hint">チャットAIが出した原稿（<code>```json</code> と <code>```css</code> のかたまり）を、返事ごとそのまま貼ってください。パート1・2・3…と分かれていたら、全部続けて貼ってかまいません。前後の説明文が混ざっていても大丈夫です。</p>
   <textarea id="src" placeholder="ここに原稿を貼る"></textarea>
@@ -89,6 +97,7 @@ a{color:var(--red)}
 <p class="note">原稿も画像も、すべてこのブラウザの中だけで処理します。どこにも送信しません。原稿の文字だけは、次に開いたとき用にこのブラウザに保存します。<br>「残響」は架空の雑誌です。歌詞や写真は、自分が使ってよいものだけを使ってください。</p>
 </main>
 <script src="assets.js"></script>
+<script src="prompt.js"></script>
 <script src="engine.js"></script>
 <script>
 (() => {
@@ -98,6 +107,19 @@ if (A.logoFull) $("lg").src = A.logoFull;
 let parsed = null; const files = []; const pick = {}; const cache = new Map();
 const stem = n => n.replace(/\.[^.]+$/, "").toLowerCase().replace(/^j0*(\d+)$/, (_, d) => "j" + String(d).padStart(2, "0"));
 $("src").value = localStorage.getItem("zankyo-src") || "";
+const PROMPT = window.ZANKYO_PROMPT || "";
+$("ptx").value = PROMPT;
+$("cpp").onclick = async () => {
+  const m = $("m0");
+  if (!PROMPT) { m.className = "msg err"; m.textContent = "プロンプトを読み込めませんでした。ページを開き直してください。"; return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(PROMPT); ok = true; } catch (_) {
+    const t = $("ptx"); const h = t.hidden; t.hidden = false; t.select(); try { ok = document.execCommand("copy"); } catch (e) {} t.hidden = h;
+  }
+  m.className = ok ? "msg ok" : "msg err";
+  m.textContent = ok ? `コピーしました（${PROMPT.length.toLocaleString()}文字）。チャットAIに貼って送ってください。` : "コピーできませんでした。「中身を見る」を開いて、全部選んでコピーしてください。";
+};
+$("shp").onclick = () => { const t = $("ptx"); t.hidden = !t.hidden; $("shp").setAttribute("aria-expanded", String(!t.hidden)); $("shp").textContent = t.hidden ? "中身を見る" : "閉じる"; };
 
 $("load").onclick = () => {
   const t = $("src").value; localStorage.setItem("zankyo-src", t);
