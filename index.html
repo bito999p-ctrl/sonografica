@@ -263,7 +263,7 @@
   .covers figure { margin: 0; perspective: 800px; cursor: pointer; }
   .covers img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
   .covers figure:hover img { transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) scale(1.06); box-shadow: 0 30px 50px -20px rgba(25,23,28,.45); }
-  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+  .tools { display: grid; grid-template-columns: 1fr; gap: clamp(12px, 2vw, 24px); }
   @media (max-width: 760px) { .tools { grid-template-columns: 1fr; } }
   .tool { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; gap: 10px; min-height: clamp(340px, 38vw, 480px); padding: clamp(22px, 3vw, 36px); border-radius: 10px; background: #141216; color: #f4f2ec; text-decoration: none; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
   .tool:hover { transform: translateY(-6px); box-shadow: 0 40px 60px -30px color-mix(in srgb, var(--tc) 70%, transparent); }
@@ -423,13 +423,6 @@
       <h3>AetherMaster</h3>
       <p>ブラウザで動くマスタリングエンジン。インストール不要、開いてすぐ使えます。</p>
       <span class="tool-go">Open AetherMaster →</span>
-    </a>
-    <a class="tool" href="https://aether-player-blush.vercel.app/" target="_blank" rel="noopener" style="--tc:#e27a22">
-      <img class="tool-bg" src="img/aether_player.webp" alt="" loading="lazy">
-      <span class="tool-tag">Player · Live mastering</span>
-      <h3>AetherPlayer</h3>
-      <p>Suno の曲を、AetherMaster のマスタリングエンジンで処理した音のまま聴けるプレイヤー。</p>
-      <span class="tool-go">Open AetherPlayer →</span>
     </a>
   </div>
 </section>
