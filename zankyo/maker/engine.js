@@ -305,7 +305,9 @@ header .subs:hover{background:#1b1a18!important;color:#f7f6f2!important}
 .pg h3 small,.pg .cap{color:#6b6660!important}
 .box.ad b{color:var(--bg)!important}
 .box.ad span{color:inherit!important;opacity:.7}
-@media(min-width:761px){.d:not(:has(>img))>*:not(img){grid-column:1/10!important}}`;
+@media(min-width:761px){.d:not(:has(>img))>*:not(img){grid-column:1/10!important}}
+.split>.cols{column-count:1!important}
+@media(min-width:761px) and (max-width:1024px){#history .split>.cols{grid-column:1/7!important}#history .split>.fig{grid-column:8/13!important}}`;
   const plainTitle = titleLines.join("").replace(/\*/g, "");
   const pageTitle = `${name}「${plainTitle}」｜残響`;
   const desc = d.description || arr(d.lead)[0] || "";
