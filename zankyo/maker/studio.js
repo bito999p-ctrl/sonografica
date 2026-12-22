@@ -31,7 +31,7 @@ function cleanLyrics(p) {
 }
 function readSuno(text) {
   const a = text.indexOf("{"), b = text.lastIndexOf("}");
-  let j; try { j = JSON.parse(text.slice(a, b + 1)); } catch (e) { throw new Error("途中までしかコピーできていないようです。開いたページで「すべて選択」をしてから、コピーし直してください。"); }
+  let j; try { j = JSON.parse(text.slice(a, b + 1)); } catch (e) { throw new Error("曲のデータとして読めませんでした。コピーが途中で切れているか、別のファイルのようです。2の手順で、もう一度コピーか保存をしてください。"); }
   const clips = A(j.playlist_clips).map(x => x && (x.clip || x)).filter(c => c && c.id);
   if (!clips.length) throw new Error("プレイリストに曲が見つかりませんでした。プレイリストが「公開」になっているか確かめてください。");
   return { name: S(j.name), total: +j.num_total_results || clips.length, songs: clips.map(c => {

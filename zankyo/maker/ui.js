@@ -30,15 +30,16 @@ function twice(b, label, f) { const o = b.textContent; let t = 0; b.onclick = ()
 let uid = 0;
 function field(obj, k, label, o) {
   o = o || {}; const id = "f" + (++uid), d = document.createElement("div"); d.className = "fd" + (o.wide ? " wide" : "");
-  d.innerHTML = `<label for="${id}">${esc(label)}</label>` + (o.rows ? `<textarea id="${id}" rows="${o.rows}"></textarea>` : `<input id="${id}" type="${o.type || "text"}"${o.type === "url" ? ' inputmode="url"' : ""} autocomplete="off">`) + (o.help ? `<p class="help">${esc(o.help)}</p>` : "");
+  d.innerHTML = `<label for="${id}">${esc(label)}${o.emp ? ` <span class="emp">${esc(o.emp)}</span>` : ""}</label>` + (o.rows ? `<textarea id="${id}" rows="${o.rows}"></textarea>` : `<input id="${id}" type="${o.type || "text"}"${o.type === "url" ? ' inputmode="url"' : ""} autocomplete="off">`) + (o.help ? `<p class="help">${esc(o.help)}</p>` : "");
   const e = d.children[1]; e.value = obj[k] || ""; if (o.ph) e.placeholder = o.ph;
   e.oninput = () => { obj[k] = e.value; save(); if (o.on) o.on(); later(); }; return d;
 }
-const MAIN = [["name", "名前（必須）", { ph: "例：残響太郎" }], ["reading", "よみ", { ph: "例：ざんきょうたろう" }], ["genre", "ジャンル", { ph: "例：夜っぽいシティポップ" }], ["since", "活動を始めた時期", { ph: "例：2025年4月" }],
-  ["tagline", "ひとことで言うと", { ph: "例：終電のあとに聴く歌", wide: 1 }], ["story", "始まりと、これまでの話", { rows: 4, wide: 1, ph: "例：眠れない夜にスマホで作った曲をSunoに上げたのが最初。3曲目で初めて知らない人から感想が来た。", help: "短いメモでかまいません。書いたことは事実として扱います。" }]];
-const MORE = [["origin", "名前の由来", { wide: 1 }], ["mood", "ページの色や雰囲気", { wide: 1, ph: "例：紺と、街灯のオレンジ" }], ["focus", "特に見せたいこと", { rows: 2, wide: 1, ph: "例：全部の曲が同じ夜の話としてつながっていること" }], ["ng", "書いてはいけないこと", { rows: 2, wide: 1, ph: "例：本名、住んでいる場所", help: "AIへの依頼文に入ります。書き出したHTMLには入りません。" }],
-  ["links", "リンク（1行に1つ）", { rows: 3, wide: 1, ph: "https://x.com/…\nhttps://www.youtube.com/@…" }], ["publishUrl", "公開する場所のURL（決まっていれば）", { type: "url", wide: 1 }], ["date", "発行日（空なら今日）", { type: "date" }]];
-const MEM = [["role", "担当", { ph: "例：作詞・作曲、歌" }], ["person", "人柄・口癖・ふだん", { rows: 2, wide: 1 }], ["sound", "音のこだわり", { rows: 2, wide: 1 }], ["roots", "影響を受けた作品", { rows: 2, wide: 1, ph: "例：アーティスト名『アルバム名』" }], ["say", "本人のひとこと", { wide: 1, help: "そのまま「本人のことば」として載ります。空なら、AIが創作したひとことが「本誌の創作」の注記つきで載ります。" }]];
+const AI = "空欄ならAIにおまかせ";
+const MAIN = [["name", "名前（必須）", { ph: "例：残響太郎" }], ["reading", "よみ", { ph: "例：ざんきょうたろう", emp: "空欄なら載りません" }], ["genre", "ジャンル", { ph: "例：夜っぽいシティポップ", emp: AI }], ["since", "活動を始めた時期", { ph: "例：2025年4月", emp: AI }],
+  ["tagline", "ひとことで言うと", { ph: "例：終電のあとに聴く歌", wide: 1, emp: AI }], ["story", "始まりと、これまでの話", { emp: AI, rows: 4, wide: 1, ph: "例：眠れない夜にスマホで作った曲をSunoに上げたのが最初。3曲目で初めて知らない人から感想が来た。", help: "短いメモでかまいません。書いたことは事実として扱います。空欄なら、エピソードをAIが創作します。" }]];
+const MORE = [["origin", "名前の由来", { wide: 1, emp: AI }], ["mood", "ページの色や雰囲気", { wide: 1, ph: "例：紺と、街灯のオレンジ", emp: AI }], ["focus", "特に見せたいこと", { emp: "空欄でかまいません", rows: 2, wide: 1, ph: "例：全部の曲が同じ夜の話としてつながっていること" }], ["ng", "書いてはいけないこと", { emp: "空欄でかまいません", rows: 2, wide: 1, ph: "例：本名、住んでいる場所", help: "AIへの依頼文に入ります。書き出したHTMLには入りません。" }],
+  ["links", "リンク（1行に1つ）", { emp: "空欄なら載りません", rows: 3, wide: 1, ph: "https://x.com/…\nhttps://www.youtube.com/@…" }], ["publishUrl", "公開する場所のURL（決まっていれば）", { type: "url", wide: 1 }], ["date", "発行日（空なら今日）", { type: "date" }]];
+const MEM = [["role", "担当", { ph: "例：作詞・作曲、歌", emp: AI }], ["person", "人柄・口癖・ふだん", { rows: 2, wide: 1, emp: AI }], ["sound", "音のこだわり", { rows: 2, wide: 1, emp: AI }], ["roots", "影響を受けた作品（ルーツの音源）", { rows: 2, wide: 1, emp: AI, ph: "例：アーティスト名『アルバム名』", help: "空欄なら、曲に合いそうな実在のアルバムをAIが選び、「本誌の見立て」と注記が入ります。AIは間違えることがあるので、本当にある作品か、書き出す前に確かめてください。" }], ["say", "本人のひとこと", { wide: 1, emp: AI, help: "そのまま「本人のことば」として載ります。空なら、AIが創作したひとことが「本誌の創作」の注記つきで載ります。" }]];
 function drawForm() {
   $("fmain").replaceChildren(...MAIN.map(([k, l, o]) => field(st.form, k, l, o))); $("fmore").replaceChildren(...MORE.map(([k, l, o]) => field(st.form, k, l, o)));
   document.querySelectorAll("[name=type]").forEach(r => { r.checked = r.value === (st.form.type || "solo"); r.onchange = () => { st.form.type = r.value; save(); drawMembers(); later(); }; });
@@ -46,7 +47,7 @@ function drawForm() {
 }
 function drawMembers() {
   const solo = T.isSolo(st), box = $("mem"); if (!st.members.length) st.members.push({});
-  $("memh").textContent = solo ? "本人のこと（任意）" : "メンバーのこと（任意）"; $("memn").textContent = solo ? "" : "名前だけでもかまいません。誰も書かなければ、AIがメンバーごと創作します。"; $("addm").hidden = solo;
+  $("memh").textContent = (solo ? "本人のこと" : "メンバーのこと") + "（ルーツの音源など。空欄でもAIが埋めます）"; $("memn").textContent = solo ? "分かる所だけでかまいません。空欄は、歌詞と曲の雰囲気に合わせてAIが埋めます。" : "名前だけでもかまいません。空欄は、歌詞と曲の雰囲気に合わせてAIが埋めます。誰も書かなければ、AIがメンバーごと創作します。"; $("addm").hidden = solo;
   box.replaceChildren(...(solo ? st.members.slice(0, 1) : st.members).map((m, i) => {
     const c = document.createElement("div"); c.className = "card";
     if (!solo) { const h = document.createElement("div"); h.className = "cardh"; h.innerHTML = `<b>${i + 1}人目</b><button type="button" class="tiny">この人を消す</button>`; const n = 1 + i; h.lastChild.onclick = () => { if (Object.values(m).some(S) && !h.lastChild.dataset.go) { h.lastChild.dataset.go = 1; h.lastChild.textContent = "もう一度押すと消えます"; return; } st.members.splice(n - 1, 1); save(); drawMembers(); later(); }; c.append(h); }
@@ -66,21 +67,28 @@ function useShare(text, box) {
   if (r.type !== "playlist") { msg(box, false, r.type === "song" || r.type === "clip" ? NOTPL : "これはプレイリストのURLではないようです。Sunoでプレイリストを開いて、その共有からURLをコピーしてください。"); return true; }
   $("pl").value = "https://suno.com/playlist/" + r.id; drawPl(); msg("m1", true, "長いURLに直しました。次の「曲のデータを開く」へ進んでください。"); return true;
 }
-$("sc").oninput = () => { const v = $("sc").value.trim(); if (!v) msg("ms", true, ""); else if (!useShare(v, "ms")) msg("ms", false, "番号が見つかりませんでした。開いたページの文字を全部選んで、コピーし直してください。"); };
+/* 番号だけ、または途中からコピーした場合も受け取る（アイコン画像のURLの番号は使わない） */
+function takeShare(v) { const id = T.playlistId(S(v).replace(/https?:\/\/(?!(?:www\.)?suno\.com\/)\S+/gi, "")); return useShare(v, "ms") || (!!id && useShare(`content_id:${id} content_type:playlist`, "ms")); }
+$("sc").oninput = () => { const v = $("sc").value.trim(); if (!v) msg("ms", true, ""); else if (!takeShare(v)) msg("ms", false, "番号が見つかりませんでした。開いたページの文字を全部選んで、コピーし直してください。"); };
 $("pl").oninput = () => { if (!useShare($("pl").value, "m1")) drawPl(); };
 function importSuno(text) {
-  if (!/playlist_clips/.test(text) && useShare(text, "m2")) { if (T.playlistId(st.playlist)) { $("plt").value = ""; msg("m2", true, "これは短いURLの番号でした。URLを直したので、上の「曲のデータを開く」から、曲のデータをコピーして貼ってください。"); } return; }
+  if (!/playlist_clips/.test(text) && useShare(text, "m2")) { if (T.playlistId(st.playlist)) { $("plt").value = ""; msg("m2", true, "これは短いURLの番号でした。URLを直したので、上の「曲のデータを開く」のほうを、同じように取り込んでください。"); } return; }
   let r; try { r = T.readSuno(text); } catch (e) { msg("m2", false, e.message); return; }
   const n = T.addSongs(st, r.songs); $("plt").value = ""; save(); drawSongs(); later();
   const nol = r.songs.filter(s => !S(s.lyrics)).length, L = [`「${r.name || "プレイリスト"}」から${r.songs.length}曲を読み込みました${n.kept ? `（${n.kept}曲は、もう入っていました）` : ""}。`];
   if (nol) L.push(`${nol}曲には歌詞がありません。歌詞がある曲なら、下の一覧で書き足してください。`);
   const id = T.playlistId(st.playlist), have = st.songs.filter(s => s.sid).length;
-  $("next").hidden = !(r.total > have && id); if (r.total > have && id) { $("next").href = T.playlistApi(id) + "?page=" + (Math.floor(have / Math.max(1, r.songs.length)) + 1); L.push(`このプレイリストには、あと${r.total - have}曲あります。下の「続きを開く」で、同じようにコピーして貼ってください。`); }
+  $("next").hidden = !(r.total > have && id); if (r.total > have && id) { $("next").href = T.playlistApi(id) + "?page=" + (Math.floor(have / Math.max(1, r.songs.length)) + 1); L.push(`このプレイリストには、あと${r.total - have}曲あります。下の「続きを開く」から、同じように取り込んでください。`); }
   msg("m2", true, L.join("\n")); getCovers();
 }
 $("plt").addEventListener("paste", () => setTimeout(() => $("plt").value.trim() && importSuno($("plt").value), 0));
-$("pli").onclick = () => importSuno($("plt").value); $("plf").onclick = () => $("plff").click();
-$("plff").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (f) importSuno(await f.text()); };
+$("pli").onclick = () => importSuno($("plt").value); let forShort = false; $("plf").onclick = () => { forShort = false; $("plff").click(); }; $("shf").onclick = () => { forShort = true; $("plff").click(); };
+$("plff").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; const t = await f.text();
+  if (forShort && !/playlist_clips/.test(t)) { if (!takeShare(t)) msg("ms", false, "番号が見つかりませんでした。「プレイリストの番号を開く」を長押しして保存したファイルを選んでください。"); } else importSuno(t); };
+/* 機種に合わせて、曲のデータの取り込み方を出し分ける。iPadのSafariはMacと名乗る */
+const DEV = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(navigator.userAgent) ? "android" : "pc";
+document.querySelectorAll("[data-how]").forEach(d => { d.open = d.dataset.how === DEV; }); document.querySelectorAll("[data-dev]").forEach(e => { e.hidden = (e.dataset.dev === "ios") !== (DEV === "ios"); });
+if (DEV === "ios") { $("plf").classList.remove("sub"); $("pli").classList.add("sub"); $("pli").before($("plf")); }
 async function getCovers() {
   const todo = st.songs.filter(s => /^https:\/\/cdn[\w.-]*\.suno\.(ai|com)\//.test(S(s.cover)) && !img[s.key] && !st.urls[s.key]); if (!todo.length) return; let ok = 0, ng = 0; const q = todo.slice();
   await Promise.all([0, 1, 2].map(async () => { let s; while ((s = q.shift())) { try { const r = await fetch(s.cover); if (!r.ok) throw 0; const b = await r.blob(); if (!b.type.startsWith("image/")) throw 0; setImg(s.key, new File([b], s.title + ".jpg", { type: b.type })); ok++; } catch (e) { ng++; } $("mc").textContent = `ジャケットを読み込んでいます… ${ok + ng}/${todo.length}`; } }));
@@ -93,7 +101,7 @@ function drawSongs(headOnly) {
   box.replaceChildren(...st.songs.map((s, i) => {
     const d = document.createElement("details"); d.className = "song"; d.innerHTML = `<summary>${songHead(s, i)}</summary><div class="grid"></div><div class="row"><button type="button" class="tiny">↑ 前へ</button><button type="button" class="tiny">↓ 後ろへ</button><button type="button" class="tiny">この曲を消す</button></div>`;
     const g = d.children[1], fill = () => { if (g.childElementCount) return; const h = { on: () => { d.firstChild.innerHTML = songHead(s, i); } };
-      g.append(field(s, "title", "曲名", h), field(s, "date", "発表日", Object.assign({ ph: "例：2026.04.05" }, h)), field(s, "length", "長さ", Object.assign({ ph: "例：3:42" }, h)), field(s, "youtube", "YouTubeのURL（あれば）", { type: "url" }), field(s, "suno", "SunoのURL（あれば）", { type: "url" }), field(s, "say", "本人のひとこと（任意）", { wide: 1, help: "そのまま「本人のことば」として載ります。" }), field(s, "memo", "裏話・メモ（任意）", { rows: 2, wide: 1, help: "AIが紹介文やインタビューの材料にします。" }), field(s, "lyrics", "歌詞", Object.assign({ rows: 8, wide: 1 }, h))); };
+      g.append(field(s, "title", "曲名", h), field(s, "date", "発表日", Object.assign({ ph: "例：2026.04.05" }, h)), field(s, "length", "長さ", Object.assign({ ph: "例：3:42" }, h)), field(s, "youtube", "YouTubeのURL（あれば）", { type: "url" }), field(s, "suno", "SunoのURL（あれば）", { type: "url" }), field(s, "say", "本人のひとこと（任意）", { wide: 1, help: "そのまま「本人のことば」として載ります。空欄なら、編集部のひとことだけが載ります。" }), field(s, "memo", "裏話・メモ（任意）", { rows: 2, wide: 1, help: "AIが紹介文やインタビューの材料にします。" }), field(s, "lyrics", "歌詞", Object.assign({ rows: 8, wide: 1 }, h))); };
     d.ontoggle = () => { if (d.open) { openSongs.add(s); fill(); } else openSongs.delete(s); }; if (openSongs.has(s)) { fill(); d.open = true; }
     const [up, dn, rm] = d.querySelectorAll(".row button"); up.disabled = !i; dn.disabled = i === st.songs.length - 1;
     const mv = k => { st.songs.splice(i, 1); st.songs.splice(i + k, 0, s); save(); drawSongs(); later(); }; up.onclick = () => mv(-1); dn.onclick = () => mv(1); twice(rm, "もう一度押すと消えます", () => { st.songs.splice(i, 1); dropImg(s.key); save(); drawSongs(); later(); });
@@ -104,7 +112,7 @@ function drawSongs(headOnly) {
 $("adds").onclick = () => { const s = { key: T.newKey(st), title: "" }; st.songs.push(s); openSongs.add(s); save(); drawSongs(); later(); $("songs").lastChild.querySelector("input").focus(); };
 $("sort").onclick = () => { const n = d => { const m = S(d).match(/(\d{4})\D+(\d{1,2})(?:\D+(\d{1,2}))?/); return m ? m[1] * 1e4 + m[2] * 100 + +(m[3] || 0) : 1e9; }; st.songs.sort((a, b) => n(a.date) - n(b.date)); save(); drawSongs(); later(); };
 function drawAlbum() {
-  if (!$("albf").childElementCount) $("albf").append(field(st.album, "name", "アルバム名", { wide: 1 }), field(st.album, "concept", "コンセプト", { rows: 2, wide: 1 }));
+  if (!$("albf").childElementCount) $("albf").append(field(st.album, "name", "アルバム名", { wide: 1 }), field(st.album, "concept", "コンセプト", { rows: 2, wide: 1, emp: AI }));
   $("albs").replaceChildren(...st.songs.map(s => { const l = document.createElement("label"); l.className = "ck"; l.innerHTML = `<input type="checkbox"> ${esc(s.title || "曲名なし")}`; l.firstChild.checked = !!s.inAlbum; l.firstChild.onchange = e => { s.inAlbum = e.target.checked; save(); later(); }; return l; }));
 }
 

@@ -33,6 +33,12 @@ nav a.on small{color:var(--ok)}
 .step h3{font-size:16px;margin:26px 0 8px}
 .lic p{margin:0 0 10px;font-size:14.5px}
 .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.fd label:has(.emp){display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.emp{font-weight:500;font-size:12.5px;color:var(--ok)}
+.hows{border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.hows details+details{border-top:1px solid var(--line)}
+.hows summary{min-height:40px}
+.hows .help{margin:0 0 12px}
 .help{color:var(--mute);font-size:13px;line-height:1.65;margin:4px 0 0}
 input,textarea,select{font:inherit;font-size:16px;color:inherit}
 input[type=text],input[type=url],input[type=date],textarea{width:100%;padding:9px 11px;border:1px solid #bdb7ab;border-radius:8px;background:#fff}
@@ -128,10 +134,10 @@ a{color:var(--red)}
 
 <section class="step" id="s1">
   <h2><span>1</span>アーティストのこと</h2>
-  <p class="hint">必要なのは名前だけです。空けた所は、AIが曲に合わせて創作します。創作した部分は、ページの注記に自動で「本誌の創作」と入ります。</p>
+  <p class="hint">必要なのは名前だけです。<b>ほかは空欄のままで大丈夫です。</b>「空欄ならAIにおまかせ」とある所は、AIが歌詞と曲の雰囲気に合わせて埋めます。ルーツの音源も選んでくれます。AIが創作した部分は、ページの注記に自動で「本誌の創作」と入ります。</p>
   <fieldset aria-label="形態"><label><input type="radio" name="type" value="solo"> ソロ</label><label><input type="radio" name="type" value="band"> ユニット・バンド</label></fieldset>
   <div class="grid" id="fmain"></div>
-  <details class="more"><summary>もっと書く（由来、色の希望、リンクなど）</summary><div class="grid" id="fmore"></div></details>
+  <details class="more"><summary>もっと書く（由来、色の希望、リンクなど。空欄でもかまいません）</summary><div class="grid" id="fmore"></div></details>
   <details class="more"><summary id="memh"></summary><p class="help" id="memn"></p><div id="mem"></div><div class="row"><button type="button" class="sub" id="addm">メンバーを足す</button></div></details>
 </section>
 
@@ -140,9 +146,15 @@ a{color:var(--red)}
   <p class="hint">Sunoのプレイリストから、曲名、発表日、長さ、歌詞、ジャケットをまとめて読み込めます。Sunoを使っていない曲は、下の「曲を1つ足す」で入れてください。</p>
   <ol class="how">
     <li><label for="pl"><b>公開しているプレイリストのURLを入れる</b></label><input type="url" id="pl" inputmode="url" autocomplete="off" placeholder="https://suno.com/playlist/…"><p class="help">スマホの「共有」でコピーした短いURL（https://suno.com/s/…）でもかまいません。</p><div id="m1" class="msg" role="status"></div>
-      <div id="short" class="card" hidden><b>短いURLなので、長いURLに直します</b><p class="help">下のボタンで開くページに、プレイリストの番号が短く書かれています。文字を長押しして「すべて選択」→「コピー」。戻ってきて、下の欄に貼ってください。URLは自動で直ります。</p><div class="row"><a class="btn" id="sho" target="_blank" rel="noopener noreferrer">プレイリストの番号を開く</a></div><label class="pl" for="sc">コピーした文字</label><input type="text" id="sc" autocomplete="off" placeholder="ここに貼る"><div id="ms" class="msg" role="status"></div></div></li>
-    <li><b>曲のデータを開いて、全部コピーする</b><div><a class="btn" id="plo" target="_blank" rel="noopener noreferrer" aria-disabled="true">曲のデータを開く</a></div><p class="help">英数字だらけのページが開きます。それで合っています。パソコンは Ctrl+A（Macは ⌘+A）で全部選んで、Ctrl+C（⌘+C）でコピー。スマホは文字を長押しして「すべて選択」→「コピー」。選べないときは、そのページをファイルに保存して「ファイルで読み込む」を使ってください。</p></li>
-    <li><label for="plt"><b>ここに貼る</b></label><textarea id="plt" rows="3" placeholder="コピーしたデータを貼る"></textarea><div class="row" style="margin-top:8px"><button type="button" id="pli">読み込む</button><button type="button" class="sub" id="plf">ファイルで読み込む</button><a class="btn sub" id="next" target="_blank" rel="noopener noreferrer" hidden>続きを開く</a><input type="file" id="plff" accept=".json,.txt,application/json,text/plain" hidden></div><div id="m2" class="msg" role="status"></div><div id="mc" class="msg" role="status"></div></li>
+      <div id="short" class="card" hidden><b>短いURLなので、長いURLに直します</b><p class="help"><span data-dev="ios">下の「プレイリストの番号を開く」を<b>長押し</b>して、「リンク先のファイルをダウンロード」を選びます。そのあと「保存したファイルを選ぶ」で、いま保存したファイルを選ぶと、URLが自動で直ります。コピーはいりません。</span><span data-dev="other">下の「プレイリストの番号を開く」で開くページの文字を全部選んで、コピーします。戻ってきて、下の欄に貼ってください。URLは自動で直ります。</span></p><div class="row"><a class="btn" id="sho" target="_blank" rel="noopener noreferrer">プレイリストの番号を開く</a><button type="button" class="sub" id="shf">保存したファイルを選ぶ</button></div><label class="pl" for="sc">コピーした文字</label><input type="text" id="sc" autocomplete="off" placeholder="ここに貼る"><div id="ms" class="msg" role="status"></div></div></li>
+    <li><b>曲のデータを、保存するかコピーする</b>
+      <div class="hows">
+        <details data-how="ios"><summary>iPhone・iPad（コピーなしでできます）</summary><p class="help">下の「曲のデータを開く」を<b>長押し</b>して、「リンク先のファイルをダウンロード」を選びます。次の3で「保存したファイルを選ぶ」を押し、「ファイルを選択」→「ダウンロード」フォルダの、いちばん新しいファイルを選びます。</p><p class="help">この項目は、Safariで開いているときに出ます。出ないときは、ボタンを押して開いたページの文字を長押しし、選んだ範囲の右下の丸を最後まで引っぱって「コピー」してください。</p></details>
+        <details data-how="android"><summary>Android</summary><p class="help">下の「曲のデータを開く」を押します。英数字だらけのページが開きますが、それで合っています。文字を長押しして「すべて選択」→「コピー」。戻ってきて、次の3に貼ります。</p></details>
+        <details data-how="pc"><summary>パソコン</summary><p class="help">下の「曲のデータを開く」を押します。英数字だらけのページが開きますが、それで合っています。Ctrl+A（Macは ⌘+A）で全部選んで、Ctrl+C（⌘+C）でコピー。戻ってきて、次の3に貼ります。</p></details>
+      </div>
+      <div style="margin-top:12px"><a class="btn" id="plo" target="_blank" rel="noopener noreferrer" aria-disabled="true">曲のデータを開く</a></div></li>
+    <li><label for="plt"><b>ここに貼るか、保存したファイルを選ぶ</b></label><textarea id="plt" rows="3" placeholder="コピーしたデータを貼る"></textarea><div class="row" style="margin-top:8px"><button type="button" id="pli">読み込む</button><button type="button" class="sub" id="plf">保存したファイルを選ぶ</button><a class="btn sub" id="next" target="_blank" rel="noopener noreferrer" hidden>続きを開く</a><input type="file" id="plff" hidden></div><div id="m2" class="msg" role="status"></div><div id="mc" class="msg" role="status"></div></li>
   </ol>
   <h3>曲の一覧</h3>
   <p class="help" id="songn"></p>
@@ -235,7 +247,7 @@ a{color:var(--red)}
 <script src="prompt.js?v=3"></script>
 <script src="engine.js?v=5"></script>
 <script src="note.js?v=1"></script>
-<script src="studio.js?v=4"></script>
-<script src="ui.js?v=5"></script>
+<script src="studio.js?v=5"></script>
+<script src="ui.js?v=6"></script>
 </body>
 </html>
