@@ -213,6 +213,34 @@ $("dl").onclick = async () => {
   msg("m5", true, `書き出しました（${(new Blob([h]).size / 1048576).toFixed(1)}MB）。ダウンロードフォルダの index.html を開いて確かめてください。\n画像も入った1つのファイルです。画像を別に置く必要はありません${Object.keys(st.urls).length ? "（URLで入れた画像だけは、そのURLから読み込みます）" : ""}。\nあとで直すときは、このページのいちばん上の「書き出したHTMLを開いて直す」で開いてください。` + (l.length ? `\nまだできていない部分は入っていません：${l.join("、")}` : ""));
 };
 
+/* ---------- noteに載せる ---------- */
+function noteOf() { const c = T.compose(st), L = Z.slots(c.data), im = {}; for (const s of L) { const u = shown(s.key); if (u) im[s.key] = u; } return window.ZankyoNote.make(Z.render(c.data, c.css, im, { logoMark: AS.logoMark, logoFull: AS.logoFull }, null), Object.fromEntries(L.map(s => [s.key, s.label]))); }
+async function copyRich(h, t) {
+  try { await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([h], { type: "text/html" }), "text/plain": new Blob([t], { type: "text/plain" }) })]); return true; } catch (e) {}
+  const d = document.createElement("div"); d.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;white-space:normal"; d.innerHTML = h; document.body.append(d); const s = getSelection(), r = document.createRange(); r.selectNodeContents(d); s.removeAllRanges(); s.addRange(r); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} s.removeAllRanges(); d.remove(); return ok;
+}
+const NG = "コピーできませんでした。ブラウザの設定で、このページのコピーを許可してください。";
+$("nt").onclick = async () => { const e = ready(); if (e) return msg("m6", false, e); const n = noteOf(), ok = await copy(n.title); msg("m6", ok, ok ? `タイトルをコピーしました：${n.title}` : NG); };
+$("nb").onclick = async () => {
+  const e = ready(); if (e) return msg("m6", false, e); const n = noteOf(), l = lacks(), ok = await copyRich(n.html, n.text);
+  msg("m6", ok, ok ? `本文をコピーしました（約${n.text.length.toLocaleString()}文字）。noteの本文に貼ってください。` + (n.imgs.length ? `\n画像の印は${n.imgs.length}か所あります。` : "\n画像はまだ入っていないので、印はありません。") + (/youtube\.com\/watch/.test(n.html) ? "\nYouTubeの動画が出ないときは、そのURLを切り取って、空の行に貼り直してください。" : "") + (n.tags.length ? `\nハッシュタグは、noteの公開画面で入れてください：${n.tags.join(" ")}` : "") + (l.length ? `\nまだできていない部分は入っていません：${l.join("、")}` : "") : NG);
+};
+async function jpeg(blob, name) { let b; try { b = await createImageBitmap(blob); } catch (e) { throw new Error(`「${name}」を開けませんでした。JPEGかPNGに変えてから入れ直してください。`); } const r = Math.min(1, 1920 / Math.max(b.width, b.height)), c = document.createElement("canvas"); c.width = Math.round(b.width * r); c.height = Math.round(b.height * r); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(b, 0, 0, c.width, c.height); return new Promise(ok => c.toBlob(ok, "image/jpeg", .9)); }
+let nurl = []; function clearNote() { nurl.forEach(u => URL.revokeObjectURL(u)); nurl = []; $("nimg").replaceChildren(); $("nimg").hidden = true; }
+$("ni").onclick = async () => {
+  const e = ready(); if (e) return msg("m6", false, e); const n = noteOf(); clearNote(); if (!n.imgs.length) return msg("m6", false, "画像がまだ入っていません。4で画像を入れてください。");
+  $("m6").className = "msg"; $("m6").textContent = "画像をまとめています…"; const files = [], miss = [];
+  for (const i of n.imgs) {
+    const u = imgUrl(st.urls[i.key], 1920); let f = null;
+    if (u) { try { const r = await fetch(u); if (r.ok) f = await r.blob(); } catch (x) {} if (!f) { miss.push(`画像${i.n}（${i.label}）`); continue; } } else f = img[i.key].f;
+    let j; try { j = await jpeg(f, i.label); } catch (x) { return msg("m6", false, x.message); }
+    const name = `${String(i.n).padStart(2, "0")}_${i.label.replace(/[\\/:*?"<>|\s]+/g, "_")}.jpg`, v = URL.createObjectURL(j); nurl.push(v); files.push({ name, bytes: new Uint8Array(await j.arrayBuffer()) });
+    const g = document.createElement("figure"); g.innerHTML = `<img src="${v}" alt="${esc(i.label)}"><figcaption>画像${i.n}：${esc(i.label)}<br><a href="${v}" download="${esc(name)}">これだけ保存</a></figcaption>`; $("nimg").append(g);
+  }
+  if (files.length) { $("nimg").hidden = false; const a = document.createElement("a"), z = URL.createObjectURL(window.ZankyoNote.zip(files)); a.href = z; a.download = "zankyo_note_images.zip"; a.click(); setTimeout(() => URL.revokeObjectURL(z), 60000); }
+  msg("m6", files.length && !miss.length, (files.length ? `画像${files.length}枚を zankyo_note_images.zip に入れました。ファイル名の番号と、本文の印の番号が同じです。1枚ずつ保存するときは、下の「これだけ保存」を使ってください。` : "") + (miss.length ? `${files.length ? "\n" : ""}URLで入れた画像は、ここからは保存できませんでした：${miss.join("、")}。元の画像を使ってください。` : ""));
+};
+
 /* ---------- 開き直す・やり直す ---------- */
 $("reopen").onclick = () => $("htmlf").click(); $("htmlf").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) reopen(f); };
 async function reopen(file) {
@@ -237,7 +265,7 @@ function nav() {
 }
 let lt = 0; function later() { clearTimeout(lt); lt = setTimeout(refresh, 350); }
 function refresh() { nav(); drawSlots(); drawLook(); }
-function redraw() { sig = slotSig = ""; $("albf").replaceChildren(); openSongs.clear(); drawForm(); $("pl").value = st.playlist || ""; drawPl(); drawSongs(); drawEdit(); $("raw").value = st.raw || ""; if (S(st.raw)) $("old").open = true; $("fr").hidden = true; refresh(); ["m1", "m2", "mc", "m4", "m5", "ml"].forEach(i => msg(i, true, "")); }
+function redraw() { sig = slotSig = ""; $("albf").replaceChildren(); openSongs.clear(); drawForm(); $("pl").value = st.playlist || ""; drawPl(); drawSongs(); drawEdit(); $("raw").value = st.raw || ""; if (S(st.raw)) $("old").open = true; $("fr").hidden = true; refresh(); clearNote(); ["m1", "m2", "mc", "m4", "m5", "m6", "ml"].forEach(i => msg(i, true, "")); }
 (async () => {
   redraw();
   for (const [k, v] of await db.all()) { try { const f = new File([v.blob], v.name, { type: v.type }); let data; if (v.data) data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(v.blob); }); setImg(k, f, data, true); } catch (e) {} }

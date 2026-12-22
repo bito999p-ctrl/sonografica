@@ -248,7 +248,7 @@ function render(d, themeCss, imgs, assets, source) {
   if (SO) {
     let body = "";
     if (arr(SO.stats).length) body += `<div class="big">${arr(SO.stats).map(s => `<div><strong>${esc(s.value)}</strong><span>${fmt(s.text)}</span></div>`).join("")}</div>`;
-    if (arr(SO.parts).length) body += `<div class="anat">${arr(SO.parts).map((p, i) => `<article class="an" style="--c:${esc(p.color || PALETTE[i % 8])}"><header><b>${esc(p.badge || "")}</b><h3>${esc(p.name)}</h3><span>${esc(p.role ? "役割：" + p.role : "")}</span></header><div class="mt">${arr(p.meters).map(([k, v]) => `<p><i>${esc(k)}</i><span style="--v:${+v || 0}"></span></p>`).join("")}</div><dl>${arr(p.facts).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join("")}</dl></article>`).join("")}</div>` + note(SO.partsNote || "※ メーターは本誌の見立て（10段階）。");
+    if (arr(SO.parts).length) body += `<div class="anat">${arr(SO.parts).map((p, i) => `<article class="an" style="--c:${esc(p.color || PALETTE[i % 8])}"><header><b${/^[ -~]{5,6}$/.test(p.badge || "") ? ' class="sm"' : ""}>${esc(p.badge || "")}</b><h3>${esc(p.name)}</h3><span>${esc(p.role ? "役割：" + p.role : "")}</span></header><div class="mt">${arr(p.meters).map(([k, v]) => `<p><i>${esc(k)}</i><span style="--v:${+v || 0}"></span></p>`).join("")}</div><dl>${arr(p.facts).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join("")}</dl></article>`).join("")}</div>` + note(SO.partsNote || "※ メーターは本誌の見立て（10段階）。");
     const M = SO.map;
     if (M && arr(M.sections).length) {
       const secsM = arr(M.sections).map(s => ({ name: s.name, a: toSec(s.start), b: toSec(s.end) }));
@@ -298,6 +298,13 @@ function render(d, themeCss, imgs, assets, source) {
   const fitCss = `.hero .t>div{container-type:inline-size;width:100%}
 .hero h1{--fit:calc(100cqw / ${Math.min(16, Math.max(5, cells)).toFixed(2)});font-size:min(clamp(36px,3.7vw,64px),var(--fit))!important;margin:.3em 0 .4em}
 @media(max-width:760px){.hero h1{font-size:min(clamp(34px,10vw,48px),var(--fit))!important}}${cells > 16 ? "\n.hero h1 span{white-space:normal;word-break:auto-phrase}" : ""}
+header.site{--bg:#f7f6f2;--paper:#fff;--ink:#1b1a18;--char:#3a3732;--mute:#6b6862;--line:#d6d2c8;--soft:#e6e2d9;--red:#a3141c;color:var(--ink)}
+header.site .drawer{background:var(--bg)!important}
+header.site .drawer a{color:var(--ink)!important}
+header.site .drawer a:hover{color:var(--red)!important}
+header.site .drawer p{color:var(--mute)!important}
+header.site .ic,header.site .ic:hover{color:var(--ink)!important}
+.after .body{font-family:var(--got)!important}
 header .subs{color:#1b1a18!important;border-color:#1b1a18!important}
 header .subs:hover{background:#1b1a18!important;color:#f7f6f2!important}
 .pg,.pg ol,.pg li{color:#2c2a28!important}
@@ -307,6 +314,7 @@ header .subs:hover{background:#1b1a18!important;color:#f7f6f2!important}
 .box.ad span{color:inherit!important;opacity:.7}
 @media(min-width:761px){.d:not(:has(>img))>*:not(img){grid-column:1/10!important}}
 .split>.cols{column-count:1!important}
+.an header b.sm{font-size:10.5px;padding:0 2px}
 @media(min-width:761px) and (max-width:1024px){#history .split>.cols{grid-column:1/7!important}#history .split>.fig{grid-column:8/13!important}}`;
   const plainTitle = titleLines.join("").replace(/\*/g, "");
   const pageTitle = `${name}「${plainTitle}」｜残響`;

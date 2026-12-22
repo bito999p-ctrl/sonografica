@@ -94,6 +94,12 @@ ol.how li>*{margin-top:6px}
 .slot b{display:block;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
 .sb{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .slot input{margin-top:6px;font-size:16px;padding:6px 8px}
+.hosts{margin:8px 0;padding-left:1.3em;font-size:14.5px}
+.hosts li{margin-bottom:8px}
+.nimg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.nimg figure{margin:0}
+.nimg img{width:100%;height:auto;display:block;border-radius:6px}
+.nimg figcaption{font-size:12.5px;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
 .cols4{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .col{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
 .col input{width:44px;height:36px;padding:2px;border:1px solid #bdb7ab;border-radius:6px;background:#fff}
@@ -173,7 +179,45 @@ a{color:var(--red)}
   <div class="row"><button type="button" id="prev">プレビュー</button><button type="button" id="dl">HTMLを書き出す</button></div>
   <div id="m5" class="msg" role="status"></div>
   <iframe id="fr" title="プレビュー" hidden></iframe>
-  <p class="note">公開するときは、書き出した <code>index.html</code> を GitHub Pages や Netlify Drop などに置いてください。あとで開き直して直せるように、フォームに書いた内容もHTMLの中に入っています（「書いてはいけないこと」は入れません）。</p>
+  <p class="note">あとで開き直して直せるように、フォームに書いた内容もHTMLの中に入っています（「書いてはいけないこと」は入れません）。</p>
+
+  <h3>載せる場所</h3>
+  <p class="hint">この見た目のまま公開するなら「A」、noteの記事にするなら「B」です。noteはHTMLを読み込めないので、文章と画像に分けて渡します。</p>
+  <details class="more"><summary>A　この見た目のまま公開する</summary>
+    <p class="help">書き出した <code>index.html</code> を、ホームページを置けるサービスに載せます。</p>
+    <div class="card">
+      <b>おすすめ：<a href="https://lolipop.jp/deploy-now/drop/" target="_blank" rel="noopener">ロリポップ！デプロイナウ</a></b>
+      <p class="help">日本語で使えて、無料プランはクレジットカードの登録がいりません。1回に送れるのは100MBまで。</p>
+      <ol class="how" style="margin-top:12px">
+        <li><b>登録する</b><p class="help">「無料ではじめる」から、Google、GitHub、メールアドレスのどれかで登録します。</p></li>
+        <li><b>index.html を置く</b><p class="help">プロジェクト一覧の「新規作成」を開いて、ファイルをドロップします（選んで指定もできます）。種類を聞かれたら「静的サイト」を選びます。</p></li>
+        <li><b>公開URLを決めて「デプロイ」を押す</b><p class="help"><code>https://決めた文字.lolipop-now.app</code> で公開されます。この文字は、あとから変えられません。</p></li>
+      </ol>
+      <p class="help">直したときは、プロジェクトの「デプロイ」にある「新しいバージョンをデプロイ」に、新しい index.html を置きます。URLは変わりません。</p>
+      <p class="help" style="margin-top:12px"><b>登録の前に知っておくこと</b></p>
+      <ul class="hosts">
+        <li>2026年11月に、ロリポップ！の利用者の氏名やメールアドレスなどが外部に漏れたと、運営会社が発表しています（<a href="https://lolipop.jp/info/news/8280/" target="_blank" rel="noopener">公式のお知らせ</a>）。</li>
+        <li>無料プランで公開したページは、運営会社がサービスの宣伝に使うことがあります（<a href="https://lolipop.jp/terms/deploy-now/" target="_blank" rel="noopener">利用規約</a>の第7条）。</li>
+      </ul>
+    </div>
+    <p class="help" style="margin-top:14px">ほかの置き場所。どれも無料で始められます。</p>
+    <ul class="hosts">
+      <li><a href="https://neocities.org/" target="_blank" rel="noopener">Neocities</a>：個人サイトを置く場所。登録が必要。無料は1GBまで、広告なし。</li>
+      <li><a href="https://tiiny.host/" target="_blank" rel="noopener">Tiiny Host</a>：HTMLを1つ置くだけ。登録が必要。無料は1ページ、3MBまで。宣伝の帯が付き、3か月に1回はログインが必要。</li>
+      <li><a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>：GitHubをもう使っている人向け。</li>
+    </ul>
+    <p class="help">2026年12月に、各サービスの公式ページで読んだ条件です。変わることがあるので、置く前に確かめてください。公開したページのURLをnoteの本文に1行だけで貼ると、カードで表示されます。</p>
+  </details>
+  <details class="more"><summary>B　noteの記事にする</summary>
+    <p class="help">残るのは、見出し、太字、引用、箇条書き、リンクです。色や配置、グラフはなくなり、表は箇条書きに変わります。パソコンのブラウザで開いたnoteに貼ることを前提にしています。</p>
+    <ol class="how" style="margin-top:12px">
+      <li><b>noteの新しい記事のタイトルに貼る</b><div><button type="button" class="sub" id="nt">タイトルをコピー</button></div></li>
+      <li><b>本文に貼る</b><div><button type="button" id="nb">本文をコピー</button></div><p class="help">画像の場所には【画像1：トップの写真】のような印が入ります。</p></li>
+      <li><b>印の場所に、同じ番号の画像を入れて、印の行を消す</b><div><button type="button" class="sub" id="ni">画像を番号順に保存</button></div><p class="help">番号の付いた画像が、1つのZIPファイルで保存されます。</p></li>
+    </ol>
+    <div id="m6" class="msg" role="status"></div>
+    <div id="nimg" class="nimg" hidden></div>
+  </details>
 </section>
 
 <section class="step lic">
@@ -188,8 +232,9 @@ a{color:var(--red)}
 </main>
 <script src="assets.js?v=3"></script>
 <script src="prompt.js?v=3"></script>
-<script src="engine.js?v=3"></script>
+<script src="engine.js?v=5"></script>
+<script src="note.js?v=1"></script>
 <script src="studio.js?v=3"></script>
-<script src="ui.js?v=3"></script>
+<script src="ui.js?v=4"></script>
 </body>
 </html>
