@@ -263,7 +263,7 @@
   .covers figure { margin: 0; perspective: 800px; cursor: pointer; }
   .covers img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
   .covers figure:hover img { transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) scale(1.06); box-shadow: 0 30px 50px -20px rgba(25,23,28,.45); }
-  .tools { display: grid; grid-template-columns: 1fr; gap: clamp(12px, 2vw, 24px); }
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
   @media (max-width: 760px) { .tools { grid-template-columns: 1fr; } }
   .tool { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; gap: 10px; min-height: clamp(340px, 38vw, 480px); padding: clamp(22px, 3vw, 36px); border-radius: 10px; background: #141216; color: #f4f2ec; text-decoration: none; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
   .tool:hover { transform: translateY(-6px); box-shadow: 0 40px 60px -30px color-mix(in srgb, var(--tc) 70%, transparent); }
@@ -278,6 +278,19 @@
   .spectrum { position: relative; height: clamp(110px, 13vw, 170px); margin-bottom: 6px; display: flex; align-items: flex-end; gap: 3px; }
   .spectrum i { flex: 1; height: 100%; border-radius: 2px 2px 0 0; transform-origin: bottom; background: linear-gradient(to top, #1f5fa8, #3a9cc4 45%, #c8457e 80%, #e27a22); opacity: .85; animation: eq 1.6s ease-in-out infinite alternate; }
   @keyframes eq { from { transform: scaleY(var(--lo)); } to { transform: scaleY(var(--hi)); } }
+  .sheets { position: relative; height: clamp(150px, 17vw, 220px); margin-bottom: 14px; }
+  .sheet { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 5 / 7; box-sizing: border-box; border-radius: 3px; background: #f6f4ef; color: #1b1a18; box-shadow: 0 18px 34px -14px rgba(0,0,0,.8); overflow: hidden; transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--x))) rotate(var(--r)) scale(var(--s, 1)); transition: transform .7s var(--ease); }
+  .tool:hover .sheet { transform: translateX(calc(-50% + var(--x) * 1.14)) rotate(calc(var(--r) * 1.25)) scale(var(--s, 1)); }
+  .sheet-form { --x: -78%; --r: -9deg; --s: .9; padding: 4.4% 3.8%; display: grid; align-content: start; gap: clamp(8px, 1vw, 13px); }
+  .sheet-form i { display: block; height: clamp(12px, 1.5vw, 19px); border: 1px solid #b9b4a8; border-radius: 2px; background: #fff; }
+  .sheet-form i:nth-child(3) { height: clamp(28px, 3.6vw, 48px); }
+  .sheet-form i:last-child { width: 46%; border: 0; background: #1b1a18; }
+  .sheet-text { --x: 78%; --r: 9deg; --s: .9; padding: 4.4% 3.8%; }
+  .sheet-text::before { content: ""; display: block; width: 58%; height: 9px; margin-bottom: 10%; background: #a3141c; }
+  .sheet-text::after { content: ""; display: block; height: 74%; background: repeating-linear-gradient(180deg, #a9a498 0 2px, transparent 2px 7px); }
+  .sheet-cover { --x: 0%; --r: 0deg; z-index: 1; background: #a3141c; }
+  .sheet-cover img { position: absolute; inset: 27% 0 0; width: 100%; height: 73%; object-fit: cover; }
+  .sheet-cover b { position: absolute; top: 5%; left: 8%; font: 600 clamp(27px, 3.1vw, 40px)/1 "Shippori Mincho", serif; letter-spacing: .06em; color: #f6f4ef; }
   .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
   @media (max-width: 960px) { .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .links { grid-template-columns: 1fr; } }
@@ -415,7 +428,7 @@
 </section>
 
 <section class="sec" id="tools">
-  <div class="sec-head"><h2>Aether Tools</h2><p>Sonografica が作った、ブラウザで動く音楽ツール。</p></div>
+  <div class="sec-head"><h2>Tools</h2><p>Sonografica が作った、ブラウザで動く音楽ツール。</p></div>
   <div class="tools">
     <a class="tool" href="https://bito999p-ctrl.github.io/aether_master/" target="_blank" rel="noopener" style="--tc:#3a9cc4">
       <div class="spectrum" id="spectrum" aria-hidden="true"></div>
@@ -423,6 +436,17 @@
       <h3>AetherMaster</h3>
       <p>ブラウザで動くマスタリングエンジン。インストール不要、開いてすぐ使えます。</p>
       <span class="tool-go">Open AetherMaster →</span>
+    </a>
+    <a class="tool" href="zankyo/maker/" target="_blank" rel="noopener" style="--tc:#ec7277">
+      <div class="sheets" aria-hidden="true">
+        <div class="sheet sheet-form"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sheet sheet-text"></div>
+        <div class="sheet sheet-cover"><img src="img/hizumi_bg.webp" alt="" loading="lazy"><b>残響</b></div>
+      </div>
+      <span class="tool-tag">Feature page · With your chat AI</span>
+      <h3>残響メーカー</h3>
+      <p>架空の音楽雑誌「残響」の特集ページを、自分の曲で作れます。フォームに書いて、短い依頼文をチャットAIに送り、返ってきた原稿を貼ると仕上がります。</p>
+      <span class="tool-go">Open Zankyo Maker →</span>
     </a>
   </div>
 </section>
