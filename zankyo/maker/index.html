@@ -2,95 +2,178 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>残響メーカー｜原稿と写真から、特集ページを組み立てる</title>
+<title>残響メーカー｜フォームとチャットAIで、特集ページを作る</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="チャットAIが書いた「残響」の原稿と写真から、架空の音楽雑誌の特集ページを1つのHTMLファイルに組み立てます。処理はすべてブラウザの中で行います。">
+<meta name="description" content="フォームに書いて、Sunoの曲を読み込み、短い依頼文をチャットAIに送る。架空の音楽雑誌「残響」の特集ページが、1つのHTMLファイルになります。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--ink:#1b1a18;--mute:#6f6b64;--line:#dcd8cf;--red:#a3141c;--paper:#fff}
+:root{--bg:#f6f4ef;--ink:#1b1a18;--mute:#6b665e;--line:#dcd8cf;--red:#a3141c;--paper:#fff;--ok:#236b43;--wn:#8a5a00}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif}
 header{background:#141210;color:#fff}
 header .w{display:flex;align-items:center;gap:18px;padding-block:18px}
 header img{height:46px;width:auto}
 header h1{font:800 22px/1.3 "Shippori Mincho B1",serif;margin:0}
 header p{margin:2px 0 0;font-size:13px;color:#cfc9bf}
-.w{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-main{padding-block:28px 80px}
-.step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,28px);margin-bottom:22px}
-.step h2{font:800 20px "Shippori Mincho B1",serif;margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
-.lic p{margin:0 0 10px;font-size:14.5px}
+.w{max-width:1000px;margin:0 auto;padding:0 clamp(14px,4vw,32px)}
+main{padding-block:24px 80px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{padding:9px 2px 7px;text-align:center;font-size:13px;line-height:1.35;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
+nav a small{display:block;font-weight:500;font-size:11.5px;color:var(--mute);min-height:1.35em}
+nav a.on{border-color:var(--ok)}
+nav a.on small{color:var(--ok)}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,28px);margin-bottom:22px}
+.step h2{font:800 20px/1.5 "Shippori Mincho B1",serif;margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
 .step h2 span{font:800 13px system-ui;color:#fff;background:var(--red);border-radius:999px;padding:2px 10px}
-.hint{color:var(--mute);font-size:13.5px;margin:0 0 14px}
-textarea{width:100%;min-height:220px;font:13px/1.6 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fcfbf8}
-button,.btn{font:700 14.5px inherit;font-family:inherit;padding:10px 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;min-height:44px}
-button.sub{background:#fff;color:var(--ink)}
-button:disabled{opacity:.4;cursor:not-allowed}
+.step h3{font-size:16px;margin:26px 0 8px}
+.lic p{margin:0 0 10px;font-size:14.5px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.help{color:var(--mute);font-size:13px;line-height:1.65;margin:4px 0 0}
+input,textarea,select{font:inherit;font-size:16px;color:inherit}
+input[type=text],input[type=url],input[type=date],textarea{width:100%;padding:9px 11px;border:1px solid #bdb7ab;border-radius:8px;background:#fff}
+textarea{line-height:1.65;resize:vertical;display:block}
+textarea.rq,#raw{font:13px/1.6 ui-monospace,Consolas,monospace;margin-top:10px;background:#fcfbf8}
+::placeholder{color:#8f897e;opacity:1}
+:focus-visible{outline:3px solid #2e6da4;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.grid .wide{grid-column:1/-1}
+.fd label,.pl{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.pl{margin-top:16px}
+fieldset{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.ck,fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--red);flex:none}
+.cks{display:flex;flex-wrap:wrap;gap:0 20px}
+button,.btn{font:700 14.5px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.sub,.btn.sub{background:#fff;color:var(--ink)}
+button.tiny{min-height:36px;padding:5px 11px;font-size:13px;font-weight:500;background:#fff;color:var(--ink);border-color:#bdb7ab}
+button:disabled,.btn[aria-disabled]{opacity:.4;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.msg{font-size:14px;margin-top:12px;white-space:pre-wrap}
+.msg{font-size:14px;margin-top:10px;white-space:pre-line;overflow-wrap:anywhere}
+.msg:empty{margin:0}
 .msg.err{color:var(--red)}
-.msg.ok{color:#2b7a4f}
-.sum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:10px}
-.sum b{font-weight:700}
-.drop{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--mute);cursor:pointer}
-.msg{white-space:pre-line}
-.drop.on{border-color:var(--red);background:#fff6f4}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
-.slot{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px}
-.slot .th{width:64px;height:64px;border-radius:6px;background:#eee center/cover no-repeat;display:grid;place-items:center;font-size:11px;color:var(--mute)}
-.slot b{display:block;font-size:13px;line-height:1.4}
-.slot code{font-size:11.5px;color:var(--mute)}
-.slot input[type=url]{width:100%;margin-top:4px;font:inherit;font-size:12px;padding:4px 6px;border-radius:6px;border:1px solid var(--line)}
-.slot select{width:100%;margin-top:4px;font:inherit;font-size:12.5px;padding:4px;border-radius:6px;border:1px solid var(--line)}
-iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:8px;background:#fff}
-.note{font-size:12.5px;color:var(--mute)}
+.msg.ok{color:var(--ok)}
+details>summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:8px 0;min-height:44px}
+.more{margin-top:14px;border-top:1px solid var(--line)}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:12px}
+.cardh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+ol.how{margin:0 0 14px;padding-left:1.5em;font-size:14.5px}
+ol.how li{margin-bottom:14px}
+ol.how li>*{margin-top:6px}
+.song{border:1px solid var(--line);border-radius:8px;margin-top:8px;padding:0 12px}
+.song[open]{padding-bottom:14px}
+.song summary{display:flex;gap:12px;align-items:center;padding:8px 0;list-style:none}
+.song summary::-webkit-details-marker{display:none}
+.song summary::after{content:"＋";margin-left:auto;color:var(--mute);font-weight:400}
+.song[open] summary::after{content:"−"}
+.song .th{width:44px;height:44px;border-radius:6px;background:#e9e5dc center/cover no-repeat;flex:none}
+.song .tt{min-width:0}
+.song .tt b{display:block;line-height:1.45;overflow-wrap:anywhere}
+.song small{color:var(--mute);font-weight:500}
+.round{border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.round h3{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:17px}
+.round .no{font-size:12.5px;background:#efebe2;border-radius:6px;padding:2px 8px}
+.bd{font-size:12.5px;font-weight:700}
+.bd.ok{color:var(--ok)}.bd.wn{color:var(--wn)}
+.chk{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.chk small{color:var(--mute);margin-left:5px}
+.chk .ok{color:var(--ok)}.chk .wn{color:var(--wn)}.chk .no{color:var(--mute)}
+.fix{margin-top:12px;background:#fbf6ea;border-radius:8px;padding:12px 14px;font-size:14px}
+.fix ul{margin:6px 0 0;padding-left:1.3em;overflow-wrap:anywhere}
+.ed{border-top:1px solid var(--line)}
+.ed textarea{margin-bottom:8px;font-size:15px}
+.drop{display:block;width:100%;border:2px dashed #bdb7ab;border-radius:10px;padding:22px;text-align:center;color:var(--mute);background:transparent;font-weight:500}
+.drop.on,.slot.on{border-color:var(--red);background:#fff6f4}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:16px}
+.slot{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px}
+.slot .th{width:76px;height:76px;border-radius:6px;border:0;padding:0;background:#e9e5dc center/cover no-repeat;color:var(--mute);font-size:22px}
+.slot b{display:block;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.sb{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.slot input{margin-top:6px;font-size:16px;padding:6px 8px}
+.cols4{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.col{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.col input{width:44px;height:36px;padding:2px;border:1px solid #bdb7ab;border-radius:6px;background:#fff}
+iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:14px}
+.note{font-size:13px;color:var(--mute)}
 a{color:var(--red)}
+.btn{color:#fff}.btn.sub{color:var(--ink)}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}header img{height:36px}header h1{font-size:19px}}
 </style>
 </head>
 <body>
 <header><div class="w">
   <img id="lg" alt="残響">
-  <div><h1>残響メーカー</h1><p>チャットAIが書いた原稿と写真から、架空の音楽雑誌「残響」の特集ページを組み立てます。</p></div>
+  <div><h1>残響メーカー</h1><p>架空の音楽雑誌「残響」の特集ページを、フォームとチャットAIで作ります。</p></div>
 </div></header>
+<nav aria-label="手順"><div class="w" id="nav"><a href="#s1">1 名前<small></small></a><a href="#s2">2 曲<small></small></a><a href="#s3">3 AI<small></small></a><a href="#s4">4 画像<small></small></a><a href="#s5">5 完成<small></small></a></div></nav>
 <main class="w">
 
 <section class="step">
-  <h2><span>0</span>チャットAIに原稿を書いてもらう</h2>
-  <p class="hint">下のボタンでプロンプトをコピーして、ChatGPT・Claude・Gemini などのチャットに貼って送ってください。AIが名前から順番に質問してくるので、答えていくと原稿ができます。先に書ける所があれば、プロンプトの最後の【アーティスト情報】に書き足してから送ってもかまいません。写真はチャットでは聞かれません。原稿ができたあとで、2で入れます。</p>
-  <p class="hint"><b>どのAIを使う？</b>　無料で使うなら <b>Gemini</b> がおすすめです。無料版のChatGPTは、原稿が長いので途中で文字数の上限に達して止まることがあります。止まったら「続き」と送るか、Geminiで作り直してください。</p>
-  <div class="row"><button id="cpp">プロンプトをコピー</button><button class="sub" id="shp" aria-expanded="false" aria-controls="ptx">中身を見る</button></div>
+  <h2>作り方</h2>
+  <p style="margin:0 0 10px">1のフォームに書き、2で曲を読み込み、3で短い依頼文をチャットAIに送って返事を貼ります。4で画像を入れると、特集ページが1つのHTMLファイルになります。必要なのは、ふだん使っているチャットAIだけです。</p>
+  <p class="note" id="saved" style="margin:0">入力した内容は、このブラウザに保存しています。</p>
+  <div class="row"><button type="button" class="sub" id="reopen">書き出したHTMLを開いて直す</button><button type="button" class="sub" id="reset">最初からやり直す</button><input type="file" id="htmlf" accept=".html,.htm,text/html" hidden></div>
   <div id="m0" class="msg" role="status"></div>
-  <textarea id="ptx" readonly hidden aria-label="プロンプトの中身"></textarea>
 </section>
 
-<section class="step">
-  <h2><span>1</span>原稿を貼る</h2>
-  <p class="hint">チャットAIが出した原稿（<code>```json</code> と <code>```css</code> のかたまり）を、返事ごとそのまま貼ってください。パート1・2・3…と分かれていたら、全部続けて貼ってかまいません。前後の説明文が混ざっていても大丈夫です。コードの枠についている「コピー」ボタンで1つずつコピーして、続けて貼ってもかまいません。</p>
-  <textarea id="src" placeholder="ここに原稿を貼る"></textarea>
-  <div class="row"><button id="load">読み込む</button><button class="sub" id="clear">消す</button><button class="sub" id="reopen">書き出したHTMLを開いて直す</button><input type="file" id="htmlf" accept=".html,.htm,text/html" hidden></div>
-  <p class="hint" style="margin-top:8px">前に書き出した index.html を開くと、原稿と画像が元どおりに入ります。原稿を直したり、画像を差し替えたりして、もう一度書き出せます。</p>
-  <div id="m1" class="msg"></div>
-  <div id="sum" class="sum"></div>
+<section class="step" id="s1">
+  <h2><span>1</span>アーティストのこと</h2>
+  <p class="hint">必要なのは名前だけです。空けた所は、AIが曲に合わせて創作します。創作した部分は、ページの注記に自動で「本誌の創作」と入ります。</p>
+  <fieldset aria-label="形態"><label><input type="radio" name="type" value="solo"> ソロ</label><label><input type="radio" name="type" value="band"> ユニット・バンド</label></fieldset>
+  <div class="grid" id="fmain"></div>
+  <details class="more"><summary>もっと書く（由来、色の希望、リンクなど）</summary><div class="grid" id="fmore"></div></details>
+  <details class="more"><summary id="memh"></summary><p class="help" id="memn"></p><div id="mem"></div><div class="row"><button type="button" class="sub" id="addm">メンバーを足す</button></div></details>
 </section>
 
-<section class="step">
-  <h2><span>2</span>写真とジャケットを選ぶ</h2>
-  <p class="hint">写真とSunoのジャケット画像を、まとめてここに入れてください。ファイル名が原稿の名前（hero、member1、j01…）と同じなら、自動で割り当てます。違うときは、下の一覧で選び直せます。画像は書き出すときに縮小して、ページの中に埋め込みます。</p>
-  <p class="hint">ファイルの代わりに、画像のURLを入れることもできます。Googleドライブの画像なら、共有設定を「リンクを知っている全員」にして、共有リンクをそのまま貼ってください。URLの画像は埋め込まず、ページから読み込むので、HTMLが軽くなります。</p>
-  <p class="msg err" style="margin:0 0 6px;font-size:13px">⚠ ドライブの画像は、Googleの仕様で表示されなくなることがあります（公式に保証された使い方ではないため）。共有設定を変えたり消したりしたときも表示されません。大事なページは、ファイルで入れて埋め込むほうが確実です。</p>
-  <div class="drop" id="drop" tabindex="0" role="button">ここに画像をドロップ、またはクリックして選ぶ<input type="file" id="files" accept="image/*" multiple hidden></div>
-  <div id="m2" class="msg" role="status"></div>
+<section class="step" id="s2">
+  <h2><span>2</span>曲</h2>
+  <p class="hint">Sunoのプレイリストから、曲名、発表日、長さ、歌詞、ジャケットをまとめて読み込めます。Sunoを使っていない曲は、下の「曲を1つ足す」で入れてください。</p>
+  <ol class="how">
+    <li><label for="pl"><b>公開しているプレイリストのURLを入れる</b></label><input type="url" id="pl" inputmode="url" autocomplete="off" placeholder="https://suno.com/playlist/…"><div id="m1" class="msg" role="status"></div></li>
+    <li><b>曲のデータを開いて、全部コピーする</b><div><a class="btn" id="plo" target="_blank" rel="noopener noreferrer" aria-disabled="true">曲のデータを開く</a></div><p class="help">英数字だらけのページが開きます。それで合っています。パソコンは Ctrl+A（Macは ⌘+A）で全部選んで、Ctrl+C（⌘+C）でコピー。スマホは文字を長押しして「すべて選択」→「コピー」。選べないときは、そのページをファイルに保存して「ファイルで読み込む」を使ってください。</p></li>
+    <li><label for="plt"><b>ここに貼る</b></label><textarea id="plt" rows="3" placeholder="コピーしたデータを貼る"></textarea><div class="row" style="margin-top:8px"><button type="button" id="pli">読み込む</button><button type="button" class="sub" id="plf">ファイルで読み込む</button><a class="btn sub" id="next" target="_blank" rel="noopener noreferrer" hidden>続きを開く</a><input type="file" id="plff" accept=".json,.txt,application/json,text/plain" hidden></div><div id="m2" class="msg" role="status"></div><div id="mc" class="msg" role="status"></div></li>
+  </ol>
+  <h3>曲の一覧</h3>
+  <p class="help" id="songn"></p>
+  <div id="songs"></div>
+  <div class="row"><button type="button" class="sub" id="adds">曲を1つ足す</button><button type="button" class="sub" id="sort">発表日の順に並べる</button></div>
+  <details class="more"><summary>アルバムの紹介も入れる（任意）</summary><div class="grid" id="albf"></div><p class="help" style="margin-top:12px">収録曲</p><div class="cks" id="albs"></div></details>
+</section>
+
+<section class="step" id="s3">
+  <h2><span>3</span>AIに書いてもらう</h2>
+  <p class="hint">「依頼文をコピー」して、チャットAIに貼って送ります。返事が最後まで出たら、返事の下にあるコピーのボタン（四角が2つ重なった印）を押して、すぐ下の欄に貼ってください。これを上から順にくり返します。2回目からも、同じチャットで続けてください。</p>
+  <p class="hint">画面の文字を指でなぞってコピーすると、中身が抜けることがあります。</p>
+  <p class="hint">無料で使うなら <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> がおすすめです。ChatGPTやClaudeでもかまいません。Geminiは、ログインしなくても使えます。途中でログインをすすめる画面が出たら、「後で」を押すと続けられます。ページを閉じたり、ほかのページへ移ったりすると、ログインしていないときのチャットは消えます。</p>
+  <label class="ck"><input type="checkbox" id="fresh"> 毎回、新しいチャットで頼む（依頼文に資料も入れます。前のチャットを続けられないときに）</label>
+  <p class="note" id="many" hidden></p>
+  <p style="margin:8px 0 0;font-weight:700" id="cnt" role="status"></p>
+  <div id="rounds"></div>
+  <details class="more" id="edw" hidden><summary>文章を自分で直す</summary><p class="help">書き換えると、そのままページに反映されます。</p><div id="edit"></div></details>
+  <details class="more" id="old"><summary>長いプロンプトで1回で頼む（前の方法）</summary><p class="help">AIが質問しながら、原稿を全部まとめて書きます。1と2のフォームは使いません。返事が長いので、途中で止まるAIがあります。</p><div class="row"><button type="button" class="sub" id="cpp">長いプロンプトをコピー</button></div><label class="pl" for="raw">AIが書いた原稿</label><textarea id="raw" rows="8"></textarea><div class="row"><button type="button" class="sub" id="rawl">この原稿を読み込む</button></div><div id="ml" class="msg" role="status"></div></details>
+</section>
+
+<section class="step" id="s4">
+  <h2><span>4</span>画像を入れる</h2>
+  <p class="hint">なくても作れます。Sunoから読み込んだ曲は、ジャケットがもう入っています。画像は書き出すときに縮小して、ページの中に埋め込みます。</p>
+  <button type="button" class="drop" id="drop">まとめて入れる（押して選ぶか、ここにドロップ）</button><input type="file" id="files" accept="image/*" multiple hidden><input type="file" id="one" accept="image/*" hidden>
+  <div id="m4" class="msg" role="status"></div>
   <div id="slots" class="slots"></div>
+  <p class="note">「URL」には、画像のURLやGoogleドライブの共有リンク（「リンクを知っている全員」に共有したもの）を入れられます。ただしドライブの画像は、Googleの仕様で表示されなくなることがあります。確実なのは、画像ファイルを入れるほうです。</p>
 </section>
 
-<section class="step">
-  <h2><span>3</span>確かめて、書き出す</h2>
-  <div class="row"><button id="prev" disabled>プレビュー</button><button id="dl" disabled>HTMLを書き出す</button></div>
-  <div id="m3" class="msg"></div>
+<section class="step" id="s5">
+  <h2><span>5</span>確かめて、書き出す</h2>
+  <div class="cols4"><span id="look" class="cols4"></span><label class="ck"><input type="checkbox" id="plain"> 飾りを外す</label><button type="button" class="tiny" id="lookr">色を元に戻す</button></div>
+  <p class="help">文字が読みにくくなる色を選んだときは、読める明るさに自動で寄せます。</p>
+  <div class="row"><button type="button" id="prev">プレビュー</button><button type="button" id="dl">HTMLを書き出す</button></div>
+  <div id="m5" class="msg" role="status"></div>
   <iframe id="fr" title="プレビュー" hidden></iframe>
-  <p class="note">書き出した <code>index.html</code> は、画像まで入った1つのファイルです。ダブルクリックで開けます。公開するときは、Netlify Drop にフォルダごとドラッグするか、GitHub Pages に置いてください。</p>
+  <p class="note">公開するときは、書き出した <code>index.html</code> を GitHub Pages や Netlify Drop などに置いてください。あとで開き直して直せるように、フォームに書いた内容もHTMLの中に入っています（「書いてはいけないこと」は入れません）。</p>
 </section>
 
 <section class="step lic">
@@ -101,147 +184,12 @@ a{color:var(--red)}
   <p class="note">お願い（決まりではありません）：「残響」は架空の雑誌です。実在の出版物のように見せたり、実在の人や団体の発言を作ったりする使い方はしないでください。作者は何も保証しません。使ったことで起きた問題の責任は負えません。</p>
 </section>
 
-<p class="note">原稿も画像も、すべてこのブラウザの中だけで処理します。どこにも送信しません。原稿の文字だけは、次に開いたとき用にこのブラウザに保存します。<br>「残響」は架空の雑誌です。歌詞や写真は、自分が使ってよいものだけを使ってください。</p>
+<p class="note">フォームの内容も画像も、このブラウザの中だけで処理します。どこにも送信しません（AIに送るのは、自分で貼った依頼文だけです）。Sunoのジャケットは、読み込んだときに一度だけSunoから取ってきます。<br>「残響」は架空の雑誌です。歌詞や写真は、自分が使ってよいものだけを使ってください。</p>
 </main>
-<script src="assets.js"></script>
-<script src="prompt.js"></script>
-<script src="engine.js"></script>
-<script>
-(() => {
-const $ = id => document.getElementById(id);
-const A = window.ZANKYO_ASSETS || {};
-if (A.logoFull) $("lg").src = A.logoFull;
-let parsed = null; const files = []; const pick = {}; const cache = new Map();
-const stem = n => n.replace(/\.[^.]+$/, "").toLowerCase().replace(/^j0*(\d+)$/, (_, d) => "j" + String(d).padStart(2, "0"));
-$("src").value = localStorage.getItem("zankyo-src") || "";
-const PROMPT = window.ZANKYO_PROMPT || "";
-$("ptx").value = PROMPT;
-$("cpp").onclick = async () => {
-  const m = $("m0");
-  if (!PROMPT) { m.className = "msg err"; m.textContent = "プロンプトを読み込めませんでした。ページを開き直してください。"; return; }
-  let ok = false;
-  try { await navigator.clipboard.writeText(PROMPT); ok = true; } catch (_) {
-    const t = $("ptx"); const h = t.hidden; t.hidden = false; t.select(); try { ok = document.execCommand("copy"); } catch (e) {} t.hidden = h;
-  }
-  m.className = ok ? "msg ok" : "msg err";
-  m.textContent = ok ? `コピーしました（${PROMPT.length.toLocaleString()}文字）。チャットAIに貼って送ってください。` : "コピーできませんでした。「中身を見る」を開いて、全部選んでコピーしてください。";
-};
-$("shp").onclick = () => { const t = $("ptx"); t.hidden = !t.hidden; $("shp").setAttribute("aria-expanded", String(!t.hidden)); $("shp").textContent = t.hidden ? "中身を見る" : "閉じる"; };
-
-$("load").onclick = () => {
-  const t = $("src").value; localStorage.setItem("zankyo-src", t);
-  parsed = Zankyo.parse(t);
-  const d = parsed.data, m = $("m1");
-  if (parsed.errors.length) { m.className = "msg err"; m.textContent = parsed.errors.join("\n") + "\nチャットAIに「さっきの原稿のJSONが壊れているので、出し直して」と頼んでください。"; }
-  else if (!d.artist) { m.className = "msg err"; m.textContent = "原稿が見つかりません。```json で始まるかたまりを貼ってください。"; }
-  else {
-    const miss = [["interview", "インタビュー"], ["essay", "論考"], ["songs", "全曲"]].filter(([k]) => !d[k]).map(x => x[1]);
-    const warn = [];
-    if (parsed.unknown && parsed.unknown.length) warn.push(`残響メーカーが知らない項目があり、ページには出ません：${parsed.unknown.join("、")}`);
-    if (miss.length) warn.push(`次のパートが原稿にありません：${miss.join("、")}`);
-    if (warn.length) { m.className = "msg err"; m.textContent = "読み込みました。ただし：\n" + warn.join("\n") + "\nチャットAIに「プロンプトの【原稿の出し方】の見本と同じキー名で、パート1から出し直して」と頼むと直ります。"; }
-    else { m.className = "msg ok"; m.textContent = "読み込みました。"; }
-  }
-  const has = k => d[k] ? "✓" : "―";
-  $("sum").innerHTML = d.artist ? `<span><b>${Zankyo.esc(d.artist.name)}</b></span><span>曲 ${(d.songs || []).length}</span><span>ヒストリー ${has("history")}</span><span>素顔 ${has("profile")}</span><span>ルーツ ${has("roots")}</span><span>インタビュー ${has("interview")}</span><span>歌詞ノート ${has("notebook")}</span><span>論考 ${has("essay")}</span><span>アルバム ${has("album")}</span><span>言葉 ${has("glossary")}</span><span>音 ${has("sound")}</span><span>年表 ${has("chrono")}</span><span>編集後記 ${has("afterword")}</span><span>テーマCSS ${parsed.css ? "✓" : "―"}</span>` : "";
-  drawSlots();
-};
-$("reopen").onclick = () => $("htmlf").click();
-$("htmlf").onchange = e => { if (e.target.files[0]) reopen(e.target.files[0]); e.target.value = ""; };
-async function reopen(file) {
-  const m = $("m1");
-  const doc = new DOMParser().parseFromString(await file.text(), "text/html");
-  const el = doc.getElementById("zankyo-source");
-  if (!el) { m.className = "msg err"; m.textContent = "このHTMLには原稿が入っていません。残響メーカーの古い版で書き出したか、別のページです。原稿はチャットAIの返事からもう一度コピーしてください。"; return; }
-  let src; try { src = JSON.parse(el.textContent); } catch (e) { m.className = "msg err"; m.textContent = "このHTMLの原稿が読めませんでした。"; return; }
-  $("src").value = src.src || ""; localStorage.setItem("zankyo-src", $("src").value);
-  for (const k in urls) delete urls[k]; Object.assign(urls, src.urls || {}); localStorage.setItem("zankyo-urls", JSON.stringify(urls));
-  files.length = 0; for (const k in pick) delete pick[k]; cache.clear();
-  const seen = new Set();
-  for (const im of doc.querySelectorAll("img[data-zk]")) {
-    const k = im.dataset.zk, u = im.getAttribute("src") || "";
-    if (seen.has(k) || urls[k] || !u.startsWith("data:image/")) continue; seen.add(k);
-    const blob = await (await fetch(u)).blob();
-    const f = new File([blob], `${k}.${(blob.type.split("/")[1] || "img").replace("jpeg", "jpg")}`, { type: blob.type });
-    files.push({ f, url: URL.createObjectURL(blob), stem: k.toLowerCase(), data: u }); pick[k] = files.length - 1;
-  }
-  $("load").click();
-  if (!parsed.errors.length && parsed.data.artist) m.textContent = `「${file.name}」を開きました。原稿と画像${seen.size}枚を元に戻しました。直したら、3でもう一度書き出してください。`;
-  $("m2").className = "msg"; $("m2").textContent = "";
-}
-$("clear").onclick = () => { $("src").value = ""; localStorage.removeItem("zankyo-src"); };
-
-const drop = $("drop");
-drop.onclick = () => $("files").click();
-drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("files").click(); } };
-$("files").onchange = e => addFiles(e.target.files);
-drop.ondragover = e => { e.preventDefault(); drop.classList.add("on"); };
-drop.ondragleave = () => drop.classList.remove("on");
-drop.ondrop = e => { e.preventDefault(); drop.classList.remove("on"); const l = [...e.dataTransfer.files]; const h = l.find(f => /\.html?$/i.test(f.name)); if (h) reopen(h); else addFiles(l); };
-function addFiles(list) {
-  const ok = [], ng = [], heic = [];
-  for (const f of list) {
-    const ext = (f.name.split(".").pop() || "").toLowerCase();
-    if (/^(heic|heif)$/.test(ext) || /hei[cf]/.test(f.type)) { heic.push(f.name); continue; }
-    if (f.type.startsWith("image/") || /^(jpe?g|png|webp|gif|avif)$/.test(ext)) { files.push({ f, url: URL.createObjectURL(f), stem: stem(f.name) }); ok.push(f.name); }
-    else ng.push(f.name);
-  }
-  const m = $("m2"); const lines = [];
-  if (ok.length) lines.push(`画像を${ok.length}枚受け取りました（合計${files.length}枚）。` + (parsed && parsed.data.artist ? "下の一覧で、どの枠に入ったか確かめてください。" : "先に1で原稿を読み込むと、ここにどの枠に入れるかの一覧が出ます。"));
-  if (heic.length) lines.push(`iPhoneのHEIC形式は使えません：${heic.join("、")}。写真アプリで「JPEGで書き出す」か、スクリーンショットにしてから入れてください。`);
-  if (ng.length) lines.push(`画像ではないので外しました：${ng.join("、")}`);
-  if (!lines.length) lines.push("画像が見つかりませんでした。JPEG・PNG・WebPのファイルを入れてください。");
-  m.className = heic.length || ng.length || !ok.length ? "msg err" : "msg ok"; m.textContent = lines.join("\n");
-  drawSlots();
-}
-const urls = JSON.parse(localStorage.getItem("zankyo-urls") || "{}");
-// Googleドライブの共有リンクを、画像として表示できる形に変える（非公式。Googleの仕様変更で表示されなくなることがある）
-function imgUrl(u, size) {
-  u = String(u || "").trim(); if (!u) return "";
-  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=|thumbnail\?(?:.*&)?id=)([\w-]{10,})/) || u.match(/docs\.google\.com\/uc\?(?:.*&)?id=([\w-]{10,})/);
-  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w${size || 1200}` : u;
-}
-function drawSlots() {
-  const box = $("slots");
-  if (!parsed || !parsed.data.artist) { box.innerHTML = ""; return; }
-  const ss = Zankyo.slots(parsed.data);
-  ss.forEach(s => { if (pick[s.key] == null) { const i = files.findIndex(x => x.stem === s.key.toLowerCase()); if (i >= 0) pick[s.key] = i; } });
-  box.innerHTML = ss.map(s => { const i = pick[s.key]; const ur = urls[s.key] ? imgUrl(urls[s.key], 300) : ""; const u = ur || (i != null && files[i] ? files[i].url : ""); return `<div class="slot"><div class="th" style="${u ? `background-image:url('${Zankyo.esc(u)}')` : ""}">${u ? "" : "なし"}</div><div><b>${Zankyo.esc(s.label)}</b><code>${Zankyo.esc(s.key)}</code><select data-k="${Zankyo.esc(s.key)}"${ur ? " disabled" : ""}><option value="">（使わない）</option>${files.map((x, j) => `<option value="${j}"${j === i ? " selected" : ""}>${Zankyo.esc(x.f.name)}</option>`).join("")}</select><input type="url" data-u="${Zankyo.esc(s.key)}" value="${Zankyo.esc(urls[s.key] || "")}" placeholder="またはURL（ドライブの共有リンクも可）" aria-label="${Zankyo.esc(s.label)}の画像URL"></div></div>`; }).join("");
-  box.querySelectorAll("select").forEach(el => el.onchange = () => { pick[el.dataset.k] = el.value === "" ? null : +el.value; drawSlots(); });
-  box.querySelectorAll("input[data-u]").forEach(el => el.onchange = () => { const v = el.value.trim(); if (v) urls[el.dataset.u] = v; else delete urls[el.dataset.u]; localStorage.setItem("zankyo-urls", JSON.stringify(urls)); drawSlots(); });
-  $("prev").disabled = $("dl").disabled = false;
-}
-async function shrink(i, size) {
-  if (files[i].data) return files[i].data; // 開き直したHTMLの画像は、もう縮小済みなのでそのまま使う
-  const key = i + ":" + size; if (cache.has(key)) return cache.get(key);
-  let bmp;
-  try { bmp = await createImageBitmap(files[i].f); }
-  catch (e) { throw new Error(`「${files[i].f.name}」を開けませんでした。JPEGかPNGに変えてから入れ直してください。`); }
-  const r = Math.min(1, size / Math.max(bmp.width, bmp.height));
-  const c = document.createElement("canvas"); c.width = Math.round(bmp.width * r); c.height = Math.round(bmp.height * r);
-  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-  let u = c.toDataURL("image/webp", .82); if (!u.startsWith("data:image/webp")) u = c.toDataURL("image/jpeg", .85);
-  cache.set(key, u); return u;
-}
-async function build(preview) {
-  const imgs = {};
-  for (const s of Zankyo.slots(parsed.data)) { if (urls[s.key]) { imgs[s.key] = imgUrl(urls[s.key], s.size); continue; } const i = pick[s.key]; if (i == null || !files[i]) continue; imgs[s.key] = preview ? files[i].url : await shrink(i, s.size); }
-  return Zankyo.render(parsed.data, parsed.css, imgs, { baseCss: A.baseCss, logoMark: A.logoMark, logoFull: A.logoFull }, preview ? null : { v: 1, src: $("src").value, urls: { ...urls } });
-}
-$("prev").onclick = async () => { $("m3").textContent = "組み立て中…"; const h = await build(true); const fr = $("fr"); fr.hidden = false; fr.srcdoc = h; $("m3").className = "msg ok"; $("m3").textContent = "プレビューです。直したいところは、チャットAIに頼んで原稿を出し直し、1から読み込み直してください。"; };
-$("dl").onclick = async () => {
-  $("m3").className = "msg"; $("m3").textContent = "画像を縮小して埋め込んでいます…";
-  let h;
-  try { h = await build(false); } catch (e) { $("m3").className = "msg err"; $("m3").textContent = e.message; return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([h], { type: "text/html" })); a.download = "index.html"; a.click();
-  $("m3").className = "msg ok";
-  $("m3").textContent = `書き出しました（${(h.length / 1024 / 1024).toFixed(1)}MB）。ダウンロードフォルダの index.html を開いて確かめてください。\n`
-    + "写真とジャケットは、このファイルの中に入っています。画像のフォルダを作ったり、画像を一緒に置いたりする必要はありません。この index.html 1つだけで完成です（URLで入れた画像だけは、ページを開いたときにそのURLから読み込みます）。\n"
-    + "あとで直したくなったら、1の「書き出したHTMLを開いて直す」でこのファイルを開いてください。原稿と画像が元どおりに入ります。\n"
-    + "人に見せるときは、このファイルをそのまま渡すか、公開できる場所（GitHub Pages など）に置いてください。ファイル名は変えてもかまいません。";
-};
-if ($("src").value.trim()) $("load").click();
-})();
-</script>
+<script src="assets.js?v=2"></script>
+<script src="prompt.js?v=2"></script>
+<script src="engine.js?v=2"></script>
+<script src="studio.js?v=2"></script>
+<script src="ui.js?v=2"></script>
 </body>
 </html>

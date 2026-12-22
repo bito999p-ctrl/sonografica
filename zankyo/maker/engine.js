@@ -2,7 +2,7 @@
 (function (G) {
 "use strict";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[\[(.+?)\]\]/g, '<span class="lyr">$1</span>').replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[\[([\s\S]+?)\]\]/g, (_, q) => '<span class="lyr">' + q.trim().replace(/\s*\n\s*/g, "　") + "</span>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
 const arr = v => Array.isArray(v) ? v : (v == null || v === "" ? [] : [v]);
 const pad = n => String(n).padStart(2, "0");
 const ytId = u => { if (!u) return ""; const m = String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ""); };
@@ -28,7 +28,8 @@ function scanObject(t, i) {
   return -1;
 }
 function looksJsonStart(t, i) { const m = /^\{\s*(["“”}]|\/\/|\/\*)/.exec(t.slice(i, i + 40)); return !!m; }
-function cleanJson(t) {
+// loose：文章の中に " がそのまま入っているとき、うしろが , : } ] でない " は文章の一部とみなす
+function cleanJson(t, loose) {
   let o = "", inStr = false, smart = false;
   for (let j = 0; j < t.length; j++) {
     let c = t[j];
@@ -36,6 +37,7 @@ function cleanJson(t) {
       if (c === "\\") { o += c + (t[j + 1] || ""); j++; continue; }
       if (smart && (c === "”" || c === "“")) c = '"';
       else if (smart && c === '"') c = '\\"';
+      if (loose && c === '"' && !smart && !/^\s*([,:}\]]|$)/.test(t.slice(j + 1, j + 60))) c = '\\"';
       if (c === '"') inStr = false;
       if (c === "\n") c = "\\n"; else if (c === "\r") c = ""; else if (c === "\t") c = "\\t";
       o += c; continue;
@@ -47,6 +49,20 @@ function cleanJson(t) {
     o += c;
   }
   return o.replace(/,(\s*[}\]])/g, "$1");
+}
+// 途中で切れた返事から、読めるところまでを拾う
+function salvage(t) {
+  const cuts = [], st = []; let inStr = false;
+  for (let j = 0; j < t.length; j++) {
+    const c = t[j];
+    if (inStr) { if (c === "\\") j++; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === "{" || c === "[") st.push(c === "{" ? "}" : "]");
+    else if (c === "}" || c === "]") { st.pop(); cuts.push([j + 1, st.slice().reverse().join("")]); }
+    else if (c === ",") cuts.push([j, st.slice().reverse().join("")]);
+  }
+  for (let i = cuts.length - 1; i >= 0 && i > cuts.length - 400; i--) { try { const o = JSON.parse(t.slice(0, cuts[i][0]) + cuts[i][1]); if (o && typeof o === "object" && Object.keys(o).length) return o; } catch (e) {} }
+  return null;
 }
 function looseCss(t) {
   // 説明文や「CSS」「JSON」の見出しを除いて、CSSらしい所から後ろだけを使う
@@ -76,7 +92,7 @@ function normalize(out) {
   const I = d.interview; if (I && typeof I === "object") pickKey(I, "lines", ["qa", "dialogue", "body", "items"]);
   out.unknown = Object.keys(d).filter(k => !KNOWN.includes(k));
 }
-function parse(text) {
+function parse(text, opt) {
   const out = { data: {}, css: "", errors: [] };
   text = String(text || "").replace(/\r\n?/g, "\n");
   const objs = [], cssParts = [];
@@ -105,10 +121,16 @@ function parse(text) {
   const c = looseCss(r); if (c && (!found || /\{[^}]*:[^}]*\}/.test(c))) cssParts.push(c);
   objs.forEach((b, i) => {
     try {
-      if (b.cut) throw new Error("最後まで出ていません（途中で切れています）");
-      const o = JSON.parse(cleanJson(b.body));
+      let o;
+      try { if (b.cut) throw new Error("最後まで出ていません（途中で切れています）"); o = JSON.parse(cleanJson(b.body)); }
+      catch (e) {
+        if (!b.cut) try { o = JSON.parse(cleanJson(b.body, true)); } catch (_) {}
+        if (!o && opt && opt.replace) { o = salvage(cleanJson(b.body, true)) || salvage(cleanJson(b.body)); if (o) out.cut = true; }
+        if (!o) throw e;
+      }
       for (const k in o) {
-        if (Array.isArray(o[k]) && Array.isArray(out.data[k])) {
+        if (opt && opt.replace && k !== "songs") out.data[k] = o[k]; // 章ごとの返事：同じ章は、あとから出たほうで置き換える
+        else if (Array.isArray(o[k]) && Array.isArray(out.data[k])) {
           // 同じ曲を出し直したときは、あとから貼ったほうで置き換える
           const merged = out.data[k].slice();
           o[k].forEach(x => { const j = x && x.title ? merged.findIndex(y => y && y.title === x.title) : -1; if (j >= 0) merged[j] = x; else merged.push(x); });
@@ -160,7 +182,7 @@ function render(d, themeCss, imgs, assets, source) {
   if (h) {
     const cols = `<div class="cols">${paras(h.paragraphs)}</div>`;
     const body = h.photo && imgs[h.photo] ? `<div class="split">${cols}<figure class="fig">${img(h.photo, h.caption)}${h.caption ? `<figcaption>${esc(h.caption)}</figcaption>` : ""}</figure></div>` : cols;
-    sec("history", h, "ヒストリー", `${name}の物語`, body, h.year ? ` style="--hist-year:'${esc(h.year)}'"` : "");
+    sec("history", h, "ヒストリー", `${name}の物語`, body + note(h.note), h.year ? ` style="--hist-year:'${esc(h.year)}'"` : "");
   }
   // profile
   const P = d.profile;
@@ -237,7 +259,7 @@ function render(d, themeCss, imgs, assets, source) {
       const marks = arr(M.marks).map(t => `<span class="m" style="left:${pc(toSec(t))}">${mmss(toSec(t))}</span>`).join("");
       body += `<figure class="amap"><figcaption><b>「${esc(M.song || "")}」${mmss(T)} の${esc(M.what || "声と楽器")}の出入り</b><span>濃い＝前に出る／薄い＝控えめ／空白＝休み</span></figcaption>${ah}${ln}<div class="ax2"><span>0:00</span>${marks}<span style="right:0">${mmss(T)}</span></div>${note(M.note || "※ 区間は音源の解析による。濃淡は本誌の聴き取り。")}</figure>`;
     }
-    if (SO.table !== false && songs.length) body += `<div class="rec"><div class="scroll"><table class="tbl"><thead><tr><th>曲</th><th>発表日</th><th>長さ</th><th>作風</th><th>MV</th></tr></thead><tbody>${songs.map(s => `<tr><td>${esc(s.title)}</td><td>${esc(s.date || "")}</td><td class="n">${esc(s.length || "")}</td><td>${esc(s.genre || "")}</td><td>${ytId(s.youtube) ? "あり" : "―"}</td></tr>`).join("")}</tbody></table>${note("発表日と長さはSunoの表示による。作風は本誌の分類。")}</div></div>`;
+    if (SO.table !== false && songs.length) body += `<div class="rec"><div class="scroll"><table class="tbl"><thead><tr><th>曲</th><th>発表日</th><th>長さ</th><th>作風</th><th>MV</th></tr></thead><tbody>${songs.map(s => `<tr><td>${esc(s.title)}</td><td>${esc(s.date || "")}</td><td class="n">${esc(s.length || "")}</td><td>${esc(s.genre || "")}</td><td>${ytId(s.youtube) ? "あり" : "―"}</td></tr>`).join("")}</tbody></table>${note(SO.tableNote || "発表日と長さはSunoの表示による。作風は本誌の分類。")}</div></div>`;
     sec("sound", SO, "サウンド", "音の解剖", body);
   }
   // disc
@@ -270,12 +292,25 @@ function render(d, themeCss, imgs, assets, source) {
   const lastQ = qi < pq.length ? quote(qi++) : "";
 
   // head
-  const titleLines = arr(d.title).length ? arr(d.title) : [name];
+  // 強調した語の前後に入った余分な空白を取り、いちばん長い行が枠に収まる大きさにする
+  const titleLines = (arr(d.title).length ? arr(d.title) : [name]).map(t => String(t).trim().replace(/([^\x00-\x7f])\s+(?=\*)/g, "$1").replace(/(\*[^*]+\*)\s+(?=[^\x00-\x7f])/g, "$1"));
+  const cells = Math.max(...titleLines.map(t => [...t.replace(/\*/g, "")].reduce((n, c) => n + (/[\x00-\xff]/.test(c) ? .62 : 1), 0)));
+  const fitCss = `.hero .t>div{container-type:inline-size;width:100%}
+.hero h1{--fit:calc(100cqw / ${Math.min(16, Math.max(5, cells)).toFixed(2)});font-size:min(clamp(36px,3.7vw,64px),var(--fit))!important;margin:.3em 0 .4em}
+@media(max-width:760px){.hero h1{font-size:min(clamp(34px,10vw,48px),var(--fit))!important}}${cells > 16 ? "\n.hero h1 span{white-space:normal;word-break:auto-phrase}" : ""}
+header .subs{color:#1b1a18!important;border-color:#1b1a18!important}
+header .subs:hover{background:#1b1a18!important;color:#f7f6f2!important}
+.pg,.pg ol,.pg li{color:#2c2a28!important}
+.pg s{color:#77716a!important}
+.pg h3 small,.pg .cap{color:#6b6660!important}
+.box.ad b{color:var(--bg)!important}
+.box.ad span{color:inherit!important;opacity:.7}
+@media(min-width:761px){.d:not(:has(>img))>*:not(img){grid-column:1/10!important}}`;
   const plainTitle = titleLines.join("").replace(/\*/g, "");
   const pageTitle = `${name}「${plainTitle}」｜残響`;
   const desc = d.description || arr(d.lead)[0] || "";
   const fonts = ["Inter:wght@400;500;600;700;800", "Zen Kaku Gothic New:wght@400;500;700;900"].concat(arr(d.theme && d.theme.fonts));
-  const fontUrl = "https://fonts.googleapis.com/css2?" + fonts.map(f => "family=" + f.trim().replace(/ /g, "+")).join("&") + "&display=swap";
+  const fontUrls = [...new Set(fonts.map(f => String(f).trim()).filter(Boolean))].map(f => "https://fonts.googleapis.com/css2?family=" + f.replace(/ /g, "+") + "&display=swap");
   const logoM = assets.logoMark || "https://bito999p-ctrl.github.io/sonografica/features/pophoper/img/logo_mark.png";
   const logoF = assets.logoFull || "https://bito999p-ctrl.github.io/sonografica/features/pophoper/img/logo_full.png";
   const dt = d.date ? new Date(d.date + "T18:00") : null;
@@ -300,9 +335,10 @@ ${ogUrl}
 <meta name="generator" content="残響メーカー">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="${esc(fontUrl)}" rel="stylesheet">
+${fontUrls.map(u => `<link href="${esc(u)}" rel="stylesheet">`).join("\n")}
 <style>
 ${assets.baseCss || ""}
+${fitCss}
 ${themeCss || ""}
 </style>
 </head>
