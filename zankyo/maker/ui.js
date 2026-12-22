@@ -57,9 +57,19 @@ $("addm").onclick = () => { st.members.push({}); save(); drawMembers(); $("mem")
 
 /* ---------- 2 曲 ---------- */
 $("pl").value = st.playlist || "";
-function drawPl() { const id = T.playlistId($("pl").value), a = $("plo"); st.playlist = $("pl").value.trim(); save(); if (id) { a.href = T.playlistApi(id); a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); } msg("m1", false, $("pl").value.trim() && !id ? "プレイリストのURLではないようです。Sunoでプレイリストを開いて、そのページのURL（https://suno.com/playlist/…）を入れてください。" : ""); }
-$("pl").oninput = drawPl;
+function drawPl() { const id = T.playlistId($("pl").value), a = $("plo"); st.playlist = $("pl").value.trim(); save(); if (id) { a.href = T.playlistApi(id); a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); } const code = T.shareCode(st.playlist); $("short").hidden = !code; $("sc").value = ""; msg("ms", true, ""); if (code) $("sho").href = T.shareApi(code); else $("sho").removeAttribute("href");
+  msg("m1", false, !st.playlist || id || code ? "" : T.isSongUrl(st.playlist) ? NOTPL : "プレイリストのURLではないようです。Sunoでプレイリストを開いて、そのページのURL（https://suno.com/playlist/…）を入れてください。"); }
+const NOTPL = "これは曲のURLです。Sunoでプレイリストを開いて、プレイリストのURLを入れてください。";
+/* 短いURLの中身を貼ってもらったら、長いURLに直す。プレイリストの番号なら true */
+function useShare(text, box) {
+  const r = T.readShare(text); if (!r) return false;
+  if (r.type !== "playlist") { msg(box, false, r.type === "song" || r.type === "clip" ? NOTPL : "これはプレイリストのURLではないようです。Sunoでプレイリストを開いて、その共有からURLをコピーしてください。"); return true; }
+  $("pl").value = "https://suno.com/playlist/" + r.id; drawPl(); msg("m1", true, "長いURLに直しました。次の「曲のデータを開く」へ進んでください。"); return true;
+}
+$("sc").oninput = () => { const v = $("sc").value.trim(); if (!v) msg("ms", true, ""); else if (!useShare(v, "ms")) msg("ms", false, "番号が見つかりませんでした。開いたページの文字を全部選んで、コピーし直してください。"); };
+$("pl").oninput = () => { if (!useShare($("pl").value, "m1")) drawPl(); };
 function importSuno(text) {
+  if (!/playlist_clips/.test(text) && useShare(text, "m2")) { if (T.playlistId(st.playlist)) { $("plt").value = ""; msg("m2", true, "これは短いURLの番号でした。URLを直したので、上の「曲のデータを開く」から、曲のデータをコピーして貼ってください。"); } return; }
   let r; try { r = T.readSuno(text); } catch (e) { msg("m2", false, e.message); return; }
   const n = T.addSongs(st, r.songs); $("plt").value = ""; save(); drawSongs(); later();
   const nol = r.songs.filter(s => !S(s.lyrics)).length, L = [`「${r.name || "プレイリスト"}」から${r.songs.length}曲を読み込みました${n.kept ? `（${n.kept}曲は、もう入っていました）` : ""}。`];

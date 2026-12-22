@@ -139,7 +139,8 @@ a{color:var(--red)}
   <h2><span>2</span>曲</h2>
   <p class="hint">Sunoのプレイリストから、曲名、発表日、長さ、歌詞、ジャケットをまとめて読み込めます。Sunoを使っていない曲は、下の「曲を1つ足す」で入れてください。</p>
   <ol class="how">
-    <li><label for="pl"><b>公開しているプレイリストのURLを入れる</b></label><input type="url" id="pl" inputmode="url" autocomplete="off" placeholder="https://suno.com/playlist/…"><div id="m1" class="msg" role="status"></div></li>
+    <li><label for="pl"><b>公開しているプレイリストのURLを入れる</b></label><input type="url" id="pl" inputmode="url" autocomplete="off" placeholder="https://suno.com/playlist/…"><p class="help">スマホの「共有」でコピーした短いURL（https://suno.com/s/…）でもかまいません。</p><div id="m1" class="msg" role="status"></div>
+      <div id="short" class="card" hidden><b>短いURLなので、長いURLに直します</b><p class="help">下のボタンで開くページに、プレイリストの番号が短く書かれています。文字を長押しして「すべて選択」→「コピー」。戻ってきて、下の欄に貼ってください。URLは自動で直ります。</p><div class="row"><a class="btn" id="sho" target="_blank" rel="noopener noreferrer">プレイリストの番号を開く</a></div><label class="pl" for="sc">コピーした文字</label><input type="text" id="sc" autocomplete="off" placeholder="ここに貼る"><div id="ms" class="msg" role="status"></div></div></li>
     <li><b>曲のデータを開いて、全部コピーする</b><div><a class="btn" id="plo" target="_blank" rel="noopener noreferrer" aria-disabled="true">曲のデータを開く</a></div><p class="help">英数字だらけのページが開きます。それで合っています。パソコンは Ctrl+A（Macは ⌘+A）で全部選んで、Ctrl+C（⌘+C）でコピー。スマホは文字を長押しして「すべて選択」→「コピー」。選べないときは、そのページをファイルに保存して「ファイルで読み込む」を使ってください。</p></li>
     <li><label for="plt"><b>ここに貼る</b></label><textarea id="plt" rows="3" placeholder="コピーしたデータを貼る"></textarea><div class="row" style="margin-top:8px"><button type="button" id="pli">読み込む</button><button type="button" class="sub" id="plf">ファイルで読み込む</button><a class="btn sub" id="next" target="_blank" rel="noopener noreferrer" hidden>続きを開く</a><input type="file" id="plff" accept=".json,.txt,application/json,text/plain" hidden></div><div id="m2" class="msg" role="status"></div><div id="mc" class="msg" role="status"></div></li>
   </ol>
@@ -234,7 +235,7 @@ a{color:var(--red)}
 <script src="prompt.js?v=3"></script>
 <script src="engine.js?v=5"></script>
 <script src="note.js?v=1"></script>
-<script src="studio.js?v=3"></script>
-<script src="ui.js?v=4"></script>
+<script src="studio.js?v=4"></script>
+<script src="ui.js?v=5"></script>
 </body>
 </html>

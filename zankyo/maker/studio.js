@@ -16,7 +16,13 @@ const LYRIC_CAP = 12000;    // 1回目の依頼に入れる歌詞の合計の上
 function blank() { return { v: 2, form: { type: "solo" }, members: [{}], songs: [], album: {}, ms: {}, look: {}, playlist: "", raw: "" }; }
 
 /* ---------- 曲の取り込み ---------- */
-function playlistId(u) { const m = S(u).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i); return m ? m[0].toLowerCase() : ""; }
+const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+const isSongUrl = u => /suno\.com\/song\//i.test(S(u));
+function playlistId(u) { if (isSongUrl(u) || shareCode(u)) return ""; const m = S(u).match(new RegExp(UUID, "i")); return m ? m[0].toLowerCase() : ""; }
+/* スマホの共有で出る短いURL（suno.com/s/…）。番号は、このページからは読めないので、開いてコピーしてもらう */
+function shareCode(u) { const m = S(u).match(/suno\.com\/s\/([\w-]+)/i); return m ? m[1] : ""; }
+const shareApi = code => `https://studio-api.prod.suno.com/api/share/code/${code}`;
+function readShare(text) { const id = S(text).match(new RegExp("content_id\\W+(" + UUID + ")", "i")), ty = S(text).match(/content_type\W+(\w+)/i); return id ? { id: id[1].toLowerCase(), type: ty ? ty[1].toLowerCase() : "" } : null; }
 const playlistApi = id => `https://studio-api.prod.suno.com/api/playlist/${id}/`;
 function cleanLyrics(p) {
   let t = S(p).replace(/\r\n?/g, "\n");
@@ -386,5 +392,5 @@ function compose(st) {
   return { data: d, css: [raw.css, th.css, deco].filter(Boolean).join("\n"), errors: raw.errors, unknown: raw.unknown || [] };
 }
 
-G.ZankyoStudio = { blank, playlistId, playlistApi, readSuno, addSongs, newKey, rounds, request, ingest, check, fixRequest, compose, palette, isSolo, CH, FONTS: { HEAD_FONTS, NUM_FONTS, HAND_FONTS }, _t: { cleanLyrics, contrast, readable, dedupeStanzas, lyricBook } };
+G.ZankyoStudio = { blank, playlistId, playlistApi, isSongUrl, shareCode, shareApi, readShare, readSuno, addSongs, newKey, rounds, request, ingest, check, fixRequest, compose, palette, isSolo, CH, FONTS: { HEAD_FONTS, NUM_FONTS, HAND_FONTS }, _t: { cleanLyrics, contrast, readable, dedupeStanzas, lyricBook } };
 })(typeof window !== "undefined" ? window : globalThis);
