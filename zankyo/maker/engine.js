@@ -343,6 +343,7 @@ header .subs:hover{background:#1b1a18!important;color:#f7f6f2!important}
 ${ogUrl}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="generator" content="残響メーカー">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAkFBMVEWjFBz8+vOcBQ2gDRXjubXu19GlGiGqJy326+TQiIjcqKW9WFrEaWu2R0umExzIdHXWmJbz5N3mwbykFBwAAACvNDnpycOhEhiUDhx/AACyPEGVERGqESLZoJ6/XmDAX2IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB0gR8WAAAAMHRSTlP+/////////////////9j/////hgD//ygSAv8OD////wAAAAAAAAAAAAAAAAAAAAD1bVhQAAABiElEQVR42o1TCXLCMAyUD1k+iR1IOArt/39ZyQmFztBQZSY+dr26bDgfTvsdvLTd/uNwhsPxD7hTjgc4beDMOMEeNu0N/NoM2yaBJv402+OIrOScjNqh8j5VW9MPHma72Nh/SqmsB/4Pd42SUiqVd2z65NkokE5eRXILoSvzNi4+qjCHgHwi3jUcS3qFt2hHRM/IbGMYhjQ9Im9MH8RNcEUpP9GlVMR8V9BR5PSFZWKVKBsi2hqKWR1k3sNATJtDSJbZQFBszCs+sTJzPHsPVITQRmwK59uiT54TFy8SXMMxCjEqj6GHYMjjRTsgib6A41xZQnJpwyKQo9PO6dQr2F3KlIvh9No0DQ76ptSWpxBUXxiqtNYJJA+fWIjhjF0gkg7KrWmAlHfSjnspcAtWChuVNUu3Cyr8kpaXyrHZgTRxzyWMngbXBzNoV6Q/Nk9GG2doFjetx2AFBgo4hsJOlsgNZNuYICsyPTlyz7eMczNEtJKfh9/X9z+X/O3DuW4/vev7x/vu+X8DDW8P0t/elqMAAAAASUVORK5CYII=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${fontUrls.map(u => `<link href="${esc(u)}" rel="stylesheet">`).join("\n")}
