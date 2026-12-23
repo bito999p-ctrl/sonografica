@@ -76,6 +76,12 @@ button:disabled,.btn[aria-disabled]{opacity:.4;cursor:not-allowed}
 .msg.err{color:var(--red)}
 .msg.ok{color:var(--ok)}
 details>summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:8px 0;min-height:44px}
+.smp{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf8;color:var(--ink);text-decoration:none}
+.smp:hover{border-color:var(--red)}
+.smp img{width:96px;height:96px;border-radius:7px;object-fit:cover;flex:none;display:block}
+.smp span{min-width:0;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.smp b{display:block;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.smp i{font-style:normal;font-weight:700;color:var(--red)}
 .more{margin-top:14px;border-top:1px solid var(--line)}
 .card{border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:12px}
 .cardh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
@@ -139,6 +145,7 @@ a{color:var(--red)}
 <section class="step">
   <h2>作り方</h2>
   <p style="margin:0 0 10px">1のフォームに書き、2で曲を読み込み、3で短い依頼文をチャットAIに送って返事を貼ります。4で画像を入れると、特集ページが1つのHTMLファイルになります。必要なのは、ふだん使っているチャットAIだけです。</p>
+  <a class="smp" href="../" target="_blank" rel="noopener"><img src="sample_starlit.webp" width="96" height="96" alt=""><span><b>できあがりの見本：starlit</b>残響メーカーで作った特集ページです。<br><i>見本を開く →</i></span></a>
   <p class="note" id="saved" style="margin:0">入力した内容は、このブラウザに保存しています。</p>
   <div class="row"><button type="button" class="sub" id="reopen">書き出したHTMLを開いて直す</button><button type="button" class="sub" id="reset">最初からやり直す</button><input type="file" id="htmlf" accept=".html,.htm,text/html" hidden></div>
   <div id="m0" class="msg" role="status"></div>
