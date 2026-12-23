@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>残響メーカー｜フォームとチャットAIで、特集ページを作る</title>
+<script>
+/* アクセス数の計測（GA4）。このサイトで開いたときだけ動く */
+if (location.hostname === "bito999p-ctrl.github.io") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", "G-C8CLCFDVX2");
+  const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-C8CLCFDVX2"; document.head.append(s);
+  /* 入力したプレイリストのURLが入るリンクは、計測に渡さない（リンクはそのまま開く） */
+  for (const t of ["click", "auxclick"]) addEventListener(t, e => { if (e.target.closest && e.target.closest("#plo,#sho,#next")) e.stopPropagation(); }, true);
+}
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="フォームに書いて、Sunoの曲を読み込み、短い依頼文をチャットAIに送る。架空の音楽雑誌「残響」の特集ページが、1つのHTMLファイルになります。">
 <meta property="og:type" content="website">
@@ -269,7 +281,7 @@ a{color:var(--red)}
   <p class="note">お願い（決まりではありません）：「残響」は架空の雑誌です。実在の出版物のように見せたり、実在の人や団体の発言を作ったりする使い方はしないでください。作者は何も保証しません。使ったことで起きた問題の責任は負えません。</p>
 </section>
 
-<p class="note">フォームの内容も画像も、このブラウザの中だけで処理します。どこにも送信しません（AIに送るのは、自分で貼った依頼文だけです）。Sunoのジャケットは、読み込んだときに一度だけSunoから取ってきます。<br>「残響」は架空の雑誌です。歌詞や写真は、自分が使ってよいものだけを使ってください。</p>
+<p class="note">フォームの内容も画像も、このブラウザの中だけで処理します。どこにも送信しません（AIに送るのは、自分で貼った依頼文だけです）。Sunoのジャケットは、読み込んだときに一度だけSunoから取ってきます。<br>どれくらい見られているかを知るために、Googleアナリティクス（Cookieを使います）でアクセスを計測しています。フォームに書いた内容や画像は、計測には送りません。<br>「残響」は架空の雑誌です。歌詞や写真は、自分が使ってよいものだけを使ってください。</p>
 </main>
 <script src="assets.js?v=3"></script>
 <script src="prompt.js?v=3"></script>
