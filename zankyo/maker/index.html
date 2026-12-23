@@ -121,6 +121,8 @@ ol.how li>*{margin-top:6px}
 .hosts{margin:8px 0;padding-left:1.3em;font-size:14.5px}
 .hosts li{margin-bottom:8px}
 .nimg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.snsi{width:100%;max-width:640px;height:auto;display:block;margin-top:14px;border-radius:6px}
+.snsi[hidden]{display:none}
 .nimg figure{margin:0}
 .nimg img{width:100%;height:auto;display:block;border-radius:6px}
 .nimg figcaption{font-size:12.5px;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
@@ -251,6 +253,12 @@ a{color:var(--red)}
     <div id="m6" class="msg" role="status"></div>
     <div id="nimg" class="nimg" hidden></div>
   </details>
+
+  <h3>SNSで知らせる</h3>
+  <p class="hint">トップの写真に、見出しと残響のロゴが入った画像を1枚作ります。投稿にこの画像を付けて、公開したページのURLを一緒に書いてください。</p>
+  <div class="row"><button type="button" id="sns">SNS用の画像を保存</button></div>
+  <div id="m7" class="msg" role="status"></div>
+  <img id="snsi" class="snsi" alt="SNS用の画像" hidden>
 </section>
 
 <section class="step lic">
@@ -265,9 +273,10 @@ a{color:var(--red)}
 </main>
 <script src="assets.js?v=3"></script>
 <script src="prompt.js?v=3"></script>
-<script src="engine.js?v=5"></script>
+<script src="engine.js?v=6"></script>
 <script src="note.js?v=1"></script>
 <script src="studio.js?v=5"></script>
-<script src="ui.js?v=6"></script>
+<script src="card.js?v=1"></script>
+<script src="ui.js?v=7"></script>
 </body>
 </html>

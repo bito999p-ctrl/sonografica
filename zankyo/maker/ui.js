@@ -259,6 +259,24 @@ $("ni").onclick = async () => {
   msg("m6", files.length && !miss.length, (files.length ? `画像${files.length}枚を zankyo_note_images.zip に入れました。ファイル名の番号と、本文の印の番号が同じです。1枚ずつ保存するときは、下の「これだけ保存」を使ってください。` : "") + (miss.length ? `${files.length ? "\n" : ""}URLで入れた画像は、ここからは保存できませんでした：${miss.join("、")}。元の画像を使ってください。` : ""));
 };
 
+/* ---------- SNS用の画像 ---------- */
+let surl = ""; function clearSns() { if (surl) URL.revokeObjectURL(surl); surl = ""; $("snsi").hidden = true; $("snsi").removeAttribute("src"); }
+async function snsImage(scale) {   // {blob, miss} miss = 写真が使えなかった理由
+  const c = T.compose(st), d = c.data, u = imgUrl(st.urls.hero, 1600); let f = null, miss = "";
+  if (u) { try { const r = await fetch(u); if (r.ok) f = await r.blob(); } catch (x) {} if (!f) miss = "トップの写真はURLで入っているため、画像には入れられませんでした。4の「入れ替える」で画像ファイルを入れると、写真が入ります。"; }
+  else if (img.hero) f = img.hero.f; else miss = "トップの写真がまだないので、色と名前で作りました。4で写真を入れると、写真が入ります。";
+  let photo = null; if (f) { try { photo = await createImageBitmap(f); } catch (x) { miss = "トップの写真を開けませんでした。JPEGかPNGに変えてから入れ直してください。"; } }
+  const blob = await window.ZankyoCard.draw({ html: Z.render(d, c.css, {}, { baseCss: AS.baseCss, logoMark: AS.logoMark, logoFull: AS.logoFull }, null), photo, logo: AS.logoFull, name: (d.artist || {}).name, issue: d.issue, readable: T._t.readable, scale }); return { blob, miss };
+}
+$("sns").onclick = async () => {
+  const e = ready(); if (e) return msg("m7", false, e); const b = $("sns"); b.disabled = true; clearSns(); $("m7").className = "msg"; $("m7").textContent = "画像を作っています…";
+  try {
+    const { blob, miss } = await snsImage(2); surl = URL.createObjectURL(blob); $("snsi").src = surl; $("snsi").hidden = false;
+    if (DEV !== "ios") { const a = document.createElement("a"); a.href = surl; a.download = "zankyo_sns.jpg"; a.click(); }
+    msg("m7", !miss, (DEV === "ios" ? "できました。下の画像を長押しして、「“写真”に保存」を選んでください。" : "zankyo_sns.jpg を保存しました。") + (miss ? "\n" + miss : ""));
+  } catch (x) { msg("m7", false, x.message || "画像を作れませんでした。"); } finally { b.disabled = false; }
+};
+
 /* ---------- 開き直す・やり直す ---------- */
 $("reopen").onclick = () => $("htmlf").click(); $("htmlf").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) reopen(f); };
 async function reopen(file) {
@@ -283,7 +301,7 @@ function nav() {
 }
 let lt = 0; function later() { clearTimeout(lt); lt = setTimeout(refresh, 350); }
 function refresh() { nav(); drawSlots(); drawLook(); }
-function redraw() { sig = slotSig = ""; $("albf").replaceChildren(); openSongs.clear(); drawForm(); $("pl").value = st.playlist || ""; drawPl(); drawSongs(); drawEdit(); $("raw").value = st.raw || ""; if (S(st.raw)) $("old").open = true; $("fr").hidden = true; refresh(); clearNote(); ["m1", "m2", "mc", "m4", "m5", "m6", "ml"].forEach(i => msg(i, true, "")); }
+function redraw() { sig = slotSig = ""; $("albf").replaceChildren(); openSongs.clear(); drawForm(); $("pl").value = st.playlist || ""; drawPl(); drawSongs(); drawEdit(); $("raw").value = st.raw || ""; if (S(st.raw)) $("old").open = true; $("fr").hidden = true; refresh(); clearNote(); clearSns(); ["m1", "m2", "mc", "m4", "m5", "m6", "m7", "ml"].forEach(i => msg(i, true, "")); }
 (async () => {
   redraw();
   for (const [k, v] of await db.all()) { try { const f = new File([v.blob], v.name, { type: v.type }); let data; if (v.data) data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(v.blob); }); setImg(k, f, data, true); } catch (e) {} }

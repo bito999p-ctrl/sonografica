@@ -316,7 +316,7 @@ header .subs:hover{background:#1b1a18!important;color:#f7f6f2!important}
 .split>.cols{column-count:1!important}
 .an header b.sm{font-size:10.5px;padding:0 2px}
 @media(min-width:761px) and (max-width:1024px){#history .split>.cols{grid-column:1/7!important}#history .split>.fig{grid-column:8/13!important}}`;
-  const plainTitle = titleLines.join("").replace(/\*/g, "");
+  const plainTitle = titleLines.map(t => t.replace(/\*/g, "")).filter(Boolean).reduce((a, t) => a + (!a || /[、。，．,.！？!?…―—・：:「『（(\s]$/.test(a) || /^[」』）)、。]/.test(t) ? "" : /[\x21-\x7e]$/.test(a) && /^[\x21-\x7e]/.test(t) ? " " : "　") + t, "");
   const pageTitle = `${name}「${plainTitle}」｜残響`;
   const desc = d.description || arr(d.lead)[0] || "";
   const fonts = ["Inter:wght@400;500;600;700;800", "Zen Kaku Gothic New:wght@400;500;700;900"].concat(arr(d.theme && d.theme.fonts));
