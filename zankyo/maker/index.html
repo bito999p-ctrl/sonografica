@@ -42,6 +42,10 @@ header{background:#141210;color:#fff}
 header .w{display:flex;align-items:center;gap:18px;padding-block:18px}
 header img{height:46px;width:auto}
 header h1{font:800 22px/1.3 "Shippori Mincho B1",serif;margin:0}
+header .home{padding-block:6px 0;margin-bottom:-12px}
+.home a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:none}
+header .home a{color:#fff}
+.home a:hover{text-decoration:underline}
 header p{margin:2px 0 0;font-size:13px;color:#cfc9bf}
 .w{max-width:1000px;margin:0 auto;padding:0 clamp(14px,4vw,32px)}
 main{padding-block:24px 80px}
@@ -149,7 +153,7 @@ a{color:var(--red)}
 </style>
 </head>
 <body>
-<header><div class="w">
+<header><div class="w home"><a href="https://bito999p-ctrl.github.io/sonografica/">← Sonograficaのトップへ</a></div><div class="w">
   <img id="lg" alt="残響">
   <div><h1>残響メーカー</h1><p>架空の音楽雑誌「残響」の特集ページを、フォームとチャットAIで作ります。</p></div>
 </div></header>
@@ -282,6 +286,7 @@ a{color:var(--red)}
 </section>
 
 <p class="note">フォームの内容も画像も、このブラウザの中だけで処理します。どこにも送信しません（AIに送るのは、自分で貼った依頼文だけです）。Sunoのジャケットは、読み込んだときに一度だけSunoから取ってきます。<br>どれくらい見られているかを知るために、Googleアナリティクス（Cookieを使います）でアクセスを計測しています。フォームに書いた内容や画像は、計測には送りません。<br>「残響」は架空の雑誌です。歌詞や写真は、自分が使ってよいものだけを使ってください。</p>
+<p class="home"><a href="https://bito999p-ctrl.github.io/sonografica/">← Sonograficaのトップへ</a></p>
 </main>
 <script src="assets.js?v=3"></script>
 <script src="prompt.js?v=3"></script>
